@@ -332,7 +332,7 @@ footer.legal{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:20
 .rbx-model{position:absolute;left:50%;top:54%;width:0;height:0;transform-style:preserve-3d}
 .rbx-model *{position:absolute;transform-style:preserve-3d}
 .rbx-face{box-sizing:border-box;border:1px solid rgba(255,255,255,.28);backface-visibility:hidden}
-.rbx-grp{left:0;top:0;transition:transform .5s ease}
+.rbx-grp{left:0;top:0;transition:transform .5s ease,opacity .3s ease}
 @media(prefers-reduced-motion:reduce){.rbx-grp{transition:none}}
 .rbx-step{padding:14px;display:flex;gap:12px;align-items:flex-start}
 .rbx-step i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--tealSoft);color:#0A5C50;font-weight:800;display:grid;place-items:center;font-size:13px}
@@ -2981,10 +2981,11 @@ function rbBox(w,h,d,x,y,z,col){
 }
 function rbModelPaint(){
   const m=document.getElementById('rbModel');if(!m)return;
-  m.style.transform='scale(1.25) rotateX('+rb.rot.x+'deg) rotateY('+rb.rot.y+'deg)';
+  m.style.transform='scale('+(m.dataset.sc||1.25)+') rotateX('+rb.rot.x+'deg) rotateY('+rb.rot.y+'deg)';
   const e=rb.rot.explode?1:0,set=(id,t)=>{const el=document.getElementById(id);if(el)el.style.transform=t;};
-  set('rbgBody','translate3d(0,0,0)');set('rbgTop','translate3d(0,'+(-70*e)+'px,0)');set('rbgHead','translate3d(0,'+(-40*e)+'px,'+(70*e)+'px)');
-  set('rbgWL','translate3d('+(-60*e)+'px,0,0)');set('rbgWR','translate3d('+(60*e)+'px,0,0)');set('rbgCast','translate3d(0,'+(40*e)+'px,0)');
+  set('rbgBody','translate3d(0,0,0)');set('rbgBat','translate3d('+(-34*e)+'px,'+(-62*e)+'px,0)');set('rbgUno','translate3d(0,'+(-92*e)+'px,'+(-22*e)+'px)');set('rbgDrv','translate3d(0,'+(-52*e)+'px,'+(44*e)+'px)');set('rbgHead','translate3d('+(58*e)+'px,'+(-34*e)+'px,0)');
+  set('rbgWL','translate3d(0,'+(14*e)+'px,'+(56*e)+'px)');set('rbgWR','translate3d(0,'+(14*e)+'px,'+(-56*e)+'px)');set('rbgCast','translate3d('+(20*e)+'px,'+(44*e)+'px,0)');
+  const wi=document.getElementById('rbgWire');if(wi)wi.style.opacity=e?0:1;const sd=document.getElementById('rbgShadow');if(sd)sd.style.opacity=e?0.45:1;
   const b=document.getElementById('rbExBtn');if(b)b.textContent=rb.rot.explode?'Put together':'Take apart';
 }
 function rbExplode(){rb.rot.explode=!rb.rot.explode;rbModelPaint();}
@@ -3172,22 +3173,18 @@ function rb3dHTML(){
   return seg+(v==='build'?b3HTML():v==='print'?prHTML():rb3dOldHTML());
 }
 function rb3dOldHTML(){
-  const model='<div class="rbx-model" id="rbModel">'+
-    '<div class="rbx-grp" id="rbgBody">'+rbBox(150,34,110,0,0,0,'#0E7C6B')+'</div>'+
-    '<div class="rbx-grp" id="rbgTop">'+rbBox(86,26,70,-12,-30,0,'#2F6FDB')+'</div>'+
-    '<div class="rbx-grp" id="rbgHead">'+rbBox(70,26,14,0,-8,62,'#F5A524')+'</div>'+
-    '<div class="rbx-grp" id="rbgWL">'+rbBox(16,62,62,-84,10,-14,'#4A6072')+'</div>'+
-    '<div class="rbx-grp" id="rbgWR">'+rbBox(16,62,62,84,10,-14,'#4A6072')+'</div>'+
-    '<div class="rbx-grp" id="rbgCast">'+rbBox(22,20,22,0,27,42,'#8A99A3')+'</div></div>';
+  const P=rbCarParts(),grp=(id,h)=>'<div class="rbx-grp" id="'+id+'">'+h+'</div>';
+  const model='<div class="rbx-model" id="rbModel" data-sc="'+rbCarScale()*0.9+'"><div class="rbr-shadow" id="rbgShadow"></div>'+grp('rbgBody',P.chassis)+grp('rbgBat',P.battery)+grp('rbgUno',P.uno)+grp('rbgDrv',P.driver)+grp('rbgHead',P.sensor)+
+    grp('rbgWL',P.left)+grp('rbgWR',P.right)+grp('rbgCast',P.caster)+grp('rbgWire',P.wires)+'</div>';
   const steps=[['Sketch your idea','Draw the robot on paper and write the sizes.'],['Measure the parts','Measure motors and sensors so they fit. Practise with the Vernier caliper in the Physics lab.'],
     ['Build the 3D model','Join simple shapes: boxes, cylinders and holes.'],['Export the file','Save the model as an STL file for printing.'],
     ['Slice and print','Slicer software turns the model into layers for the 3D printer.'],['Assemble and test','Fit the motors, wheels and sensors, then test the robot.']];
   const mats=[['3D printer','Builds the part layer by layer.'],['PLA filament','The plastic the printer melts. Made from plants.'],['Design software','Free 3D design tools that run in a browser.'],['Caliper','Measures parts to a tenth of a millimetre.']];
   setTimeout(rbModelWire,0);
   return '<div class="rbx-two"><div class="card rbx-pad"><div style="font-weight:700;margin-bottom:8px">Robot car model</div>'+
-      '<div class="rbx-stage" id="rbStage" tabindex="0" role="application" aria-label="3D robot model. Drag or use the arrow keys to rotate.">'+model+'</div>'+
-      '<div class="rbx-ctl"><button class="btn teal" id="rbExBtn" onclick="rbExplode()">Take apart</button><span class="muted" style="font-size:13px">Drag the model to rotate it.</span></div>'+
-      '<div class="rbx-legend"><span><i style="background:#0E7C6B"></i>Chassis</span><span><i style="background:#2F6FDB"></i>Electronics box</span><span><i style="background:#F5A524"></i>Sensor mount</span><span><i style="background:#4A6072"></i>Wheels</span><span><i style="background:#8A99A3"></i>Caster wheel</span></div></div>'+
+      '<div class="rbx-stage rbr-stage" id="rbStage" tabindex="0" role="application" aria-label="3D robot model. Drag or use the arrow keys to rotate.">'+model+'</div>'+
+      '<div class="rbx-ctl"><button class="btn teal" id="rbExBtn" onclick="rbExplode()">Take apart</button><span class="muted" style="font-size:13px">Drag the model to rotate it. Take it apart to see each part on its own.</span></div>'+
+      '<div class="rbx-legend"><span><i style="background:#CFA466"></i>Wooden chassis</span><span><i style="background:#1F7A4D"></i>Battery holder</span><span><i style="background:#00868F"></i>Arduino Uno</span><span><i style="background:#C0161D"></i>Motor driver</span><span><i style="background:#1657B7"></i>Distance sensor</span><span><i style="background:#F2C21A"></i>Motors and wheels</span><span><i style="background:#B9BEC4"></i>Caster wheel</span></div></div>'+
     '<div class="card"><div class="rbx-pad" style="padding-bottom:4px"><div style="font-weight:700">From idea to robot part</div></div>'+
       steps.map((s,i)=>'<div class="rbx-step"><i>'+(i+1)+'</i><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>').join('')+
       '<div class="rbx-pad" style="padding-top:6px">'+
@@ -3591,45 +3588,39 @@ const RB_CARTX=(function(){
     can:'linear-gradient(to bottom,#DADDE1 0 12%,#B3B8BD 12% 16%,#DADDE1 16% 84%,#9FA4A9 84%)',canCap:'radial-gradient(circle closest-side,#F4F1E8 0 22%,#8E9398 23% 34%,#C9CED3 35% 100%)',
     capTop:'radial-gradient(circle closest-side,#D9DCE0 0 70%,#8E9398 71%),linear-gradient(#D9DCE0,#D9DCE0)'};
 })();
-function rbCar3d(){
-  const L=rb.live,T=RB_CARTX,ux=4,uz=-26,lx=2,lz=30,bx=-64,sc=window.innerWidth<520?0.95:window.innerWidth<900?1.25:1.55;
+function rbCarScale(){return window.innerWidth<520?0.95:window.innerWidth<900?1.25:1.55;}
+/* the sensor car as separate groups, so one view can show it whole and another can take it apart */
+function rbCarParts(){
+  const L=rb.live,T=RB_CARTX,ux=4,uz=-26,lx=2,lz=30,bx=-64;
   const wheel=z=>'<div style="left:0;top:0;transform:translate3d(-60px,34px,'+z+'px)"><div class="mw-sz" style="left:0;top:0">'+rbCyl(30,16,0,0,0,'z',['linear-gradient(#17181A,#17181A)','linear-gradient(#2E2F33,#2E2F33)'],T.wheel,T.wheel,24,false)+'</div></div>';
   const motor=s=>rbRB(37,22,19,-53.5,34,s*36.5,'#F2C21A',{front:T.gear,back:T.gear})+rbCyl(9.5,26,-22,34,s*36.5,'x',T.can,T.canCap,T.canCap,14)+rbCyl(2.4,24,-60,34,s*50,'z','linear-gradient(#F4F1E8,#F4F1E8)',null,null,8);
   const post=(x,z)=>rbCyl(2,6,x,14,z,'y','linear-gradient(#C9A24A,#C9A24A)',null,null,6);
-  setTimeout(mwWire,0);
-  return '<div class="'+(L.spin?'mw-on':'')+'"><div class="rbx-stage rbr-stage" id="mwStage" tabindex="0" role="application" aria-label="3D model of the sensor car. Drag or use the arrow keys to rotate."><div class="rbx-model" id="mwModel" data-sc="'+sc+'" style="transform:scale('+sc+') rotateX('+mw.rx+'deg) rotateY('+mw.ry+'deg)">'+
-    '<div class="rbr-shadow"></div>'+
-    /* wooden chassis */
-    rbRB(200,6,110,0,20,0,'#CFA466',{top:T.wood,bottom:T.wood})+
-    /* two BO gear motors, axles and wheels */
-    motor(1)+motor(-1)+wheel(67)+wheel(-67)+
-    /* front caster wheel */
-    rbCyl(2.2,18,62,32,10,'y','linear-gradient(#C9A24A,#C9A24A)',null,null,6)+rbCyl(2.2,18,62,32,-10,'y','linear-gradient(#C9A24A,#C9A24A)',null,null,6)+rbRB(30,2,30,68,42,0,'#B9BEC4')+rbCyl(10,10,70,48,0,'y',T.steel,T.capTop,T.capTop,14)+
-    '<div style="left:0;top:0;transform:translate3d(70px,55px,0)"><div class="rbr-ball"></div><div class="rbr-ball" style="transform:rotateY(90deg)"></div><div class="rbr-ball" style="transform:rotateX(90deg)"></div><div class="rbr-ball" style="transform:rotateY(45deg)"></div><div class="rbr-ball" style="transform:rotateY(-45deg)"></div></div>'+
-    /* 4 x AA battery holder */
-    rbRB(62,7,58,bx,13.5,0,'#151517',{top:T.tray})+rbRB(3,13,58,bx-31,10.5,0,'#151517')+rbRB(3,13,58,bx+31,10.5,0,'#151517')+
-    [-21.6,-7.2,7.2,21.6].map((z,i)=>rbCyl(6.8,50,bx,4.4,z,'x',T.cell(i%2),T.cellCap,T.cellCap,12)).join('')+
-    /* Arduino Uno */
-    post(ux-30,uz-22)+post(ux+30,uz-22)+post(ux-30,uz+22)+post(ux+30,uz+22)+
+  return {chassis:rbRB(200,6,110,0,20,0,'#CFA466',{top:T.wood,bottom:T.wood}),
+    left:motor(1)+wheel(67),right:motor(-1)+wheel(-67),
+    caster:rbCyl(2.2,18,62,32,10,'y','linear-gradient(#C9A24A,#C9A24A)',null,null,6)+rbCyl(2.2,18,62,32,-10,'y','linear-gradient(#C9A24A,#C9A24A)',null,null,6)+rbRB(30,2,30,68,42,0,'#B9BEC4')+rbCyl(10,10,70,48,0,'y',T.steel,T.capTop,T.capTop,14)+
+    '<div style="left:0;top:0;transform:translate3d(70px,55px,0)"><div class="rbr-ball"></div><div class="rbr-ball" style="transform:rotateY(90deg)"></div><div class="rbr-ball" style="transform:rotateX(90deg)"></div><div class="rbr-ball" style="transform:rotateY(45deg)"></div><div class="rbr-ball" style="transform:rotateY(-45deg)"></div></div>',
+    battery:rbRB(62,7,58,bx,13.5,0,'#151517',{top:T.tray})+rbRB(3,13,58,bx-31,10.5,0,'#151517')+rbRB(3,13,58,bx+31,10.5,0,'#151517')+
+    [-21.6,-7.2,7.2,21.6].map((z,i)=>rbCyl(6.8,50,bx,4.4,z,'x',T.cell(i%2),T.cellCap,T.cellCap,12)).join(''),
+    uno:post(ux-30,uz-22)+post(ux+30,uz-22)+post(ux-30,uz+22)+post(ux+30,uz+22)+
     rbRB(68,2,53,ux,10,uz,'#00868F',{top:T.uno})+rbRB(16,11,12,ux-30,3.5,uz-13,'#C9CDD2',{left:T.usb})+rbRB(14,11,9,ux-29,3.5,uz+16,'#1B1B1D',{left:T.jack})+
     rbRB(44,8,2.6,ux+9,5,uz-24.2,'#121213',{top:T.hdr})+rbRB(38,8,2.6,ux+13,5,uz+24.2,'#121213',{top:T.hdr})+rbRB(34,3,8,ux+12,7.5,uz+12,'#1C1D1F')+rbRB(10,3.5,4,ux-9,7.2,uz-3,'#C9CDD2')+
-    rbCyl(3,6,ux-17,6,uz+3,'y',T.steel,T.capTop,T.capTop,10)+rbCyl(3,6,ux-17,6,uz+11,'y',T.steel,T.capTop,T.capTop,10)+
-    /* L298N motor driver */
-    post(lx-18,lz-18)+post(lx+18,lz-18)+post(lx-18,lz+18)+post(lx+18,lz+18)+
+    rbCyl(3,6,ux-17,6,uz+3,'y',T.steel,T.capTop,T.capTop,10)+rbCyl(3,6,ux-17,6,uz+11,'y',T.steel,T.capTop,T.capTop,10),
+    driver:post(lx-18,lz-18)+post(lx+18,lz-18)+post(lx-18,lz+18)+post(lx+18,lz+18)+
     rbRB(43,2,43,lx,10,lz,'#C0161D',{top:T.l298})+rbRB(12,24,24,lx-15,-3,lz,'#1A1A1C',{front:T.fins,back:T.fins,top:T.fins})+rbRB(4,17,19,lx-7,0.5,lz,'#101011')+
     rbRB(10,10,8,lx+2,4,lz+17.5,'#1E6BD6',{top:T.term})+rbRB(10,10,8,lx+2,4,lz-17.5,'#1E6BD6',{top:T.term})+rbRB(8,10,15,lx+17.5,4,lz-6,'#1E6BD6')+rbRB(3,7,14,lx+17.5,5.5,lz+11,'#121213')+
-    rbCyl(4,11,lx+6,3.5,lz+6,'y','linear-gradient(#1B1B1D,#1B1B1D)',T.capTop,T.capTop,10)+rbCyl(4,11,lx+6,3.5,lz-5,'y','linear-gradient(#1B1B1D,#1B1B1D)',T.capTop,T.capTop,10)+
-    /* mini breadboard and HC-SR04 sensor */
-    rbRB(35,9,47,72,12.5,0,'#F4F2EB',{top:T.bread})+rbRB(3,3,11,82.5,6,0,'#121213')+rbRB(1.8,20,45,84,-3,0,'#1657B7',{right:T.sr,left:T.srb})+
-    rbCyl(8,12,91,-4,13.5,'x',T.steel,T.mesh,T.mesh,16)+rbCyl(8,12,91,-4,-13.5,'x',T.steel,T.mesh,T.mesh,16)+
-    /* jumper wires */
-    rbArc([82,5,-4.5],[ux+2,1,uz+24.2],15,'#D32F2F')+rbArc([82,5,-1.5],[ux+8,1,uz+24.2],18,'#1D1D1F')+rbArc([82,5,1.5],[ux+24,1,uz-24.2],24,'#2E9E4F')+rbArc([82,5,4.5],[ux+18,1,uz-24.2],27,'#F2C230')+
+    rbCyl(4,11,lx+6,3.5,lz+6,'y','linear-gradient(#1B1B1D,#1B1B1D)',T.capTop,T.capTop,10)+rbCyl(4,11,lx+6,3.5,lz-5,'y','linear-gradient(#1B1B1D,#1B1B1D)',T.capTop,T.capTop,10),
+    sensor:rbRB(35,9,47,72,12.5,0,'#F4F2EB',{top:T.bread})+rbRB(3,3,11,82.5,6,0,'#121213')+rbRB(1.8,20,45,84,-3,0,'#1657B7',{right:T.sr,left:T.srb})+
+    rbCyl(8,12,91,-4,13.5,'x',T.steel,T.mesh,T.mesh,16)+rbCyl(8,12,91,-4,-13.5,'x',T.steel,T.mesh,T.mesh,16),
+    wires:rbArc([82,5,-4.5],[ux+2,1,uz+24.2],15,'#D32F2F')+rbArc([82,5,-1.5],[ux+8,1,uz+24.2],18,'#1D1D1F')+rbArc([82,5,1.5],[ux+24,1,uz-24.2],24,'#2E9E4F')+rbArc([82,5,4.5],[ux+18,1,uz-24.2],27,'#F2C230')+
     rbArc([ux+6,1,uz-24.2],[lx+17.5,2,lz+6],30,'#1E63D0')+rbArc([ux+10,1,uz-24.2],[lx+17.5,2,lz+9.5],33,'#8A4FD6')+rbArc([ux,1,uz-24.2],[lx+17.5,2,lz+13],36,'#FF8A1F')+rbArc([ux-4,1,uz-24.2],[lx+17.5,2,lz+16],39,'#F4F1E8')+
     rbArc([bx+31,6,-4],[lx+17.5,-1,lz-9],16,'#D32F2F')+rbArc([bx+31,6,4],[lx+17.5,-1,lz-3],13,'#1D1D1F')+
-    rbArc([-12,17,50],[lx,-1,lz+17.5],10,'#D32F2F')+rbArc([-12,17,53],[lx+4,-1,lz+17.5],8,'#1D1D1F')+rbArc([-26,17,4],[lx,-1,lz-17.5],12,'#D32F2F')+rbArc([-30,17,7],[lx+4,-1,lz-17.5],10,'#1D1D1F')+
-    /* sensor beam */
-    '<div class="rbr-beam"></div>'+
-    '</div></div></div>';
+    rbArc([-12,17,50],[lx,-1,lz+17.5],10,'#D32F2F')+rbArc([-12,17,53],[lx+4,-1,lz+17.5],8,'#1D1D1F')+rbArc([-26,17,4],[lx,-1,lz-17.5],12,'#D32F2F')+rbArc([-30,17,7],[lx+4,-1,lz-17.5],10,'#1D1D1F')};
+}
+function rbCar3d(){
+  const L=rb.live,P=rbCarParts(),sc=rbCarScale();
+  setTimeout(mwWire,0);
+  return '<div class="'+(L.spin?'mw-on':'')+'"><div class="rbx-stage rbr-stage" id="mwStage" tabindex="0" role="application" aria-label="3D model of the sensor car. Drag or use the arrow keys to rotate."><div class="rbx-model" id="mwModel" data-sc="'+sc+'" style="transform:scale('+sc+') rotateX('+mw.rx+'deg) rotateY('+mw.ry+'deg)">'+
+    '<div class="rbr-shadow"></div>'+P.chassis+P.left+P.right+P.caster+P.battery+P.uno+P.driver+P.sensor+P.wires+'<div class="rbr-beam"></div></div></div></div>';
 }
 function rbCarWire(){
   const box=(x,y,w,h,f,t,s)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+f+'" stroke="#11212D" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2-(s?4:-4))+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">'+t+'</text>'+(s?'<text x="'+(x+w/2)+'" y="'+(y+h/2+13)+'" text-anchor="middle" font-size="10.5" fill="#fff" opacity=".9">'+s+'</text>':'');

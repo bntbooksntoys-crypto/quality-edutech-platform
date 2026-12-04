@@ -382,6 +382,26 @@ footer.legal{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:20
 .rbl-arena{position:relative;aspect-ratio:200/120;border-radius:12px;border:6px solid #22343F;overflow:hidden;background:#F7FAF9;background-image:linear-gradient(#E3EAE8 1px,transparent 1px),linear-gradient(90deg,#E3EAE8 1px,transparent 1px);background-size:10% 16.667%}
 .rbl-bot{position:absolute;width:12%;transform:translate(-50%,-50%)}
 .rbl-bot svg{display:block;width:100%}
+.rbi{border-radius:14px;overflow:hidden;border:1px solid #0B5F66;background:#fff}
+.rbi-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#00868F;padding:10px 12px}
+.rbi-b{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:#075C63;cursor:pointer}
+.rbi-b:hover{background:#E3F6F7}.rbi-b[disabled]{opacity:.5;cursor:not-allowed}
+.rbi-b.go{background:#FFD23F;color:#11212D}.rbi-b.go:hover{background:#FFDD6B}
+.rbi-b.flat{background:rgba(255,255,255,.16);color:#fff}.rbi-b.flat:hover{background:rgba(255,255,255,.28)}
+.rbi-sp{flex:1}
+.rbi-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#E8F1F2;border-bottom:1px solid #C9DADC;padding:0 12px;font-size:13px}
+.rbi-file b{background:#fff;border:1px solid #C9DADC;border-bottom-color:#fff;border-radius:8px 8px 0 0;padding:7px 12px;margin-bottom:-1px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.rbi-file span{color:#55606A}
+.rbi-code{margin:0;max-height:440px;overflow:auto;background:#fff;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#11212D;counter-reset:l;padding:8px 0;white-space:pre;tab-size:2}
+.rbi-code span{display:block;counter-increment:l;padding-right:14px}
+.rbi-code span::before{content:counter(l);display:inline-block;width:38px;margin-right:12px;padding-right:8px;text-align:right;color:#93A1AB;border-right:1px solid #E3E9EC;user-select:none}
+.rbi-code i{font-style:normal;color:#5E7F5A}
+.rbi-out{background:#11212D;color:#E6EDF1;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:10px 14px;min-height:96px;max-height:200px;overflow:auto;white-space:pre-wrap}
+.rbi-out .ok{color:#7CE0A1}.rbi-out .bad{color:#FF9A8B}.rbi-out .dim{color:#93A1AB}
+.rbi-prog{height:6px;background:#22343F}.rbi-prog i{display:block;height:100%;width:0;background:#FFD23F;transition:width .15s}
+.rbi-mon{background:#0B141A;color:#B8F5C8;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 12px;height:150px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+.rbi-keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rbi-keys button{min-width:38px;height:36px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.rbi-keys button:hover{background:var(--canvas)}
 .rbl-pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin:16px 0}
 .rbl-pad button{height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 .rbl-pad button.on{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -722,28 +742,50 @@ select.rbtk-search{font-weight:600;cursor:pointer}
 .cs-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .cs-cats button{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .cs-cats button i{width:12px;height:12px;border-radius:50%;background:var(--c)}.cs-cats button.on{background:var(--canvas);border-color:var(--line)}
-.cs-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:520px;overflow:auto}
-.cs-pb{text-align:left;border:0;border-radius:8px;padding:8px 10px;background:var(--c);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:grab;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.cs-list{display:flex;flex-direction:column;gap:9px;margin-top:10px;max-height:520px;overflow:auto;padding:2px 2px 10px}
+.cs-pb{position:relative;text-align:left;border:1px solid rgba(0,0,0,.24);border-radius:6px;padding:9px 10px 8px;background:var(--c);color:#fff;font:inherit;font-size:13px;font-weight:600;line-height:1.7;cursor:grab;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.cs-pb::before,.cs-b::before{content:'';position:absolute;left:14px;top:-1px;width:22px;height:6px;border-radius:0 0 6px 6px;background:rgba(0,0,0,.2)}
+.cs-pb::after,.cs-b::after,.cs-hat::after{content:'';position:absolute;left:14px;bottom:-7px;width:22px;height:6px;border-radius:0 0 6px 6px;background:var(--c);border:1px solid rgba(0,0,0,.24);border-top:0;z-index:2;pointer-events:none}
+.cs-pb.cap::after,.cs-b.cap::after,.cs-pb.hat::before{display:none}
+.cs-pb.hat{border-radius:18px 44px 6px 6px/18px 24px 6px 6px;padding-top:12px}
+.cs-pb.c{padding-bottom:26px;background-image:linear-gradient(#fff,#fff);background-repeat:no-repeat;background-position:right -1px bottom 9px;background-size:calc(100% - 16px) 9px}
+.cs-pelse{display:block;margin-top:14px}
 .cs-pb:hover{filter:brightness(1.08)}.cs-tip{font-size:12.5px;color:var(--slate);line-height:1.45;margin-top:8px}
+.cs-ph{display:inline-block;font-style:normal;background:#fff;color:#11212D;border-radius:999px;padding:0 8px;min-width:22px;text-align:center;font-size:12px;line-height:1.55;border:1px solid rgba(0,0,0,.2);vertical-align:middle}
+.cs-ph.dd{background:rgba(0,0,0,.22);color:#fff;border-radius:6px}.cs-ph.col{width:22px;height:18px;padding:0}
+.cs-ph.hex{width:44px;height:18px;padding:0;border:0;border-radius:0;background:rgba(0,0,0,.28);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.cs-flag{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1E9E4A;color:#fff;font-style:normal;font-size:10px;border:1.5px solid rgba(255,255,255,.85);vertical-align:middle;padding-left:1px}
 .cs-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.cs-scripts{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;min-height:300px;background:repeating-linear-gradient(0deg,#EEF2F4 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#EEF2F4 0 1px,#FAFBFC 1px 22px);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
-.cs-script{min-width:230px;max-width:100%}
-.cs-hat{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#B07A00;color:#fff;font-weight:700;font-size:13px;border-radius:16px 16px 4px 4px;padding:8px 10px 7px}
-.cs-hat button,.cs-tools button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:6px;width:22px;height:22px;cursor:pointer;font-weight:700;line-height:1;padding:0}
-.cs-stack{display:flex;flex-direction:column;gap:3px;min-height:30px;padding:4px 0 4px 0;border-radius:6px;border:2px dashed transparent}
-.cs-stack.tgt{border-color:#E8A317;background:rgba(232,163,23,.08)}
-.cs-b .cs-stack{margin:3px 0 3px 14px;padding-left:6px;border-left:6px solid var(--c);border-radius:0 6px 6px 0;background:rgba(255,255,255,.92)}
-.cs-b .cs-stack.tgt{border-color:#E8A317;border-left-color:var(--c)}
-.cs-b{background:var(--c);border-radius:8px;color:#fff;font-size:13px;font-weight:600;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);cursor:grab}
-.cs-bh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px}.cs-tools{margin-left:auto;display:flex;gap:4px}
-.cs-in{border:0;border-radius:10px;padding:3px 7px;font:inherit;font-size:12.5px;font-weight:600;color:#11212D;background:#fff;max-width:150px}
-input.cs-in[type=color]{padding:0;width:26px;height:22px}.cs-cond{display:inline-flex;gap:4px;flex-wrap:wrap;background:rgba(0,0,0,.18);border-radius:10px;padding:2px 4px}
+.cs-scripts{display:flex;flex-wrap:wrap;gap:22px 18px;align-items:flex-start;min-height:420px;background:radial-gradient(#C9D3DA 1.2px,transparent 1.4px) 0 0/22px 22px,#F7F9FA;border:1px solid var(--line);border-radius:12px;padding:16px 14px 20px;overflow:auto}
+.cs-script{min-width:230px;max-width:100%;filter:drop-shadow(0 2px 2px rgba(17,33,45,.14))}
+.cs-hat{--c:#B07A00;position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c);color:#fff;font-weight:700;font-size:13px;border:1px solid rgba(0,0,0,.24);border-radius:20px 56px 6px 6px/20px 28px 6px 6px;padding:13px 12px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);width:max-content;max-width:100%;min-width:200px}
+.cs-hat button,.cs-tools button{border:0;background:rgba(0,0,0,.22);color:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer;font-weight:700;font-size:12px;line-height:1;padding:0}
+.cs-hat button:hover,.cs-tools button:hover{background:rgba(0,0,0,.4)}
+.cs-stack{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:30px;padding:0 0 9px;border-radius:6px}
+.cs-script>.cs-stack{margin-top:-1px}
+.cs-stack.tgt{box-shadow:inset 3px 0 0 #E8A317;background:rgba(232,163,23,.1)}
+.cs-b{position:relative;background:var(--c);border:1px solid rgba(0,0,0,.24);border-radius:6px;color:#fff;font-size:13px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.28);cursor:grab;margin-top:-1px;min-width:120px;max-width:100%}
+.cs-b.c{min-width:210px}
+.cs-b.c>.cs-stack{margin:0 -1px 0 16px;padding:0 0 9px 0;min-height:34px;background:radial-gradient(#C9D3DA 1.2px,transparent 1.4px) 0 0/22px 22px,#F7F9FA;border:1px solid rgba(0,0,0,.24);border-right:0;border-radius:7px 0 0 7px}
+.cs-b.c>.cs-stack::before{content:'';position:absolute;left:14px;top:-1px;width:22px;height:6px;border-radius:0 0 6px 6px;background:var(--c);border:1px solid rgba(0,0,0,.24);border-top:0;z-index:2;pointer-events:none}
+.cs-b.c>.cs-stack.tgt{box-shadow:inset 3px 0 0 #E8A317;background:#FFF6DF}
+.cs-b.c>.cs-stack>.cs-b:first-child{margin-top:0}
+.cs-arm{height:16px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:13px;line-height:1}
+.cs-bh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 9px 7px}.cs-bh.cs-else{padding:5px 9px}.cs-tools{margin-left:auto;display:flex;gap:4px;padding-left:8px}
+@media(hover:hover){.cs-b>.cs-bh>.cs-tools{opacity:0;transition:opacity .12s}.cs-b>.cs-bh:hover>.cs-tools,.cs-tools:focus-within{opacity:1}}
+.cs-b.run{box-shadow:0 0 0 2px #FFE27A,0 0 10px 3px rgba(255,214,60,.85);z-index:3}
+.cs-script.run>.cs-hat{box-shadow:0 0 0 2px #FFE27A,0 0 10px 3px rgba(255,214,60,.85)}
+.cs-in{border:1px solid rgba(0,0,0,.2);border-radius:999px;padding:2px 8px;font:inherit;font-size:12.5px;font-weight:600;color:#11212D;background:#fff;max-width:150px;text-align:center;min-width:30px}
+select.cs-in{background:rgba(0,0,0,.22);color:#fff;border-radius:6px;text-align:left;padding:3px 4px}select.cs-in option{color:#11212D;background:#fff}
+input.cs-in[type=color]{padding:0;width:26px;height:22px;min-width:0;border-radius:6px}
+.cs-cond{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.26);padding:3px 15px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}
 .cs-empty{font-size:12.5px;color:var(--slate);font-weight:500;padding:6px 8px}
 .cs-go,.cs-stop{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:#fff;cursor:pointer}.cs-go{background:#1E9E4A}.cs-go.on{box-shadow:0 0 0 3px rgba(30,158,74,.35)}.cs-stop{background:#C8102E}
-.cs-stage{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none;outline-offset:2px}
+.cs-stage{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 8px rgba(17,33,45,.12);overflow:hidden;touch-action:none;outline-offset:2px}
 .cs-stage canvas{position:absolute;inset:0;width:100%;height:100%}.cs-stage #csStamps{position:absolute;inset:0;pointer-events:none}
-.cs-spr{position:absolute;aspect-ratio:1;cursor:pointer}.cs-spr svg{width:100%;height:100%;display:block}
-.cs-say{position:absolute;max-width:48%;background:#fff;border:2px solid #55606A;border-radius:12px;padding:5px 9px;font-size:13px;font-weight:600;color:#11212D;pointer-events:none}
+.cs-spr{position:absolute;aspect-ratio:1;cursor:pointer}.cs-spr svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 2.5px rgba(17,33,45,.45))}
+.cs-say{position:absolute;max-width:48%;background:#fff;border:2px solid #55606A;border-radius:14px;padding:6px 10px;font-size:13px;font-weight:600;color:#11212D;pointer-events:none;box-shadow:0 2px 6px rgba(17,33,45,.2)}
+.cs-say::after{content:'';position:absolute;left:12px;bottom:-9px;width:12px;height:12px;background:#fff;border-right:2px solid #55606A;border-bottom:2px solid #55606A;transform:rotate(45deg) skew(12deg,12deg);margin-bottom:2px}
 .cs-vars{position:absolute;left:6px;top:6px;display:flex;flex-direction:column;gap:4px;pointer-events:none}.cs-vars span{background:#C94F1C;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600}.cs-vars b{background:rgba(0,0,0,.25);border-radius:4px;padding:0 5px;margin-left:4px}
 .cs-xy{font:12.5px ui-monospace,Menlo,monospace;color:var(--slate);margin-top:6px;white-space:pre}
 .cs-keys{display:flex;gap:6px;margin-top:8px}.cs-keys button{flex:1;min-height:38px;border:1px solid var(--line);background:var(--card);border-radius:8px;font:inherit;font-weight:700;cursor:pointer;touch-action:none}
@@ -3254,12 +3296,24 @@ const CS_B={
 };
 const CS_KEYS=['space','up arrow','down arrow','left arrow','right arrow','a','d','s','w'];
 const CS_KEYMAP={' ':'space',ArrowUp:'up arrow',ArrowDown:'down arrow',ArrowLeft:'left arrow',ArrowRight:'right arrow',a:'a',d:'d',s:'s',w:'w'};
-const CS_SPR=[['Robo','<rect x="12" y="16" width="40" height="36" rx="9" fill="#0E7C6B"/><path d="M32 16V6" stroke="#11212D" stroke-width="3"/><circle cx="32" cy="5" r="4" fill="#E8A317"/><circle cx="24" cy="31" r="6" fill="#fff"/><circle cx="40" cy="31" r="6" fill="#fff"/><circle cx="25.500" cy="31" r="2.600" fill="#11212D"/><circle cx="41.500" cy="31" r="2.600" fill="#11212D"/><rect x="24" y="42" width="16" height="4" rx="2" fill="#fff"/><rect x="5" y="26" width="7" height="14" rx="3" fill="#0A5C50"/><rect x="52" y="26" width="7" height="14" rx="3" fill="#0A5C50"/>'],
- ['Rocket','<path d="M32 4c11 9 14 24 12 40H20C18 28 21 13 32 4z" fill="#F4F7FA" stroke="#55606A" stroke-width="2"/><circle cx="32" cy="24" r="6" fill="#2F6FDB"/><path d="M20 36l-9 12 10-3zM44 36l9 12-10-3z" fill="#D32F2F"/><path d="M26 44h12l-6 14z" fill="#E8A317"/>'],
- ['Fish','<path d="M8 32c8-14 28-16 40 0-12 16-32 14-40 0z" fill="#E8A317"/><path d="M46 32l12-10v20z" fill="#D9701A"/><circle cx="20" cy="29" r="3" fill="#11212D"/><path d="M26 24c4 5 4 11 0 16" stroke="#D9701A" stroke-width="2" fill="none"/>'],
- ['Star','<path d="M32 5l8 17 19 2-14 13 4 19-17-10-17 10 4-19L5 24l19-2z" fill="#F2C230" stroke="#B07A00" stroke-width="2"/><circle cx="26" cy="29" r="2.500" fill="#11212D"/><circle cx="38" cy="29" r="2.500" fill="#11212D"/><path d="M27 37q5 4 10 0" stroke="#11212D" stroke-width="2" fill="none"/>'],
- ['Ball','<circle cx="32" cy="32" r="24" fill="#D32F2F"/><path d="M12 22c12 8 28 8 40 0M12 42c12-8 28-8 40 0" stroke="#fff" stroke-width="3" fill="none"/>']];
-const CS_BACK=[['Plain','#FFFFFF'],['Sky','linear-gradient(#BFE3FF 0 70%,#8FCB7A 70%)'],['Space','radial-gradient(circle at 30% 30%,#27365A,#0B1020)'],['Sea','linear-gradient(#7FD3F0,#1C6FA8)'],['Grid','repeating-linear-gradient(0deg,#E6ECF0 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,#E6ECF0 0 1px,#fff 1px 30px)']];
+const CS_SPR=[['Robo','<defs><linearGradient id="csA1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35CDB0"/><stop offset="1" stop-color="#0A6B5C"/></linearGradient><linearGradient id="csA2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22343F"/><stop offset="1" stop-color="#0B141A"/></linearGradient></defs><path d="M32 15V7" stroke="#55606A" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="4" fill="#F2B21A" stroke="#B07A00"/><rect x="4" y="27" width="8" height="15" rx="4" fill="#0A5C50"/><rect x="52" y="27" width="8" height="15" rx="4" fill="#0A5C50"/><rect x="17" y="52" width="10" height="7" rx="3" fill="#22343F"/><rect x="37" y="52" width="10" height="7" rx="3" fill="#22343F"/><rect x="11" y="15" width="42" height="38" rx="10" fill="url(#csA1)" stroke="#064A40" stroke-width="1.5"/><path d="M18 19.5h20" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><rect x="16" y="23" width="32" height="15" rx="7" fill="url(#csA2)"/><circle cx="25" cy="30.5" r="4.2" fill="#7CF5E0"/><circle cx="39" cy="30.5" r="4.2" fill="#7CF5E0"/><circle cx="26.2" cy="29.3" r="1.4" fill="#fff"/><circle cx="40.2" cy="29.3" r="1.4" fill="#fff"/><rect x="23" y="42" width="18" height="6" rx="3" fill="#064A40"/><path d="M27.5 42v6M32 42v6M36.5 42v6" stroke="#35CDB0" stroke-width="1"/><circle cx="16" cy="46" r="1.3" fill="#064A40"/><circle cx="48" cy="46" r="1.3" fill="#064A40"/>'],
+ ['Rocket','<defs><linearGradient id="csB1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9D3DA"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A9B6BF"/></linearGradient><linearGradient id="csB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".5" stop-color="#FF9A2E"/><stop offset="1" stop-color="#E5391F"/></linearGradient><radialGradient id="csB3" cx=".35" cy=".3"><stop offset="0" stop-color="#BFE6FF"/><stop offset="1" stop-color="#1F5FBF"/></radialGradient></defs><g transform="rotate(90 32 32)"><path d="M25 45h14l-7 16z" fill="url(#csB2)"/><path d="M21 34l-10 14 11-3zM43 34l10 14-11-3z" fill="#D32F2F" stroke="#8E1B1B"/><path d="M32 3c11 9 14 25 11 42H21C18 28 21 12 32 3z" fill="url(#csB1)" stroke="#55606A" stroke-width="1.5"/><path d="M32 3c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#D32F2F"/><circle cx="32" cy="27" r="6.5" fill="url(#csB3)" stroke="#55606A" stroke-width="1.5"/><path d="M23 40h18" stroke="#55606A" stroke-width="1.5"/></g>'],
+ ['Fish','<defs><linearGradient id="csC1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB02E"/><stop offset=".55" stop-color="#F57C1F"/><stop offset="1" stop-color="#FFD9A0"/></linearGradient></defs><g transform="translate(64 0) scale(-1 1)"><path d="M45 32l14-12c-2 8-2 16 0 24z" fill="#E0661A" stroke="#A84A0F"/><path d="M26 19c4-7 10-8 14-6-3 3-4 6-4 9z" fill="#E0661A"/><path d="M7 32c9-15 29-17 41 0-12 17-32 15-41 0z" fill="url(#csC1)" stroke="#A84A0F" stroke-width="1.5"/><path d="M27 21c4 6 4 16 0 22M35 22c3 5 3 14 0 19" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 36c3 3 3 6 0 8" stroke="#A84A0F" stroke-width="1.5" fill="none"/><circle cx="17" cy="29" r="4" fill="#fff"/><circle cx="16.2" cy="29" r="2.2" fill="#11212D"/><circle cx="15.6" cy="28.2" r=".8" fill="#fff"/><path d="M9 35q3 2 6 0" stroke="#A84A0F" stroke-width="1.2" fill="none"/></g>'],
+ ['Star','<defs><radialGradient id="csD1" cx=".4" cy=".35"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".6" stop-color="#F7C92B"/><stop offset="1" stop-color="#E09A0A"/></radialGradient></defs><path d="M32 4l8.300 17.200 18.900 2.400-13.900 13 3.700 18.700L32 46l-17 9.300 3.700-18.700-13.900-13 18.900-2.400z" fill="url(#csD1)" stroke="#B07A00" stroke-width="2" stroke-linejoin="round"/><ellipse cx="25.500" cy="30" rx="2.600" ry="3.400" fill="#11212D"/><ellipse cx="38.500" cy="30" rx="2.600" ry="3.400" fill="#11212D"/><circle cx="26.300" cy="28.800" r=".9" fill="#fff"/><circle cx="39.300" cy="28.800" r=".9" fill="#fff"/><path d="M26 38q6 5 12 0" stroke="#11212D" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="21" cy="36" r="2.500" fill="#FF8A65" opacity=".6"/><circle cx="43" cy="36" r="2.500" fill="#FF8A65" opacity=".6"/>'],
+ ['Ball','<defs><radialGradient id="csE1" cx=".35" cy=".3"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/></radialGradient><clipPath id="csE2"><circle cx="32" cy="32" r="25"/></clipPath></defs><g clip-path="url(#csE2)"><rect x="7" y="7" width="50" height="50" fill="#F4F7FA"/><path d="M32 32L7 7h25z" fill="#D32F2F"/><path d="M32 32L57 20v25z" fill="#2F6FDB"/><path d="M32 32L20 57h24z" fill="#F2C230"/><path d="M32 32L7 30v20z" fill="#2E9E4F"/></g><circle cx="32" cy="32" r="5" fill="#fff" stroke="#C9D3DA"/><circle cx="32" cy="32" r="25" fill="url(#csE1)" stroke="#55606A" stroke-width="1.5"/>'],
+ ['Car','<defs><linearGradient id="csF1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B5B"/><stop offset="1" stop-color="#C21F1F"/></linearGradient><linearGradient id="csF2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F1FF"/><stop offset="1" stop-color="#7FB6DD"/></linearGradient></defs><path d="M5 40c0-6 3-8 9-9l6-10c2-3 4-4 8-4h12c4 0 6 1 9 4l6 9c5 1 6 4 6 9v3c0 2-1 3-3 3H8c-2 0-3-1-3-3z" fill="url(#csF1)" stroke="#8E1B1B" stroke-width="1.5"/><path d="M22 30l4-7c1-1 2-2 4-2h3v9zM36 21h4c2 0 3 1 4 2l5 7H36z" fill="url(#csF2)" stroke="#8E1B1B"/><path d="M8 37h46" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="54" y="35" width="5" height="4" rx="1.500" fill="#FFE27A"/><rect x="5" y="36" width="3" height="4" rx="1" fill="#8E1B1B"/><circle cx="18" cy="46" r="7.500" fill="#1B1C1E"/><circle cx="18" cy="46" r="3.500" fill="#C9D3DA"/><circle cx="46" cy="46" r="7.500" fill="#1B1C1E"/><circle cx="46" cy="46" r="3.500" fill="#C9D3DA"/>']];
+const CS_BACK=(function(){
+  let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;},V='viewBox="0 0 480 360">';
+  let stars='';for(let i=0;i<90;i++)stars+='<circle cx="'+(rnd()*480).toFixed(0)+'" cy="'+(rnd()*360).toFixed(0)+'" r="'+(0.5+rnd()*1.4).toFixed(1)+'" fill="#fff" opacity="'+(0.4+rnd()*0.6).toFixed(2)+'"/>';
+  let grid='';for(let x=0;x<=480;x+=30)grid+='<path d="M'+x+' 0V360" stroke="#DCE4E9" stroke-width="'+(x%120?1:1.6)+'"/>';for(let y=0;y<=360;y+=30)grid+='<path d="M0 '+y+'H480" stroke="#DCE4E9" stroke-width="'+((y-180)%120?1:1.6)+'"/>';
+  const cloud=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')" fill="#fff" opacity=".95"><ellipse cx="0" cy="0" rx="30" ry="13"/><ellipse cx="-18" cy="4" rx="18" ry="10"/><ellipse cx="20" cy="5" rx="20" ry="10"/><ellipse cx="4" cy="-9" rx="16" ry="11"/></g>';
+  const weed=(x,h,c)=>'<path d="M'+x+' 360q-10 '+(-h/3)+' 0 '+(-h*2/3)+' t0 '+(-h/3)+'" stroke="'+c+'" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  return [['Plain','#FFFFFF'],
+   ['Sky',rbTex(V+'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AB4F5"/><stop offset="1" stop-color="#D8F0FF"/></linearGradient><radialGradient id="b"><stop offset="0" stop-color="#FFF7C2"/><stop offset=".4" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="480" height="360" fill="url(#a)"/><circle cx="400" cy="62" r="70" fill="url(#b)"/><circle cx="400" cy="62" r="26" fill="#FFE98A"/>'+cloud(110,70,1.3)+cloud(270,110,0.9)+cloud(60,150,0.7)+'<path d="M0 280q90-70 180-20t160-10 140 10v100H0z" fill="#7CC36B"/><path d="M0 310q120-50 240-14t240-16v80H0z" fill="#58A84B"/><path d="M0 338q160-26 480-6v28H0z" fill="#3F8E3A"/>')],
+   ['Space',rbTex(V+'<defs><radialGradient id="a" cx=".3" cy=".3" r="1"><stop offset="0" stop-color="#2B3A66"/><stop offset=".6" stop-color="#11183A"/><stop offset="1" stop-color="#05070F"/></radialGradient><radialGradient id="b" cx=".35" cy=".3"><stop offset="0" stop-color="#FFC27A"/><stop offset="1" stop-color="#B8501F"/></radialGradient><radialGradient id="c" cx=".35" cy=".3"><stop offset="0" stop-color="#F4F4F4"/><stop offset="1" stop-color="#8E959C"/></radialGradient></defs><rect width="480" height="360" fill="url(#a)"/>'+stars+'<ellipse cx="380" cy="270" rx="78" ry="16" fill="none" stroke="#E9C79A" stroke-width="5" opacity=".8" transform="rotate(-18 380 270)"/><circle cx="380" cy="270" r="44" fill="url(#b)"/><path d="M340 258q40 12 80-6M338 280q44 14 84-4" stroke="#8A3A12" stroke-opacity=".35" stroke-width="5" fill="none"/><circle cx="80" cy="70" r="22" fill="url(#c)"/><circle cx="74" cy="64" r="5" fill="#9AA1A8"/><circle cx="88" cy="78" r="3.500" fill="#9AA1A8"/>')],
+   ['Sea',rbTex(V+'<defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE0F5"/><stop offset=".5" stop-color="#2A93C9"/><stop offset="1" stop-color="#0E4C86"/></linearGradient></defs><rect width="480" height="360" fill="url(#a)"/><g fill="#fff" opacity=".12"><path d="M60 0l40 0-90 360h-70z"/><path d="M200 0l50 0-60 360h-80z"/><path d="M360 0l40 0 10 360h-70z"/></g><path d="M0 322q80-22 160-6t160-8 160 6v46H0z" fill="#E6CF94"/><path d="M0 340q120-14 240-4t240-6v30H0z" fill="#D2B872"/>'+weed(60,90,'#2E9E4F')+weed(78,60,'#1F7A3D')+weed(410,110,'#2E9E4F')+weed(430,70,'#1F7A3D')+'<g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.500"><circle cx="120" cy="200" r="6"/><circle cx="132" cy="170" r="4"/><circle cx="126" cy="140" r="3"/><circle cx="330" cy="240" r="5"/><circle cx="340" cy="212" r="3"/></g><ellipse cx="250" cy="330" rx="16" ry="7" fill="#9AA1A8"/><ellipse cx="275" cy="336" rx="9" ry="4" fill="#7E858C"/>')],
+   ['Grid',rbTex(V+'<rect width="480" height="360" fill="#fff"/>'+grid+'<path d="M0 180H480M240 0V360" stroke="#7E8C96" stroke-width="2"/><g font-family="Arial,sans-serif" font-size="11" fill="#55606A"><text x="244" y="12">y 180</text><text x="244" y="356">-180</text><text x="446" y="176">x 240</text><text x="3" y="176">-240</text><text x="244" y="176">0</text><text x="362" y="176">120</text><text x="122" y="176">-120</text></g>')]];
+})();
 const CS_DEMO={
  'Draw a square':[{hat:'start',key:'space',body:[{t:'clear',a:[]},{t:'goto',a:[-60,-60]},{t:'point',a:[90]},{t:'pd',a:[]},{t:'repeat',a:[4],body:[{t:'move',a:[120]},{t:'left',a:[90]},{t:'wait',a:[0.3]}]},{t:'pu',a:[]},{t:'sayfor',a:['A square has 4 equal sides!',2]}]}],
  'Bounce':[{hat:'start',key:'space',body:[{t:'point',a:[50]},{t:'forever',a:[],body:[{t:'move',a:[6]},{t:'bounce',a:[]}]}]}],
@@ -3304,7 +3358,12 @@ const csWaitMs=(ms,tok)=>new Promise(r=>{const end=Date.now()+ms,f=()=>{if(tok!=
 const csFrame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 function csMoveTo(x,y){const R=cs.rt,nx=Math.max(-240,Math.min(240,x)),ny=Math.max(-180,Math.min(180,y));if(R.pen&&R.lines.length<6000)R.lines.push([R.x,R.y,nx,ny,R.pcol,R.psize]);R.x=nx;R.y=ny;}
 async function csRun(list,tok){for(let i=0;i<list.length;i++){if(tok!==cs.tok)return;await csDo(list[i],tok);}}
-async function csDo(b,tok){
+const CS_ID=new WeakMap();let csIdN=0;
+function csBid(b){let v=CS_ID.get(b);if(!v){v='csb'+(++csIdN);CS_ID.set(b,v);}return v;}
+function csGlow(id,on){const e=id&&document.getElementById(id);if(e)e.classList.toggle('run',on);}
+/* a block that is busy (waiting, gliding, looping) glows, like a real block editor */
+async function csDo(b,tok){const id=CS_ID.get(b);csGlow(id,true);try{await csDo0(b,tok);}finally{csGlow(id,false);}}
+async function csDo0(b,tok){
   const R=cs.rt,a=b.a,n=i=>csNum(a[i]),rad=Math.PI/180;
   switch(b.t){
    case 'move':{const s=n(0);csMoveTo(R.x+s*Math.sin(R.dir*rad),R.y+s*Math.cos(R.dir*rad));break;}
@@ -3334,7 +3393,7 @@ async function csDo(b,tok){
 }
 function csText(t){return String(t==null?'':t).replace(/\{(\w+)\}/g,(m,k)=>{k=k.toLowerCase();return cs.vars.indexOf(k)>=0?String(Math.round((Number(cs.rt.val[k])||0)*100)/100):m;}).slice(0,120);}
 function csLive(d){cs.live=(cs.live||0)+d;cs.run=cs.live>0;const b=document.getElementById('csGo');if(b)b.classList.toggle('on',cs.run);}
-async function csThread(s,tok){csLive(1);try{await csRun(s.body,tok);}catch(e){}finally{if(tok===cs.tok)csLive(-1);csDraw();}}
+async function csThread(s,tok){const sid='csS'+cs.scripts.indexOf(s);csLive(1);csGlow(sid,true);try{await csRun(s.body,tok);}catch(e){}finally{csGlow(sid,false);if(tok===cs.tok)csLive(-1);csDraw();}}
 function csStart(){cs.tok++;cs.live=0;const R=cs.rt;R.t0=Date.now();R.say='';const tok=cs.tok;cs.scripts.filter(s=>s.hat==='start').forEach(s=>csThread(s,tok));csDraw();const st=document.getElementById('csStage');if(st)st.focus();}
 function csStopAll(){cs.tok++;cs.live=0;cs.run=false;cs.rt.say='';cs.rt.keys={};const b=document.getElementById('csGo');if(b)b.classList.remove('on');csDraw();}
 function csHome(){csStopAll();Object.assign(cs.rt,{x:0,y:0,dir:90,size:100,show:true,pen:false,lines:[],stamps:[],say:'',val:{}});csDraw();}
@@ -3366,7 +3425,7 @@ function csCondHTML(b,ps,i,o){const a=b.a,call=(k,rer)=>'onchange="csArg(\''+ps+
 function csBlockHTML(b,ps,i){
   const d=CS_B[b.t];if(!d)return '';let ai=0;const call=k=>'onchange="csArg(\''+ps+'\','+i+','+k+',this.value,0)"';
   const lab=d[1].split(/(%[a-z])/).map(tk=>{
-    if(tk==='%n')return '<input class="cs-in" size="'+Math.max(2,String(b.a[ai]).length)+'" value="'+aiEsc(b.a[ai])+'" '+call(ai++)+' aria-label="Number or sum">';
+    if(tk==='%n')return '<input class="cs-in" style="width:'+(Math.min(14,Math.max(2,String(b.a[ai]).length))+2.6)+'ch" oninput="this.style.width=(Math.min(14,Math.max(2,this.value.length))+2.6)+\'ch\'" value="'+aiEsc(b.a[ai])+'" '+call(ai++)+' aria-label="Number or sum">';
     if(tk==='%t')return '<input class="cs-in" size="12" maxlength="80" value="'+aiEsc(b.a[ai])+'" '+call(ai++)+' aria-label="Text">';
     if(tk==='%c')return '<input class="cs-in" type="color" value="'+aiEsc(b.a[ai])+'" '+call(ai++)+' aria-label="Colour">';
     if(tk==='%s'){const k=ai++;return '<select class="cs-in" '+call(k)+' aria-label="Sound">'+['pop','beep','drum','chime'].map(x=>'<option'+(b.a[k]===x?' selected':'')+'>'+x+'</option>').join('')+'</select>';}
@@ -3374,23 +3433,30 @@ function csBlockHTML(b,ps,i){
     if(tk==='%e'){const o=ai;ai+=4;return csCondHTML(b,ps,i,o);}
     return tk?'<span>'+tk+'</span>':'';}).join('');
   const sub=k=>csStackHTML(b[k],ps+'/'+i+'/'+k);
-  return '<div class="cs-b" draggable="true" ondragstart="csDragB(event,\''+ps+'\','+i+')" ondragover="event.preventDefault()" ondrop="csDrop(event,\''+ps+'\','+i+')" style="--c:'+CS_CAT[d[0]]+'"><div class="cs-bh">'+lab+
+  return '<div class="cs-b'+(d[3]?' c':'')+(b.t==='stop'||b.t==='forever'?' cap':'')+'" id="'+csBid(b)+'" draggable="true" ondragstart="csDragB(event,\''+ps+'\','+i+')" ondragover="event.preventDefault()" ondrop="csDrop(event,\''+ps+'\','+i+')" style="--c:'+CS_CAT[d[0]]+'"><div class="cs-bh">'+lab+
     '<span class="cs-tools">'+(i?'<button title="Move up" aria-label="Move this block up" onclick="csUp(\''+ps+'\','+i+')">↑</button>':'')+'<button title="Delete" aria-label="Delete this block" onclick="csDel(\''+ps+'\','+i+')">×</button></span></div>'+
-    (d[3]?sub('body')+(d[3]==='ce'?'<div class="cs-bh"><span>else</span></div>'+sub('else'):''):'')+'</div>';
+    (d[3]?sub('body')+(d[3]==='ce'?'<div class="cs-bh cs-else"><span>else</span></div>'+sub('else'):'')+(b.t==='forever'?'<div class="cs-arm" aria-hidden="true">↻</div>':'<div class="cs-arm" aria-hidden="true"></div>'):'')+'</div>';
 }
 function csStackHTML(list,ps){return '<div class="cs-stack'+(cs.target===ps?' tgt':'')+'" data-s="'+ps+'" onclick="csTarget(event,\''+ps+'\')" ondragover="event.preventDefault()" ondrop="csDrop(event,\''+ps+'\',-1)">'+(list.length?list.map((b,i)=>csBlockHTML(b,ps,i)).join(''):'<div class="cs-empty">Tap here, then tap a block to add it</div>')+'</div>';}
+function csPalLabel(k){const d=CS_B[k];let ai=0;
+  return d[1].split(/(%[a-z])/).map(tk=>{
+    if(tk==='%n'||tk==='%t')return '<i class="cs-ph">'+aiEsc(d[2][ai++])+'</i>';
+    if(tk==='%c')return '<i class="cs-ph col" style="background:'+aiEsc(d[2][ai++])+'"></i>';
+    if(tk==='%s'||tk==='%v')return '<i class="cs-ph dd">'+aiEsc(d[2][ai++])+' ▾</i>';
+    if(tk==='%e'){ai+=4;return '<i class="cs-ph hex"></i>';}
+    return tk;}).join('')+(d[3]==='ce'?'<span class="cs-pelse">else</span>':'');}
 function csHTML(){
   setTimeout(csWire,0);if(!csStack(cs.target))cs.target='0';
   const cat=cs.cat,pal=cat==='Events'?
-      [['start','when ▶ Start is pressed'],['key','when a key is pressed'],['tap','when this sprite is tapped']].map(h=>'<button class="cs-pb" style="--c:'+CS_CAT.Events+'" onclick="csHat(\''+h[0]+'\')">'+h[1]+'</button>').join('')+'<p class="cs-tip">Each of these starts a new script.</p>'
-    :Object.keys(CS_B).filter(k=>CS_B[k][0]===cat).map(k=>'<button class="cs-pb" style="--c:'+CS_CAT[cat]+'" draggable="true" ondragstart="csDragNew(event,\''+k+'\')" onclick="csAdd(\''+k+'\')">'+CS_B[k][1].replace(/%n/g,'◯').replace(/%t/g,'▭').replace(/%[cksv]/g,'▾').replace(/%e/g,'◇')+(CS_B[k][3]==='ce'?' … else':'')+'</button>').join('')+
+      [['start','when <i class="cs-flag">▶</i> Start is pressed'],['key','when <i class="cs-ph dd">space ▾</i> key is pressed'],['tap','when this sprite is tapped']].map(h=>'<button class="cs-pb hat" style="--c:'+CS_CAT.Events+'" onclick="csHat(\''+h[0]+'\')">'+h[1]+'</button>').join('')+'<p class="cs-tip">Each of these starts a new script.</p>'
+    :Object.keys(CS_B).filter(k=>CS_B[k][0]===cat).map(k=>'<button class="cs-pb'+(CS_B[k][3]?' c':'')+(k==='stop'||k==='forever'?' cap':'')+'" style="--c:'+CS_CAT[cat]+'" draggable="true" ondragstart="csDragNew(event,\''+k+'\')" onclick="csAdd(\''+k+'\')">'+csPalLabel(k)+'</button>').join('')+
       (cat==='Variables'?'<button class="btn ghost" style="margin-top:8px;width:100%" onclick="csMakeVar()">Make a variable</button>':'')+
       (cat==='Sensing'?'<p class="cs-tip">In any number box you can type these words: <b>x</b>, <b>y</b>, <b>direction</b>, <b>size</b>, <b>mousex</b>, <b>mousey</b>, <b>timer</b>.</p>':'')+
-      (cat==='Control'?'<p class="cs-tip">◇ is a question, such as "touching the edge" or "key pressed".</p>':'');
-  const hat=(s,i)=>'<div class="cs-hat"><span>'+(s.hat==='start'?'when ▶ Start is pressed':s.hat==='tap'?'when this sprite is tapped':'when <select class="cs-in" onchange="csHatKey('+i+',this.value)" aria-label="Key">'+CS_KEYS.map(k=>'<option'+(s.key===k?' selected':'')+'>'+k+'</option>').join('')+'</select> key is pressed')+'</span><button title="Delete script" aria-label="Delete this script" onclick="csDelScript('+i+')">×</button></div>';
+      (cat==='Control'?'<p class="cs-tip">The pointed shape is a question, such as "touching the edge" or "key pressed".</p>':'');
+  const hat=(s,i)=>'<div class="cs-hat"><span>'+(s.hat==='start'?'when <i class="cs-flag">▶</i> Start is pressed':s.hat==='tap'?'when this sprite is tapped':'when <select class="cs-in" onchange="csHatKey('+i+',this.value)" aria-label="Key">'+CS_KEYS.map(k=>'<option'+(s.key===k?' selected':'')+'>'+k+'</option>').join('')+'</select> key is pressed')+'</span><button title="Delete script" aria-label="Delete this script" onclick="csDelScript('+i+')">×</button></div>';
   return '<div class="cs-wrap"><div class="card cs-pal"><div class="cs-cats">'+Object.keys(CS_CAT).map(c=>'<button class="'+(c===cat?'on':'')+'" style="--c:'+CS_CAT[c]+'" onclick="cs.cat=\''+c+'\';render()"><i></i>'+c+'</button>').join('')+'</div><div class="cs-list">'+pal+'</div></div>'+
     '<div class="card cs-code"><div class="cs-bar"><b>Scripts</b><span class="muted" style="font-size:12.5px">Tap a block on the left to add it to the yellow-edged stack. On a computer you can also drag blocks.</span></div>'+
-      '<div class="cs-scripts">'+(cs.scripts.length?cs.scripts.map((s,i)=>'<div class="cs-script">'+hat(s,i)+csStackHTML(s.body,String(i))+'</div>').join(''):'<div class="cs-empty">No scripts yet. Open <b>Events</b> and pick how your script starts.</div>')+'</div>'+
+      '<div class="cs-scripts">'+(cs.scripts.length?cs.scripts.map((s,i)=>'<div class="cs-script" id="csS'+i+'">'+hat(s,i)+csStackHTML(s.body,String(i))+'</div>').join(''):'<div class="cs-empty">No scripts yet. Open <b>Events</b> and pick how your script starts.</div>')+'</div>'+
       '<div class="rbx-ctl"><b>Examples</b>'+Object.keys(CS_DEMO).map(k=>'<button class="btn ghost" style="padding:6px 10px" onclick="csDemo(\''+k+'\')">'+k+'</button>').join('')+'<button class="btn ghost" style="padding:6px 10px" onclick="csClearAll()">Clear all</button></div></div>'+
     '<div class="card cs-right"><div class="cs-bar"><button class="cs-go'+(cs.run?' on':'')+'" id="csGo" onclick="csStart()" aria-label="Start">▶ Start</button><button class="cs-stop" onclick="csStopAll()" aria-label="Stop">■ Stop</button><button class="btn ghost" style="padding:6px 10px;margin-left:auto" onclick="csHome()">Reset stage</button></div>'+
       '<div class="cs-stage" id="csStage" tabindex="0" style="background:'+CS_BACK[cs.back][1]+'" aria-label="Stage. Click here, then use the keyboard keys your scripts listen for."><canvas id="csPen" width="480" height="360"></canvas><div id="csStamps"></div><div class="cs-spr" id="csSpr">'+csSpriteSvg(cs.spr)+'</div><div class="cs-say" id="csSay" hidden></div><div class="cs-vars" id="csVars"></div></div>'+
@@ -3446,10 +3512,10 @@ function rbLivePaint(){
   if(g('rbLv')){g('rbLv').style.left=(L.x/RB_AW*100)+'%';g('rbLv').style.top=(L.y/RB_AH*100)+'%';g('rbLvIn').style.transform='rotate('+L.a+'deg)';
     const bm=g('rbLvBeam');if(bm){bm.style.width=(Math.min(d,60)/24*100)+'%';bm.style.background=d<25?'rgba(200,16,46,.35)':'rgba(14,124,107,.28)';}}
   set('rbLvD',d.toFixed(0)+' cm');set('rbLvA',(((Math.round(L.a)%360)+360)%360)+'°');set('rbLvC',{F:'Forward',B:'Backward',L:'Turning left',R:'Turning right',S:'Stopped'}[L.cmd]);
-  set('rbLvReal',L.link?(L.real==null?'Waiting…':L.real+' cm'):'Not connected');
+  set('rbLvReal',L.link?(L.real==null?'Waiting…':L.real>=400?'Nothing near':L.real+' cm'):'Not connected');
   document.querySelectorAll('.rbl-pad button').forEach(b=>b.classList.toggle('on',b.dataset.c===L.cmd&&L.cmd!=='S'));
   document.querySelectorAll('.rbLvSt').forEach(e=>{e.className='rbl-status rbLvSt'+(L.link?' on':'');e.innerHTML='<i></i>'+(L.link?'Connected':'Not connected');});
-  set('rbLvBtn',L.link?'Disconnect':'Connect hardware car');const ab=g('rbLvAuto');if(ab){ab.textContent=L.auto?'■ Stop auto mode':'▶ Auto mode: avoid obstacles';ab.setAttribute('aria-pressed',L.auto);}
+  set('rbLvBtn',L.link?'Disconnect':'Connect hardware car');rbMonPaint();const ab=g('rbLvAuto');if(ab){ab.textContent=L.auto?'■ Stop auto mode':'▶ Auto mode: avoid obstacles';ab.setAttribute('aria-pressed',L.auto);}
   set('rbLvNote',L.note||(L.auto?'Auto mode: the car drives forward and turns when the sensor sees something closer than 25 cm.':L.link?'Your buttons now drive the hardware car too.':'No hardware car is connected. The buttons drive the on-screen car only.'));
   set('rbLvMode',L.link?'Hardware car + on-screen car':'On-screen car only');
 }
@@ -3473,64 +3539,154 @@ function rbLiveSpeed(el){rb.live.speed=Number(el.value);const o=document.getElem
 function rbLiveSend(c){const L=rb.live;if(L.link&&L.writer){L.writer.write(new TextEncoder().encode(c)).catch(()=>rbLiveDrop('The hardware car stopped answering.'));}}
 function rbLiveDrop(note){const L=rb.live;try{if(L.reader)L.reader.cancel();}catch(e){}try{if(L.writer)L.writer.releaseLock();}catch(e){}const p=L.port;L.port=null;L.writer=null;L.reader=null;L.link=false;L.real=null;L.note=note||'';setTimeout(()=>{try{if(p)p.close();}catch(e){}},200);rbLivePaint();}
 async function rbLiveRead(port){const L=rb.live,dec=new TextDecoder();let buf='';
-  try{L.reader=port.readable.getReader();for(;;){const r=await L.reader.read();if(r.done)break;buf+=dec.decode(r.value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const m=buf.slice(0,i).trim().match(/^D:(\d{1,4})$/);buf=buf.slice(i+1);if(m){L.real=Number(m[1]);const e=document.getElementById('rbLvReal');if(e)e.textContent=L.real+' cm';}}if(buf.length>200)buf='';}}
+  try{L.reader=port.readable.getReader();for(;;){const r=await L.reader.read();if(r.done)break;buf+=dec.decode(r.value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const ln=buf.slice(0,i).trim(),m=ln.match(/^D:(\d{1,4})$/);buf=buf.slice(i+1);if(ln)rbMonAdd(ln);if(m){L.real=Number(m[1]);const e=document.getElementById('rbLvReal');if(e)e.textContent=L.real>=400?'Nothing near':L.real+' cm';}}if(buf.length>200)buf='';}}
   catch(e){}finally{try{if(L.reader)L.reader.releaseLock();}catch(e){}}}
+async function rbLiveOpen(port){
+  const L=rb.live;await port.open({baudRate:9600});
+  L.port=port;L.writer=port.writable.getWriter();L.link=true;L.note='';L.real=null;L.readP=rbLiveRead(port);
+  if(!port._qeDrop){port._qeDrop=true;port.addEventListener('disconnect',()=>{if(rb.live.port===port)rbLiveDrop('The hardware car was unplugged.');});}
+}
+/* Let go of the port completely (used before an upload) and hand it back. */
+async function rbLiveRelease(){
+  const L=rb.live,p=L.port;if(!p)return null;
+  try{if(L.reader)await L.reader.cancel();}catch(e){}try{if(L.readP)await L.readP;}catch(e){}try{if(L.writer)L.writer.releaseLock();}catch(e){}
+  L.port=null;L.writer=null;L.reader=null;L.link=false;L.real=null;try{await p.close();}catch(e){}
+  return p;
+}
 async function rbLiveConnect(){
   const L=rb.live;
+  if(rb.ide&&rb.ide.busy)return;
   if(L.link){rbLiveSend('S');rbLiveDrop('Hardware car disconnected.');return;}
   if(!('serial' in navigator)){L.note='Not connected. This browser cannot link to hardware. Use Chrome or Edge on a computer, on the online (https) site.';rbLivePaint();return;}
   try{
-    const port=await navigator.serial.requestPort();await port.open({baudRate:9600});
-    L.port=port;L.writer=port.writable.getWriter();L.link=true;L.note='';L.real=null;rbLiveRead(port);
-    port.addEventListener('disconnect',()=>rbLiveDrop('The hardware car was unplugged.'));
+    const port=await navigator.serial.requestPort();
+    try{await rbLiveOpen(port);}catch(e){L.note='Not connected. The port is busy. Close the Arduino Serial Monitor and try again.';rbLivePaint();return;}
   }catch(e){L.note='Not connected. No device was selected.';}
   rbLivePaint();
 }
 function rbLiveKey(e){const c={ArrowUp:'F',ArrowDown:'B',ArrowLeft:'L',ArrowRight:'R',' ':'S'}[e.key];if(c){e.preventDefault();rbLiveCmd(c);}}
 function rbLiveView(v){const L=rb.live;L.auto=false;L.cmd='S';rb.live.view=v;render();}
-const RB_CAR_CODE=`// QE Sensor Car: Arduino Uno + L298N motor driver + HC-SR04 sensor
-const int IN1 = 5, IN2 = 6, IN3 = 7, IN4 = 8;   // motor driver
-const int TRIG = 9, ECHO = 10;                  // distance sensor
-char cmd = 'S';
-bool autoMode = false;
-unsigned long lastSend = 0;
-
-void setup() {
-  Serial.begin(9600);
-  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
-  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+const RB_CAR_CODE="// QE SenseDrive Car\n// Arduino Uno + L298N motor driver + HC-SR04 ultrasonic sensor\n//\n// WIRING\n//   L298N IN1 -> D5      L298N IN2 -> D6      (left motor)\n//   L298N IN3 -> D7      L298N IN4 -> D8      (right motor)\n//   HC-SR04 TRIG -> D9   HC-SR04 ECHO -> D10\n//   HC-SR04 VCC -> 5V    HC-SR04 GND -> GND\n//   L298N GND -> Uno GND (this wire is a must)\n//\n// COMMANDS (sent from the QE site or the Serial Monitor at 9600 baud)\n//   F forward   B back   L left   R right   S stop\n//   A self-driving on    M self-driving off\n\n// Set this to true if the car should start driving by itself\n// as soon as it gets power, with no computer attached.\nconst bool START_IN_AUTO = false;\n\nconst int IN1 = 5, IN2 = 6, IN3 = 7, IN4 = 8;   // motor driver\nconst int TRIG = 9, ECHO = 10;                  // distance sensor\nchar cmd = 'S';\nbool autoMode = START_IN_AUTO;\nunsigned long lastSend = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);\n}\n\n// Sends a short sound pulse and times the echo. Returns centimetres.\nlong distanceCm() {\n  digitalWrite(TRIG, LOW);  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long t = pulseIn(ECHO, HIGH, 30000);\n  return t == 0 ? 400 : t / 58;      // no echo means nothing is near\n}\n\nvoid drive(char c) {                 // left motor: IN1, IN2   right motor: IN3, IN4\n  digitalWrite(IN1, c == 'F' || c == 'R');\n  digitalWrite(IN2, c == 'B' || c == 'L');\n  digitalWrite(IN3, c == 'F' || c == 'L');\n  digitalWrite(IN4, c == 'B' || c == 'R');\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char c = Serial.read();\n    if (c == 'A') autoMode = true;\n    else if (c == 'M') { autoMode = false; cmd = 'S'; }\n    else if (c == 'F' || c == 'B' || c == 'L' || c == 'R' || c == 'S') { cmd = c; autoMode = false; }\n  }\n  long d = distanceCm();\n  if (autoMode) cmd = (d < 25) ? 'R' : 'F';      // turn away from obstacles\n  if (cmd == 'F' && d < 15) cmd = 'S';           // safety stop\n  drive(cmd);\n  if (millis() - lastSend > 200) { lastSend = millis(); Serial.print(\"D:\"); Serial.println(d); }\n}";
+const RB_CAR_CODE_ESP="// QE SenseDrive Car, Wi-Fi version\n// NodeMCU ESP8266 + L298N motor driver + HC-SR04 ultrasonic sensor\n//\n// The NodeMCU makes its own Wi-Fi network. Join it from a phone or tablet,\n// open  http://192.168.4.1  in the browser, and drive the car from the page.\n//\n// WIRING\n//   L298N IN1 -> D1      L298N IN2 -> D2      (left motor)\n//   L298N IN3 -> D5      L298N IN4 -> D6      (right motor)\n//   L298N GND -> NodeMCU GND (this wire is a must)\n//   HC-SR04 VCC  -> VIN (5 V from the USB socket)\n//   HC-SR04 GND  -> GND\n//   HC-SR04 TRIG -> D0\n//   HC-SR04 ECHO -> D7 through two resistors (see below)\n//\n// IMPORTANT: the sensor's ECHO pin gives 5 V, but NodeMCU pins are made for 3.3 V.\n// Put two resistors on the breadboard to lower it:\n//   ECHO ---[ 1k ]---+--- D7\n//                    |\n//                  [ 2k ]\n//                    |\n//                   GND\n// (Any pair where the second is about double the first works, such as 10k and 20k.\n//  Two 1k resistors in a row make 2k.)\n//\n// The same letter commands as the Uno program also work over USB at 9600 baud:\n//   F forward   B back   L left   R right   S stop   A self-driving on   M self-driving off\n\n#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n\n// Wi-Fi network the car creates. Change the password before you upload.\n// It must be at least 8 characters long.\nconst char* AP_NAME = \"QE-SenseDrive\";\nconst char* AP_PASS = \"change-this-1234\";\n\nconst int IN1 = D1, IN2 = D2, IN3 = D5, IN4 = D6;   // motor driver\nconst int TRIG = D0, ECHO = D7;                     // distance sensor\n\nESP8266WebServer server(80);\nchar cmd = 'S';\nbool autoMode = false;\nbool fromWeb = false;              // true when the last command came from the web page\nlong dist = 400;\nunsigned long lastSend = 0, lastPing = 0, lastCmd = 0;\n\nconst char PAGE[] PROGMEM = R\"HTML(<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,user-scalable=no\">\n<title>QE SenseDrive<\/title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;background:#F3F6F5;color:#11212D;text-align:center;-webkit-user-select:none;user-select:none}\nh1{font-size:22px;margin:18px 0 4px}\n#d{font-size:44px;font-weight:700;margin:6px 0}\n#s{font-size:14px;color:#55606A;min-height:20px}\n.pad{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center;margin:18px auto}\nbutton{height:84px;border:0;border-radius:16px;background:#0E7C6B;color:#fff;font-size:30px;font-weight:700;touch-action:none}\nbutton:active,button.on{background:#0A5C50}\n.stop{background:#C8102E}\n#a{width:272px;height:56px;font-size:18px;background:#1E63D0}\n#a.on{background:#E8A317;color:#11212D}\n<\/style><\/head><body>\n<h1>QE SenseDrive<\/h1>\n<div id=\"d\">-- cm<\/div><div id=\"s\">Connecting...<\/div>\n<div class=\"pad\">\n<span><\/span><button data-m=\"F\" aria-label=\"Forward\">&#9650;<\/button><span><\/span>\n<button data-m=\"L\" aria-label=\"Left\">&#9664;<\/button><button class=\"stop\" data-m=\"S\" aria-label=\"Stop\">&#9632;<\/button><button data-m=\"R\" aria-label=\"Right\">&#9654;<\/button>\n<span><\/span><button data-m=\"B\" aria-label=\"Back\">&#9660;<\/button><span><\/span>\n<\/div>\n<button id=\"a\">Self-driving: OFF<\/button>\n<script>\nvar t=null,auto=false;\nfunction send(m){fetch('/c?m='+m).catch(function(){});}\nfunction hold(m){release(false);send(m);if(m!='S')t=setInterval(function(){send(m);},400);}\nfunction release(stop){if(t){clearInterval(t);t=null;if(stop)send('S');}}\ndocument.querySelectorAll('button[data-m]').forEach(function(b){\n  b.addEventListener('pointerdown',function(e){e.preventDefault();hold(b.dataset.m);});\n  b.addEventListener('pointerup',function(){release(true);});\n  b.addEventListener('pointerleave',function(){release(true);});\n  b.addEventListener('pointercancel',function(){release(true);});\n});\ndocument.getElementById('a').onclick=function(){send(auto?'M':'A');};\nsetInterval(function(){\n  fetch('/d').then(function(r){return r.text();}).then(function(x){\n    var p=x.split(',');auto=p[0]=='1';\n    document.getElementById('d').textContent=(p[1]>=400?'--':p[1])+' cm';\n    document.getElementById('s').textContent=auto?'Self-driving':(p[1]<15?'Too close: forward is blocked':'Hold a button to drive');\n    var a=document.getElementById('a');a.textContent='Self-driving: '+(auto?'ON':'OFF');a.className=auto?'on':'';\n  }).catch(function(){document.getElementById('s').textContent='Lost the car. Check the Wi-Fi.';});\n},400);\n<\/script><\/body><\/html>)HTML\";\n\n// Sends a short sound pulse and times the echo. Returns centimetres.\nlong distanceCm() {\n  digitalWrite(TRIG, LOW);  delayMicroseconds(2);\n  digitalWrite(TRIG, HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long t = pulseIn(ECHO, HIGH, 30000);\n  return t == 0 ? 400 : t / 58;      // no echo means nothing is near\n}\n\nvoid drive(char c) {                 // left motor: IN1, IN2   right motor: IN3, IN4\n  digitalWrite(IN1, c == 'F' || c == 'R');\n  digitalWrite(IN2, c == 'B' || c == 'L');\n  digitalWrite(IN3, c == 'F' || c == 'L');\n  digitalWrite(IN4, c == 'B' || c == 'R');\n}\n\nvoid command(char c, bool web) {\n  if (c == 'A') autoMode = true;\n  else if (c == 'M') { autoMode = false; cmd = 'S'; }\n  else if (c == 'F' || c == 'B' || c == 'L' || c == 'R' || c == 'S') { cmd = c; autoMode = false; }\n  else return;\n  fromWeb = web;\n  lastCmd = millis();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);\n  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);\n  drive('S');\n\n  WiFi.mode(WIFI_AP);\n  WiFi.softAP(AP_NAME, AP_PASS);\n\n  server.on(\"/\", []() { server.send_P(200, \"text/html\", PAGE); });\n  server.on(\"/c\", []() {\n    String m = server.arg(\"m\");\n    if (m.length() == 1) command(m[0], true);\n    server.send(200, \"text/plain\", \"ok\");\n  });\n  server.on(\"/d\", []() {\n    server.send(200, \"text/plain\", String(autoMode ? \"1,\" : \"0,\") + String(dist));\n  });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (Serial.available()) command(Serial.read(), false);\n\n  if (millis() - lastPing > 60) {                // measure about 15 times a second\n    lastPing = millis();\n    dist = distanceCm();\n  }\n  // If the phone stops sending (Wi-Fi lost, page closed), stop the car.\n  if (fromWeb && !autoMode && cmd != 'S' && millis() - lastCmd > 1200) cmd = 'S';\n\n  if (autoMode) cmd = (dist < 25) ? 'R' : 'F';   // turn away from obstacles\n  if (cmd == 'F' && dist < 15) cmd = 'S';        // safety stop\n  drive(cmd);\n\n  if (millis() - lastSend > 200) { lastSend = millis(); Serial.print(\"D:\"); Serial.println(dist); }\n}";
+/* Ready-built Uno program (same pins, commands and messages as RB_CAR_CODE), sent to the board by the Upload button. */
+const RB_FW={size:1188,sum:1072001927,b64:'DJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAAMlDQADJQ0AAyUNAARJB++z+/Y4N6/zb+g4LHg5Or04IDgkeACwAWQDZKoF7kH2feg4LHggeCR4AHAHZKoF7kH4fcOlGYA/8+qG7sbUeEHwKofux+mF7cHEPCmG7cLiB+ZH1qVqfeAlZCVvAHNAQiVL5I/kk+SX5Jvkn+Sj5Kfkq+Sv5LPkt+S75L/kg+TH5PPk9+TzbfetyGXD7b4lN6/D77NvxCSAAGKsYBuirmEsYh/g2CEuRS8heCFvRCSgACC4ICTgQAQksAAEJLFAIfmgJPEAIbggJPCAIjhgJPBAIuxj3GVsYu5nn+VuUPlhOCQ4GwBhOGQ4FwBgOmR4EwBCu6R4CrgMOApASDlM+w5AYEtiYMRLYWzgXCAMDHwlbuAkQABg5WAkwABgJHAAIgj4vSAkcYAjDQ89IE0ofCCNHHwhjRh8BHAmC+SVZIwOPCMNCnwjTRJ9EPlgS0FwJEtmYNILwLAgeCJg/QuKZjGAQ6UKQIpmsUBDpQpAimYEJKFABCShABh4IOxhHCAMLnwhbOBcIAwMfBlu4CRAAGDlYCTAAGAkYQAIJGFADIvIieZJ4IrkyuANpAHMPNAwIOxhHCAMLn0hbOBcIAwMfBlu4CRAAGDlYCTAAGAkYQAIJGFADIvIieZJ4IrkyuANpAHMPMlwICRhABAkYUAVC9EJygvMyckKzUrg7GEcIAwCfS6wIWzgXCAMDHwZbuAkQABg5WAkwABgJGEAECRhQBUL0QnmSeEK5UrgDaQByjzxAH8AYLl6THxBQjwhuSZgZFwkDAJ9I8tM+XvMPEFCPA4L4Y0CfA4LyuxL3GCL4BiMjWYLwnwki82NAnwiS+YL5BkPDQpLwnwKC8yNAnwki8pLyBoPDSCLwnwiS82NAnwKC+FsSu5keAyNSHgCfAhLTI0CfCRLeMukiuOf4krhbnwkAABjy2BG4wwCPRXwITkjwEOlBECiuMOlBECyAGENpEFCPQgwIRWkEBk5nDgHAEOlFIALOlin4AtkS0RJJYbcgIRJCAtKQ8yLyInCC8RJwIrEysCDRMdY5UKMBEFyAERLTD0F8CKMJEFCC9hLdjwCpcmLrIBDpRSABYvE5WG72gCYi0RJIAtgA+KUGAwCfQ2wAgvYF2GLw6UEQIQXYEvDpQRAoAvgGMOlBECjeAOlBECiuAOlBECHy0K7sMBDpQpApHgTi3IzoCRhABAkYUAVC9EJ5knhCuVK4IbkwuEN5EFIOAw4PkBCPRMz4RXkEBk53DgDpRSAPsBMZZDzxAwCC8J8MvPz8+QkcAAkHKQMIH0keAlsyFwIDAx8JW7IJEAASOVIJMAASCRwAAgciAwifOAk8YACJUQkoUAEJKEACCRhABAkYUAVC9EJzMnJCs1KygXOQfA9CHgNbMxcDAwMfAluzCRAAEzlTCTAAEwkYQAQJGFAFQvRCdjL3cnZCt1K2gXeQdI8wiV'};
+function rbCarCodeNow(){return rb.ide&&rb.ide.board==='esp'?RB_CAR_CODE_ESP:RB_CAR_CODE;}
+function rbCarFile(){return rb.ide&&rb.ide.board==='esp'?'QE_SenseDrive_WiFi.ino':'QE_SenseDrive.ino';}
+function rbCarCopy(){const b=document.getElementById('rbCarCp');(navigator.clipboard?navigator.clipboard.writeText(rbCarCodeNow()):Promise.reject()).then(()=>{if(b)b.textContent='Copied';},()=>{if(b)b.textContent='Select the code and copy it';});}
+function rbCarDownload(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rbCarCodeNow()+'\n'],{type:'text/plain'}));a.download=rbCarFile();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+/* ─────────── My Robot: code workbench (verify, upload over USB, serial monitor) ─────────── */
+function rbIde(){if(!rb.ide)rb.ide={board:'uno',busy:false,out:[['dim','Ready. Press Verify to check the program, or Upload to send it to the Arduino Uno.']],prog:0,mon:[]};return rb.ide;}
+function rbIdeLog(msg,cls,fresh){const I=rbIde();if(fresh)I.out=[];I.out.push([cls||'',msg]);if(I.out.length>60)I.out.shift();rbIdePaint();}
+function rbIdePaint(){
+  const I=rbIde(),o=document.getElementById('rbiOut');
+  if(o){o.innerHTML=I.out.map(l=>'<div class="'+l[0]+'">'+aiEsc(l[1])+'</div>').join('');o.scrollTop=o.scrollHeight;}
+  const p=document.getElementById('rbiProg');if(p)p.style.width=I.prog+'%';
+  document.querySelectorAll('.rbi-act').forEach(b=>{b.disabled=!!(I.busy||(b.dataset.uno&&I.board!=='uno'));});
 }
-
-long distanceCm() {
-  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
-  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
-  digitalWrite(TRIG, LOW);
-  long t = pulseIn(ECHO, HIGH, 30000);
-  return t == 0 ? 400 : t / 58;
+function rbIdeBoard(b){const I=rbIde();if(I.busy)return;I.board=b;I.prog=0;
+  I.out=[['dim',b==='uno'?'Ready. Press Verify to check the program, or Upload to send it to the Arduino Uno.':'NodeMCU program. Copy or download it, then upload it with the Arduino IDE (see the steps on the right).']];render();}
+function rbFwBytes(){const s=atob(RB_FW.b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
+function rbFwSum(a){let h=0;for(let i=0;i<a.length;i++)h=(Math.imul(h,31)+a[i])>>>0;return h;}
+function rbIdeVerify(){
+  const I=rbIde();if(I.busy)return;I.prog=0;
+  if(I.board!=='uno'){rbIdeLog('This page cannot build the NodeMCU program, because it contains your own Wi-Fi password.','',true);rbIdeLog('Open the downloaded file in the Arduino IDE and press its Verify button there.','dim');return false;}
+  rbIdeLog('Verifying QE_SenseDrive for Arduino Uno…','',true);
+  let img;try{img=rbFwBytes();}catch(e){img=new Uint8Array(0);}
+  if(img.length!==RB_FW.size||rbFwSum(img)!==RB_FW.sum){rbIdeLog('The ready-built program in this page is damaged. Reload the page and try again.','bad');return false;}
+  rbIdeLog('Sketch uses '+img.length+' bytes ('+Math.max(1,Math.round(img.length/32256*100))+'%) of program storage space. Maximum is 32256 bytes.');
+  rbIdeLog('Pins checked: IN1–IN4 on D5–D8, TRIG on D9, ECHO on D10, serial at 9600 baud.','dim');
+  rbIdeLog('Done verifying. The program is ready to upload.','ok');return true;
 }
-
-void drive(char c) {                 // left motor: IN1, IN2   right motor: IN3, IN4
-  digitalWrite(IN1, c == 'F' || c == 'R');
-  digitalWrite(IN2, c == 'B' || c == 'L');
-  digitalWrite(IN3, c == 'F' || c == 'L');
-  digitalWrite(IN4, c == 'B' || c == 'R');
-}
-
-void loop() {
-  if (Serial.available()) {
-    char c = Serial.read();
-    if (c == 'A') autoMode = true;
-    else if (c == 'M') { autoMode = false; cmd = 'S'; }
-    else if (c == 'F' || c == 'B' || c == 'L' || c == 'R' || c == 'S') { cmd = c; autoMode = false; }
+/* Talks to the Uno bootloader (STK500 version 1) over Web Serial: writes the program, then reads it back to check it. */
+async function rbStkFlash(port,img,baud,onProg){
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  await port.open({baudRate:baud});
+  const writer=port.writable.getWriter(),reader=port.readable.getReader();
+  let buf=[],dead=false;
+  const pump=(async()=>{try{for(;;){const r=await reader.read();if(r.done)break;for(let i=0;i<r.value.length;i++)buf.push(r.value[i]);}}catch(e){}dead=true;})();
+  const need=async(n,ms)=>{const t=Date.now();while(buf.length<n){if(dead)throw new Error('lost');if(Date.now()-t>ms)throw new Error('timeout');await sleep(3);}return buf.splice(0,n);};
+  const cmd=async(bytes,n,ms)=>{buf.length=0;await writer.write(new Uint8Array(bytes));const r=await need(n+2,ms||800);if(r[0]!==0x14||r[n+1]!==0x10)throw new Error('reply');return r.slice(1,n+1);};
+  const sync=async()=>{buf.length=0;await writer.write(new Uint8Array([0x30,0x20]));const t=Date.now();
+    while(Date.now()-t<160){for(let i=0;i+1<buf.length;i++)if(buf[i]===0x14&&buf[i+1]===0x10)return true;if(dead)return false;await sleep(4);}return false;};
+  try{
+    let ok=false;
+    for(let round=0;round<3&&!ok;round++){
+      try{await port.setSignals({dataTerminalReady:false,requestToSend:false});await sleep(250);await port.setSignals({dataTerminalReady:true,requestToSend:true});}catch(e){}
+      await sleep(70);
+      for(let i=0;i<9&&!ok;i++)ok=await sync();
+    }
+    if(!ok)throw new Error('nosync');
+    await sleep(30);
+    const sig=await cmd([0x75,0x20],3);
+    if(!(sig[0]===0x1E&&sig[1]===0x95&&(sig[2]===0x0F||sig[2]===0x14||sig[2]===0x16)))throw new Error('board');
+    await cmd([0x50,0x20],0);
+    const pages=Math.ceil(img.length/128),page=k=>{const pg=new Uint8Array(128).fill(0xFF);pg.set(img.subarray(k*128,Math.min(img.length,k*128+128)));return pg;};
+    for(let k=0;k<pages;k++){const a=k*64;await cmd([0x55,a&255,a>>8,0x20],0);await cmd([0x64,0,128,0x46].concat(Array.from(page(k)),[0x20]),0,1500);onProg('write',k+1,pages);}
+    for(let k=0;k<pages;k++){const a=k*64;await cmd([0x55,a&255,a>>8,0x20],0);const r=await cmd([0x74,0,128,0x46,0x20],128,1500),pg=page(k);
+      for(let i=0;i<128;i++)if(r[i]!==pg[i])throw new Error('verify');onProg('check',k+1,pages);}
+    await cmd([0x51,0x20],0).catch(()=>{});
+  }finally{
+    try{await reader.cancel();}catch(e){}try{await pump;}catch(e){}try{reader.releaseLock();}catch(e){}try{writer.releaseLock();}catch(e){}try{await port.close();}catch(e){}
   }
-  long d = distanceCm();
-  if (autoMode) cmd = (d < 25) ? 'R' : 'F';      // turn away from obstacles
-  if (cmd == 'F' && d < 15) cmd = 'S';           // safety stop
-  drive(cmd);
-  if (millis() - lastSend > 200) { lastSend = millis(); Serial.print("D:"); Serial.println(d); }
-}`;
-function rbCarCopy(){const b=document.getElementById('rbCarCp');(navigator.clipboard?navigator.clipboard.writeText(RB_CAR_CODE):Promise.reject()).then(()=>{if(b)b.textContent='Copied';},()=>{if(b)b.textContent='Select the code and copy it';});}
+}
+async function rbIdeUpload(){
+  const I=rbIde(),L=rb.live,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  if(I.busy||I.board!=='uno')return;
+  if(!('serial' in navigator)){rbIdeLog('This browser cannot reach the USB port. Use Chrome or Edge on a computer, on the online (https) site.','bad',true);return;}
+  if(!rbIdeVerify())return;
+  const img=rbFwBytes();let port=null;
+  try{
+    if(L.port)port=await rbLiveRelease();
+    if(!port){const known=await navigator.serial.getPorts();port=known.length===1?known[0]:await navigator.serial.requestPort();}
+  }catch(e){rbIdeLog('No board was selected. Plug in the Arduino Uno and press Upload again.','bad');rbLivePaint();return;}
+  I.busy=true;I.prog=0;rbIdeLog('Uploading to the Arduino Uno. Do not unplug the cable.');rbLivePaint();
+  let err=null;
+  for(const baud of [115200,57600]){
+    try{await rbStkFlash(port,img,baud,(ph,k,n)=>{I.prog=Math.round((ph==='write'?k:n+k)/(2*n)*100);if(k===n)rbIdeLog(ph==='write'?'Wrote '+img.length+' bytes to the board.':'Read the program back and checked it: it matches.');else rbIdePaint();});err=null;break;}
+    catch(e){err=e;if(e.message!=='nosync')break;}
+  }
+  I.busy=false;
+  if(err){
+    I.prog=0;
+    const m=err.message,why=m==='nosync'?'The board did not answer. Check that it is an Arduino Uno, that the cable carries data, and that the Arduino Serial Monitor is closed. Then press Upload again.'
+      :m==='board'?'This board is not an Arduino Uno, so nothing was written to it.'
+      :m==='verify'?'The program on the board does not match what was sent. Press Upload again.'
+      :/open|busy|in use|Failed to open/i.test(m)?'The port is busy. Close the Arduino IDE Serial Monitor (and any other page using the board) and try again.'
+      :'The upload stopped part way ('+m+'). The board is not harmed: press Upload again, or upload with the Arduino IDE.';
+    rbIdeLog('Upload failed. '+why,'bad');rbLivePaint();return;
+  }
+  I.prog=100;rbIdeLog('Done uploading.','ok');
+  await sleep(700);
+  try{await rbLiveOpen(port);rbIdeLog('Connected at 9600 baud. Watch the Serial monitor, then open 4. Drive.','ok');}
+  catch(e){rbIdeLog('Press Connect hardware car to start talking to the board.','dim');}
+  rbLivePaint();
+}
+function rbMonAdd(line){const I=rbIde();I.mon.push(line);if(I.mon.length>40)I.mon.shift();rbMonPaint();}
+function rbMonPaint(){const m=document.getElementById('rbMon');if(!m)return;const I=rbIde();
+  m.textContent=rb.live.link?(I.mon.length?I.mon.join('\n'):'Connected. Waiting for the board…'):(I.mon.length?I.mon.join('\n')+'\n(not connected)':'Not connected. Lines from the board will appear here, such as D:25 for 25 cm.');m.scrollTop=m.scrollHeight;}
+function rbMonSend(c){if(!rb.live.link){rb.live.note='Connect the hardware car first.';rbLivePaint();return;}rbMonAdd('> '+c);if('FBLRS'.indexOf(c)>=0)rbLiveCmd(c);else if(c==='A'&&!rb.live.auto)rbLiveAuto();else if(c==='M'&&rb.live.auto)rbLiveAuto();else rbLiveSend(c);}
+function rbIdeHTML(st){
+  const I=rbIde(),uno=I.board==='uno',code=rbCarCodeNow();
+  setTimeout(()=>{rbIdePaint();rbMonPaint();},0);
+  const lines=code.split('\n').map(l=>{const k=l.indexOf('//'),h=k>=0&&!/["']/.test(l.slice(0,k))?aiEsc(l.slice(0,k))+'<i>'+aiEsc(l.slice(k))+'</i>':aiEsc(l);return '<span>'+(h||' ')+'</span>';}).join('');
+  const steps=uno?['Wire the car as shown in step 2.','Plug the Arduino Uno into this computer with its USB cable.','Close the Arduino IDE Serial Monitor if it is open.','Press <b>Upload</b> and choose the Arduino in the list.','When it says <b>Done uploading</b>, open <b>4. Drive</b>.']
+    :['Press <b>Download .ino</b> and open the file in the Arduino IDE.','Change the Wi-Fi password near the top of the file (at least 8 characters).','Choose <b>Tools → Board → NodeMCU 1.0 (ESP-12E Module)</b>.','Plug in the NodeMCU with a micro USB <b>data</b> cable and press Upload in the IDE.','Join the Wi-Fi network <b>QE-SenseDrive</b> on a phone and open <b>http://192.168.4.1</b>.'];
+  return '<div class="sx-layout"><div><div class="rbi"><div class="rbi-bar">'+
+      '<button class="rbi-b rbi-act" onclick="rbIdeVerify()" title="Check the program"><span aria-hidden="true">✓</span> Verify</button>'+
+      '<button class="rbi-b go rbi-act" data-uno="1" onclick="rbIdeUpload()" title="Send the program to the Arduino Uno"><span aria-hidden="true">→</span> Upload</button>'+
+      '<div class="rbx-seg" role="group" aria-label="Board"><button class="'+(uno?'on':'')+'" onclick="rbIdeBoard(\'uno\')">Arduino Uno (USB)</button><button class="'+(uno?'':'on')+'" onclick="rbIdeBoard(\'esp\')">NodeMCU ESP8266 (Wi-Fi)</button></div>'+
+      '<span class="rbi-sp"></span><button class="rbi-b flat" id="rbCarCp" onclick="rbCarCopy()">Copy the code</button><button class="rbi-b flat" onclick="rbCarDownload()">Download .ino</button></div>'+
+    '<div class="rbi-file"><b>'+rbCarFile()+'</b><span>'+(uno?'Board: Arduino Uno · 9600 baud':'Board: NodeMCU 1.0 (ESP-12E) · Wi-Fi remote')+'</span></div>'+
+    '<pre class="rbi-code" tabindex="0" aria-label="Program code">'+lines+'</pre>'+
+    '<div class="rbi-prog"><i id="rbiProg"></i></div><div class="rbi-out" id="rbiOut" aria-live="polite"></div></div>'+
+    '<div class="rbx-sub" style="margin-top:8px">'+(uno?'Upload sends a ready-built copy of this program, with the same pins, commands and messages. A browser cannot build edited code, so to change the program, download it and use the Arduino IDE.':'The NodeMCU pins are different from the Uno: IN1–IN4 on D1, D2, D5, D6, TRIG on D0, and ECHO on D7 through two resistors. The top of the code shows the wiring.')+'</div></div>'+
+    '<div class="card rbx-pad"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Hardware car</b>'+st+'</div><ol class="sx-steps">'+steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+      '<div class="rbx-ctl"><button class="btn solid" id="rbLvBtn" onclick="rbLiveConnect()">Connect hardware car</button><span class="muted" style="font-size:13px">Real sensor: <b id="rbLvReal">Not connected</b></span></div>'+
+      '<b style="display:block;margin-top:12px">Serial monitor</b><div class="rbi-mon" id="rbMon" aria-live="off"></div>'+
+      '<div class="rbi-keys" aria-label="Send a command letter">'+[['F','Forward'],['B','Back'],['L','Left'],['R','Right'],['S','Stop'],['A','Self-driving on'],['M','Self-driving off']].map(k=>'<button title="'+k[1]+'" aria-label="Send '+k[0]+': '+k[1]+'" onclick="rbMonSend(\''+k[0]+'\')">'+k[0]+'</button>').join('')+'</div>'+
+      '<div class="rb-msg" id="rbLvNote" aria-live="polite"></div><span id="rbLvMode" hidden></span>'+
+      '<div class="rbx-sub" style="margin-top:10px">Upload and Connect work in Chrome or Edge on a computer, on the online site. Phones and tablets cannot reach the USB port.</div></div></div>';
+}
 /* realistic sensor car: textured boxes, cylinders and curved jumper wires */
 function rbTex(svg){return "url('data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" '+svg+'</svg>')+"') center/100% 100% no-repeat";}
 function rbRB(w,h,d,x,y,z,col,tx){
@@ -3629,15 +3785,15 @@ function rbCarWire(){
     w('M134 96H250','#D32F2F')+w('M134 116H250','#1D1D1F')+w('M134 136H240V150H250','#2E9E4F')+w('M134 156H230V172H250','#F2C230')+
     w('M400 222H450','#1E63D0')+w('M400 240H450','#1E63D0')+w('M400 258H450','#8A4FD6')+w('M400 276H450','#8A4FD6')+
     w('M510 200V150H560','#E8A317')+w('M530 200V170H560','#E8A317')+w('M510 300V330H560','#E8A317')+w('M530 300V350H560 ','#E8A317')+
-    w('M130 300H325V290','#D32F2F')+w('M130 320H480V300','#D32F2F')+w('M130 340H345V290','#1D1D1F')+w('M345 340H500V300','#1D1D1F')+
+    w('M130 320H480V300','#D32F2F')+w('M130 340H345V290','#1D1D1F')+w('M345 340H500V300','#1D1D1F')+
     box(14,70,120,110,'#2F6FDB','HC-SR04','Distance sensor')+box(250,80,150,210,'#0E7C6B','Arduino Uno','The brain')+box(450,200,100,100,'#D32F2F','L298N','Motor driver')+
-    box(560,130,70,60,'#E8A317','Motor','Left')+box(560,315,70,60,'#E8A317','Motor','Right')+box(30,285,100,70,'#1D1D1F','Battery','7.4 V to 9 V')+
+    box(560,130,70,60,'#E8A317','Motor','Left')+box(560,315,70,60,'#E8A317','Motor','Right')+box(30,285,100,70,'#1D1D1F','4 × AA cells','6 V for the motors')+
     pin(140,91,'VCC → 5V')+pin(140,111,'GND → GND')+pin(140,131,'Trig → D9')+pin(140,151,'Echo → D10')+
-    pin(446,218,'D5 → IN1','end')+pin(446,236,'D6 → IN2','end')+pin(446,254,'D7 → IN3','end')+pin(446,272,'D8 → IN4','end')+pin(136,296,'+ → VIN and 12V')+pin(136,354,'− → GND and GND')+'</svg>';
+    pin(446,218,'D5 → IN1','end')+pin(446,236,'D6 → IN2','end')+pin(446,254,'D7 → IN3','end')+pin(446,272,'D8 → IN4','end')+pin(136,314,'+ → 12V on the driver')+pin(136,354,'− → driver GND and Arduino GND')+'</svg>';
 }
 function rbLiveHTML(){
   setTimeout(rbLivePaint,0);
-  const L=rb.live,v=L.view,tabs=[['car','1. Car and sensor (3D)'],['wire','2. Wiring (circuit)'],['drive','3. Test drive'],['hw','4. Connect hardware']];
+  const L=rb.live,v=L.view,tabs=[['car','1. Car and sensor (3D)'],['wire','2. Wiring (circuit)'],['hw','3. Code and upload'],['drive','4. Drive']];
   const btn=(c,l,a)=>'<button data-c="'+c+'" aria-label="'+a+'" onclick="rbLiveCmd(\''+c+'\')">'+l+'</button>',st='<span class="rbl-status rbLvSt"><i></i>Not connected</span>';
   const parts=[['Wooden chassis','The flat base that holds every part.','#CFA466'],['2 BO gear motors and 2 wheels','The yellow motors turn the two rear wheels.','#F2C21A'],['Caster wheel','A steel ball at the front that rolls in any direction.','#B9BEC4'],['Arduino Uno','The brain. It runs the program.','#00868F'],['L298N motor driver','Lets the small Arduino signals switch the large motor current.','#C0161D'],['4 × AA battery holder','Powers the motors.','#151517'],['HC-SR04 ultrasonic sensor','Sends out sound and times the echo to measure distance. It stands on a mini breadboard.','#1657B7'],['Jumper wires','Carry power and signals between the parts.','#D32F2F']];
   let body='';
@@ -3645,23 +3801,20 @@ function rbLiveHTML(){
       '<div class="card rbx-pad"><b>What the car is made of</b><ol class="mw-leg">'+parts.map(p=>'<li><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+p[2]+';margin-right:6px"></i><b>'+p[0]+'</b>: '+p[1]+'</li>').join('')+'</ol>'+
       '<div class="rb-msg" style="margin-top:12px">This car joins your two skills: the <b>3D model</b> gives the body, and the <b>circuit</b> gives it power, movement and a sense of distance.</div><button class="btn teal" style="margin-top:10px" onclick="rbLiveView(\'wire\')">Next: the wiring</button></div></div>';
   else if(v==='wire')body='<div class="sx-layout"><div class="card rbx-pad">'+rbCarWire()+'</div><div class="card rbx-pad"><b>Connections</b><div style="overflow:auto"><table class="tu-tab"><tr><th>From</th><th>To</th></tr>'+
-      [['Sensor VCC','Arduino 5V'],['Sensor GND','Arduino GND'],['Sensor Trig','Arduino D9'],['Sensor Echo','Arduino D10'],['Driver IN1, IN2','Arduino D5, D6 (left motor)'],['Driver IN3, IN4','Arduino D7, D8 (right motor)'],['Driver OUT1, OUT2','Left motor'],['Driver OUT3, OUT4','Right motor'],['Battery +','Driver 12V and Arduino VIN'],['Battery −','Driver GND and Arduino GND']].map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('')+'</table></div>'+
+      [['Sensor VCC','Arduino 5V'],['Sensor GND','Arduino GND'],['Sensor Trig','Arduino D9'],['Sensor Echo','Arduino D10'],['Driver IN1, IN2','Arduino D5, D6 (left motor)'],['Driver IN3, IN4','Arduino D7, D8 (right motor)'],['Driver OUT1, OUT2','Left motor'],['Driver OUT3, OUT4','Right motor'],['Battery +','Driver 12V'],['Battery −','Driver GND'],['Driver GND','Arduino GND (a must)'],['Arduino power','The USB cable, or a power bank on the car']].map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('')+'</table></div>'+
       '<div class="rb-msg" style="margin-top:10px"><b>How the sensor works:</b> Trig sends a short burst of sound. Echo goes high until the sound comes back. Distance in cm = time in microseconds ÷ 58.</div>'+
-      '<div class="rbap-safe" style="margin-bottom:0"><b>Safety:</b> Join the wires with the battery unplugged. Check + and − twice before switching on. Ask a teacher to check your wiring.</div><button class="btn teal" style="margin-top:10px" onclick="rbLiveView(\'drive\')">Next: test drive</button></div></div>';
+      '<div class="rbap-safe" style="margin-bottom:0"><b>Safety:</b> Join the wires with the battery unplugged. Check + and − twice before switching on. Ask a teacher to check your wiring.</div><button class="btn teal" style="margin-top:10px" onclick="rbLiveView(\'hw\')">Next: code and upload</button></div></div>';
   else if(v==='drive')body='<div class="rbx-two"><div class="card rbx-pad"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><b>Test track</b>'+st+'</div>'+
       '<div class="rbl-arena" tabindex="0" onkeydown="rbLiveKey(event)" aria-label="Test track. Use the arrow keys to drive and space to stop.">'+RB_OBS.map(o=>'<div class="rbl-obs" style="left:'+(o[0]/RB_AW*100)+'%;top:'+(o[1]/RB_AH*100)+'%;width:'+(o[2]/RB_AW*100)+'%;height:'+(o[3]/RB_AH*100)+'%"></div>').join('')+
         '<div class="rbl-bot" id="rbLv"><div id="rbLvIn"><div id="rbLvBeam" class="rbl-beam"></div>'+
         '<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="7" y="0" width="18" height="7" rx="2" fill="#17181A"/><rect x="11" y="1.5" width="10" height="4" rx="1" fill="#E3B414"/><rect x="7" y="41" width="18" height="7" rx="2" fill="#17181A"/><rect x="11" y="42.5" width="10" height="4" rx="1" fill="#E3B414"/><rect x="3" y="7" width="50" height="34" rx="2" fill="#CFA466" stroke="#9C6B2E" stroke-width=".8"/><path d="M3 15H53M3 24H53M3 33H53" stroke="#9C6B2E" stroke-opacity=".3" stroke-width=".6"/><rect x="5" y="10" width="15" height="28" rx="1.5" fill="#151517"/><g fill="#1F7A4D"><rect x="6.5" y="11.5" width="12" height="5.2" rx="2.4"/><rect x="6.5" y="18" width="12" height="5.2" rx="2.4"/><rect x="6.5" y="24.6" width="12" height="5.2" rx="2.4"/><rect x="6.5" y="31.2" width="12" height="5.2" rx="2.4"/></g><rect x="22" y="9" width="17" height="13.5" rx="1" fill="#00868F"/><rect x="21" y="11" width="4" height="4" fill="#C9CDD2"/><rect x="27" y="18" width="9" height="2.4" fill="#1C1D1F"/><rect x="23" y="26" width="12" height="12" rx="1" fill="#C0161D"/><rect x="24" y="28" width="3.4" height="8" fill="#1A1A1C"/><rect x="29" y="35.4" width="4" height="2.6" fill="#1E6BD6"/><rect x="29" y="26" width="4" height="2.6" fill="#1E6BD6"/><rect x="41" y="12" width="8" height="24" rx="1" fill="#F4F2EB" stroke="#CFCABC" stroke-width=".5"/><rect x="49" y="12" width="3" height="24" rx=".8" fill="#1657B7"/><rect x="52" y="14" width="3.4" height="8" rx="1" fill="#C9CED3"/><rect x="52" y="26" width="3.4" height="8" rx="1" fill="#C9CED3"/></svg>'+
       '</div></div></div>'+
-      '<div class="rbx-read"><div><b id="rbLvD"></b><span>Distance sensor</span></div><div><b id="rbLvA"></b><span>Heading</span></div><div><b id="rbLvC"></b><span>Motors</span></div></div><div class="rb-msg" id="rbLvNote" aria-live="polite"></div></div>'+
+      '<div class="rbx-read"><div><b id="rbLvD"></b><span>On-screen sensor</span></div><div><b id="rbLvReal"></b><span>Real sensor</span></div><div><b id="rbLvA"></b><span>Heading</span></div><div><b id="rbLvC"></b><span>Motors</span></div></div><div class="rb-msg" id="rbLvNote" aria-live="polite"></div></div>'+
     '<div class="card rbx-pad"><b>Remote control</b><div class="rbl-pad"><span></span>'+btn('F','▲','Forward')+'<span></span>'+btn('L','◀','Turn left')+btn('S','■','Stop')+btn('R','▶','Turn right')+'<span></span>'+btn('B','▼','Backward')+'<span></span></div>'+
       '<div class="rbx-ctl"><label for="rbLvS">Speed</label><input id="rbLvS" type="range" min="1" max="10" value="'+L.speed+'" oninput="rbLiveSpeed(this)" style="flex:1;min-width:120px;accent-color:#0E7C6B"><b id="rbLvSp">'+L.speed+'</b></div>'+
       '<div class="rbx-ctl"><button class="btn teal" id="rbLvAuto" aria-pressed="false" onclick="rbLiveAuto()"></button><button class="btn ghost" onclick="rbLiveReset()">Back to start</button></div>'+
-      '<div class="rbx-sub" style="margin-top:10px">Mode: <b id="rbLvMode"></b></div><div class="rb-link"><span class="rb-chip">Physics: sound and echo</span><span class="rb-chip">Maths: speed, distance, time</span><span class="rb-chip">Coding: if and else</span></div></div></div>';
-  else body='<div class="sx-layout"><div class="card rbx-pad"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Arduino program for the car</b><button class="btn ghost" id="rbCarCp" onclick="rbCarCopy()">Copy the code</button></div><pre class="sm-code" style="max-height:420px">'+aiEsc(RB_CAR_CODE)+'</pre></div>'+
-    '<div class="card rbx-pad"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>Hardware car</b>'+st+'</div><ol class="sx-steps"><li>Build the car and wire it as shown in step 2.</li><li>Copy the code and upload it to the Arduino Uno with the Arduino IDE.</li><li>Close the Arduino Serial Monitor.</li><li>Keep the USB cable plugged in and press <b>Connect hardware car</b>.</li><li>Choose the Arduino in the list. Then open <b>Test drive</b> and use the remote.</li></ol>'+
-      '<div class="rbx-ctl"><button class="btn solid" id="rbLvBtn" onclick="rbLiveConnect()">Connect hardware car</button></div>'+sxRead([['Real sensor reading','<span id="rbLvReal">Not connected</span>'],['Mode','<span id="rbLvMode"></span>']])+
-      '<div class="rb-msg" id="rbLvNote" aria-live="polite"></div><div class="rbx-sub" style="margin-top:10px">Works in Chrome or Edge on a computer, on the online site. The page sends one letter for each button: F, B, L, R, S, and A for auto mode. The car sends back its distance reading.</div></div></div>';
+      '<div class="rbx-ctl"><button class="btn solid" id="rbLvBtn" onclick="rbLiveConnect()">Connect hardware car</button></div><div class="rbx-sub" style="margin-top:10px">Mode: <b id="rbLvMode"></b></div><div class="rb-link"><span class="rb-chip">Physics: sound and echo</span><span class="rb-chip">Maths: speed, distance, time</span><span class="rb-chip">Coding: if and else</span></div></div></div>';
+  else body=rbIdeHTML(st);
   return '<div class="rbx-h" style="margin-top:0">My Robot: the sensor car</div><div class="rbx-sub">Circuits + 3D modeling = a car that senses obstacles. Learn it here, test it on screen, then connect the real hardware.</div>'+
     '<div class="rbx-seg" style="margin-bottom:12px">'+tabs.map(t=>'<button class="'+(v===t[0]?'on':'')+'" onclick="rbLiveView(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>'+body;
 }
@@ -3701,8 +3854,9 @@ function rbSaveBar(tab){
     '<span id="rbSvNote" aria-live="polite"></span></div>';
 }
 function roboticsView(){
-  const tabs=[['home','Overview'],['circuits','1. Circuits'],['model','2. 3D Modeling'],['code','3. Scratch Coding'],['live','4. My Robot'],['music','5. Buzzer Music'],['exp','6. Experiment']];
-  const body=rb.tab==='music'?smHTML(true):rb.tab==='exp'?sxExpHTML('robotics'):rb.tab==='circuits'?rbCircuitsHTML():rb.tab==='model'?rb3dHTML():rb.tab==='code'?rbCodeHTML():rb.tab==='live'?rbLiveHTML():rbHomeHTML();
+  const tabs=[['home','Overview'],['circuits','1. Circuits'],['model','2. 3D Modeling'],['code','3. Scratch Coding'],['live','4. My Robot'],['exp','5. Experiment']];
+  if(rb.tab==='music')rb.tab='home';
+  const body=rb.tab==='exp'?sxExpHTML('robotics'):rb.tab==='circuits'?rbCircuitsHTML():rb.tab==='model'?rb3dHTML():rb.tab==='code'?rbCodeHTML():rb.tab==='live'?rbLiveHTML():rbHomeHTML();
   return '<div class="rbx-top"><button class="rbx-back" onclick="rbClose()">← All labs</button></div>'+
     '<div class="pagehead">'+eyebrow('Interactive Labs · Robotics')+'<h2 class="display">Robotics Lab</h2>'+
     '<p class="muted" style="margin-top:6px">Circuits, 3D modeling and block coding in one place.</p></div>'+

@@ -5,50 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quality Education - Home</title>
 <style>
-  :root { --ink:#11212D; --teal:#0E7C6B; --soft:#E2F0EC; --mute:#4F5E6B; --card:#F4F7F6; --mari:#F5A524; --bad:#B42318; }
+  :root {
+    --purple: #6C4CF5; --orange: #FF8A3D; --teal: #19C3A6; --pink: #FF6B9D;
+    --yellow: #FFD23F; --blue: #3D9BFF; --ink: #2B2D52; --mute: #6B6F95;
+    --paper: #FFFFFF; --bg: #FFF8EC; --bad: #D92D20;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: Calibri, Arial, sans-serif; color: var(--ink); background:#fff; }
-  [hidden] { display:none !important; }
-  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 24px; background: var(--ink); flex-wrap:wrap; }
-  .brand { font-size:20px; font-weight:bold; color: var(--mari); }
-  nav button { background:transparent; border:1px solid #fff; color:#fff; border-radius:6px; padding:6px 12px; cursor:pointer; margin-left:6px; font: inherit; }
-  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
-  h1 { font-size: 34px; margin: 0 0 8px; }
-  h2 { font-size: 22px; margin: 26px 0 10px; }
-  .lead { color: var(--mute); font-size: 17px; margin: 0 0 24px; }
-  .tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap:16px; }
-  .tile { background: var(--card); border:0; border-radius:12px; padding:22px; text-align:left; cursor:pointer; font: inherit; color: inherit; }
-  .tile:hover, .tile:focus-visible { outline: 3px solid var(--teal); }
-  .tile .icon { width:44px; height:44px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-bottom:12px; }
-  .tile h3 { margin:0 0 6px; font-size:19px; }
-  .tile p { margin:0; color: var(--mute); font-size:15px; }
-  .panel { max-width: 480px; background: var(--card); border-radius: 12px; padding: 24px; }
-  .panel h2 { margin:0 0 4px; font-size:26px; }
-  .sub { color:var(--mute); margin:0 0 14px; }
-  label { display:block; font-weight:bold; font-size:15px; margin: 12px 0 4px; }
-  small { color: var(--mute); font-size: 13px; }
-  input, select { width:100%; padding:10px; font: inherit; border:1px solid #B9C7C4; border-radius:6px; background:#fff; }
-  .btn { background: var(--teal); color:#fff; border:0; border-radius:8px; padding:11px 18px; font: inherit; font-weight:bold; cursor:pointer; margin-top:18px; width:100%; }
-  .btn:disabled { opacity:.6; cursor: wait; }
-  .link { background:none; border:0; color:var(--teal); font: inherit; cursor:pointer; padding:0; text-decoration: underline; margin-top: 14px; display:block; }
-  .msg { margin-top:14px; font-size:15px; min-height: 20px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font-family: 'Trebuchet MS', 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+    font-size: 18px; min-height: 100vh;
+  }
+  [hidden] { display: none !important; }
+
+  /* Top bar */
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 24px; background: var(--purple); color: #fff;
+    border-bottom: 6px solid var(--yellow);
+  }
+  .brand { font-size: 26px; font-weight: bold; }
+  .brand span { display: inline-block; animation: wiggle 3s ease-in-out infinite; }
+  nav button {
+    background: #fff; color: var(--purple); border: 0; border-radius: 999px;
+    padding: 9px 18px; margin-left: 8px; font: inherit; font-weight: bold; cursor: pointer;
+    box-shadow: 0 3px 0 #d8cdfd;
+  }
+  nav button:hover { transform: translateY(-2px); }
+  nav button:active { transform: translateY(2px); box-shadow: none; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 70px; }
+
+  /* Home hero */
+  .hero {
+    text-align: center; padding: 26px 16px 8px;
+  }
+  .hero h1 { font-size: 48px; margin: 0 0 8px; color: var(--purple); }
+  .hero p { font-size: 22px; color: var(--mute); margin: 0 0 26px; }
+  .mascot { font-size: 64px; display: inline-block; animation: bounce 2s ease-in-out infinite; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .tile {
+    border: 0; border-radius: 26px; padding: 26px 22px; text-align: left; cursor: pointer;
+    font: inherit; color: #fff; box-shadow: 0 8px 0 rgba(43, 45, 82, 0.18);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .tile:hover, .tile:focus-visible { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 13px 0 rgba(43, 45, 82, 0.18); outline: none; }
+  .tile:active { transform: translateY(3px); box-shadow: 0 4px 0 rgba(43, 45, 82, 0.18); }
+  .tile.school-up { background: var(--orange); }
+  .tile.school-in { background: var(--pink); }
+  .tile.student-up { background: var(--teal); }
+  .tile.student-in { background: var(--blue); }
+  .tile .emoji { font-size: 44px; display: block; margin-bottom: 10px; }
+  .tile h3 { margin: 0 0 6px; font-size: 24px; }
+  .tile p { margin: 0; font-size: 17px; opacity: .95; }
+
+  /* Forms */
+  .panel {
+    max-width: 520px; margin: 0 auto; background: var(--paper); border-radius: 28px;
+    padding: 30px 28px; box-shadow: 0 10px 0 rgba(43, 45, 82, 0.12);
+    border: 4px dashed var(--yellow);
+  }
+  .panel h2 { margin: 0 0 4px; font-size: 32px; color: var(--purple); }
+  .sub { color: var(--mute); margin: 0 0 14px; font-size: 18px; }
+  label { display: block; font-weight: bold; font-size: 18px; margin: 16px 0 6px; }
+  small { color: var(--mute); font-size: 15px; }
+  input, select {
+    width: 100%; padding: 12px 14px; font: inherit; font-size: 18px; color: var(--ink);
+    border: 3px solid #D9D5F5; border-radius: 16px; background: #FCFBFF;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--purple); background: #fff; }
+  .btn {
+    width: 100%; margin-top: 22px; padding: 15px; border: 0; border-radius: 18px;
+    background: var(--orange); color: #fff; font: inherit; font-size: 21px; font-weight: bold;
+    cursor: pointer; box-shadow: 0 6px 0 #d96a22; transition: transform .1s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d96a22; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .link {
+    background: none; border: 0; color: var(--purple); font: inherit; font-size: 17px;
+    font-weight: bold; cursor: pointer; padding: 0; text-decoration: underline; margin-top: 18px; display: block;
+  }
+  .msg { margin-top: 14px; font-size: 18px; min-height: 24px; font-weight: bold; }
   .msg.err { color: var(--bad); }
   .msg.ok { color: var(--teal); }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin: 18px 0 8px; }
-  .stat { background: var(--card); border-radius:12px; padding:18px; }
-  .stat b { display:block; font-size:26px; color: var(--teal); }
-  .stat span { color: var(--mute); font-size: 14px; }
-  .wrap { overflow-x:auto; }
-  table { width:100%; border-collapse: collapse; font-size:15px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #E3EAE9; }
-  th { background: var(--teal); color:#fff; }
-  .code { font-family: Consolas, monospace; font-weight: bold; background: var(--soft); padding: 2px 8px; border-radius: 4px; }
+  #home-msg { text-align: center; }
+
+  /* Dashboard */
+  .dash-hello { text-align: center; }
+  .dash-hello h1 { font-size: 44px; margin: 6px 0 6px; color: var(--purple); }
+  .dash-hello .lead { font-size: 20px; color: var(--mute); margin: 0 0 18px; }
+  h2 { font-size: 28px; margin: 30px 0 12px; color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+  .stat { border-radius: 24px; padding: 20px; color: #fff; box-shadow: 0 6px 0 rgba(43, 45, 82, 0.15); }
+  .stat:nth-child(1) { background: var(--orange); }
+  .stat:nth-child(2) { background: var(--teal); }
+  .stat:nth-child(3) { background: var(--blue); }
+  .stat b { display: block; font-size: 32px; word-break: break-word; }
+  .stat span { font-size: 16px; opacity: .95; }
+  .wrap { overflow-x: auto; background: #fff; border-radius: 20px; box-shadow: 0 6px 0 rgba(43, 45, 82, 0.1); }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 2px solid #F0EDFB; }
+  th { background: var(--purple); color: #fff; }
+  tbody tr:nth-child(even) { background: #FBFAFF; }
+  .code {
+    font-family: Consolas, monospace; font-size: 22px; font-weight: bold;
+    background: var(--yellow); color: var(--ink); padding: 4px 12px; border-radius: 12px;
+  }
+
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+  @media (prefers-reduced-motion: reduce) { .mascot, .brand span { animation: none; } }
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 36px; }
+    .dash-hello h1 { font-size: 34px; }
+    .panel { padding: 22px 18px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">Quality Education</div>
+  <div class="brand"><span>🌟</span> Quality Education</div>
   <nav id="nav"></nav>
 </header>
 
@@ -56,84 +135,87 @@
 
   <!-- Home -->
   <section data-view="home">
-    <h1>Welcome</h1>
-    <p class="lead">Schools and students each have their own sign-in. Choose one to start.</p>
+    <div class="hero">
+      <div class="mascot">🎒</div>
+      <h1>Hi there, friend!</h1>
+      <p>Learn, play and grow. Pick what you are:</p>
+    </div>
     <div class="tiles">
-      <button class="tile" data-go="school-up"><div class="icon">S</div><h3>School sign up</h3><p>Register your school and choose a code that students use to join.</p></button>
-      <button class="tile" data-go="school-in"><div class="icon">S</div><h3>School sign in</h3><p>See your school dashboard and the students who joined.</p></button>
-      <button class="tile" data-go="student-up"><div class="icon">U</div><h3>Student sign up</h3><p>Create your account. Add your school code if you have one.</p></button>
-      <button class="tile" data-go="student-in"><div class="icon">U</div><h3>Student sign in</h3><p>Sign in to see your dashboard.</p></button>
+      <button class="tile school-up" data-go="school-up"><span class="emoji">🏫</span><h3>New school</h3><p>Sign your school up and get a school code.</p></button>
+      <button class="tile school-in" data-go="school-in"><span class="emoji">📋</span><h3>School sign in</h3><p>See your school and the students who joined.</p></button>
+      <button class="tile student-up" data-go="student-up"><span class="emoji">✏️</span><h3>New student</h3><p>Make your account. Ask your school for its code!</p></button>
+      <button class="tile student-in" data-go="student-in"><span class="emoji">🚀</span><h3>Student sign in</h3><p>Jump back in and see your dashboard.</p></button>
     </div>
     <p id="home-msg" class="msg err"></p>
   </section>
 
   <!-- School sign up -->
   <form id="school-up-form" class="panel" data-view="school-up" hidden>
-    <h2>School sign up</h2>
-    <p class="sub">Create an account for your school.</p>
+    <h2>🏫 School sign up</h2>
+    <p class="sub">Let's set up your school!</p>
     <label for="su-name">School name</label>
     <input id="su-name" name="schoolName" required maxlength="150" autocomplete="organization">
     <label for="su-code">School code</label>
     <input id="su-code" name="schoolCode" required maxlength="20" pattern="[A-Za-z0-9]{3,20}" title="3 to 20 letters or numbers" placeholder="for example QEMAIN1">
-    <small>3 to 20 letters or numbers. Students type this code when they sign up.</small>
+    <small>3 to 20 letters or numbers. Students type this code to join your school.</small>
     <label for="su-email">School email</label>
     <input id="su-email" name="email" type="email" required maxlength="254" autocomplete="email">
     <label for="su-pass">Password (at least 6 characters)</label>
     <input id="su-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
-    <button class="btn" type="submit">Create school account</button>
+    <button class="btn" type="submit">Create school account 🎉</button>
     <div class="msg"></div>
     <button type="button" class="link" data-go="school-in">Already registered? Sign in</button>
   </form>
 
   <!-- School sign in -->
   <form id="school-in-form" class="panel" data-view="school-in" hidden>
-    <h2>School sign in</h2>
-    <p class="sub">Use the email and password you registered with.</p>
+    <h2>📋 School sign in</h2>
+    <p class="sub">Use the email and password you signed up with.</p>
     <label for="si-email">School email</label>
     <input id="si-email" name="email" type="email" required autocomplete="email">
     <label for="si-pass">Password</label>
     <input id="si-pass" name="password" type="password" required autocomplete="current-password">
-    <button class="btn" type="submit">Sign in</button>
+    <button class="btn" type="submit">Let's go! 🚀</button>
     <div class="msg"></div>
     <button type="button" class="link" data-go="school-up">No account yet? Sign up</button>
   </form>
 
   <!-- Student sign up -->
   <form id="student-up-form" class="panel" data-view="student-up" hidden>
-    <h2>Student sign up</h2>
-    <p class="sub">Create your student account.</p>
-    <label for="stu-name">Full name</label>
+    <h2>✏️ Student sign up</h2>
+    <p class="sub">Make your very own account!</p>
+    <label for="stu-name">Your name</label>
     <input id="stu-name" name="name" required maxlength="100" autocomplete="name">
     <label for="stu-email">Email</label>
     <input id="stu-email" name="email" type="email" required maxlength="254" autocomplete="email">
     <label for="stu-pass">Password (at least 6 characters)</label>
     <input id="stu-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
-    <label for="stu-grade">Grade</label>
+    <label for="stu-grade">Your grade</label>
     <select id="stu-grade" name="grade">
-      <option value="">Select grade</option>
+      <option value="">Pick your grade</option>
       <option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option>
       <option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option>
       <option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option>
       <option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option>
     </select>
-    <label for="stu-age">Age</label>
+    <label for="stu-age">Your age</label>
     <input id="stu-age" name="age" type="number" min="3" max="99" step="1">
-    <label for="stu-school">School code (optional)</label>
-    <input id="stu-school" name="schoolCode" maxlength="20" placeholder="Ask your school">
-    <button class="btn" type="submit">Create student account</button>
+    <label for="stu-school">School code (ask your teacher)</label>
+    <input id="stu-school" name="schoolCode" maxlength="20" placeholder="for example QEMAIN1">
+    <button class="btn" type="submit">Create my account ⭐</button>
     <div class="msg"></div>
     <button type="button" class="link" data-go="student-in">Already have an account? Sign in</button>
   </form>
 
   <!-- Student sign in -->
   <form id="student-in-form" class="panel" data-view="student-in" hidden>
-    <h2>Student sign in</h2>
-    <p class="sub">Use the email and password you signed up with.</p>
+    <h2>🚀 Student sign in</h2>
+    <p class="sub">Welcome back! Type your email and password.</p>
     <label for="sti-email">Email</label>
     <input id="sti-email" name="email" type="email" required autocomplete="email">
     <label for="sti-pass">Password</label>
     <input id="sti-pass" name="password" type="password" required autocomplete="current-password">
-    <button class="btn" type="submit">Sign in</button>
+    <button class="btn" type="submit">Let's learn! 📚</button>
     <div class="msg"></div>
     <button type="button" class="link" data-go="student-up">New student? Sign up</button>
   </form>
@@ -144,8 +226,8 @@
 </main>
 
 <script>
-  // The API address. The site calls this server; the server is public on the internet,
-  // so it works from any network as long as the Web App is running.
+  // The API address. The server is public on the internet, so it works from any network
+  // as long as the Web App is running.
   const API_BASE = 'https://nobarriered-aag8c9hbduehh7gt.southindia-01.azurewebsites.net';
   const KEY_TOKEN = 'qe_token';
   const KEY_ROLE = 'qe_role';
@@ -239,10 +321,10 @@
   function renderNav() {
     const nav = document.getElementById('nav');
     nav.textContent = '';
-    nav.append(navButton('Home', () => show('home')));
+    nav.append(navButton('🏠 Home', () => show('home')));
     if (hasSession()) {
-      nav.append(navButton('Dashboard', openDashboard));
-      nav.append(navButton('Sign out', signOut));
+      nav.append(navButton('📊 Dashboard', openDashboard));
+      nav.append(navButton('👋 Sign out', signOut));
     }
   }
 
@@ -285,7 +367,7 @@
       }
     });
     form.reset();
-    setMsg(msg, 'School account created. You can sign in now.', true);
+    setMsg(msg, 'School account created. You can sign in now! 🎉', true);
   });
 
   bindForm('school-in-form', async form => {
@@ -312,7 +394,7 @@
       }
     });
     form.reset();
-    setMsg(msg, 'Account created. You can sign in now.', true);
+    setMsg(msg, 'Your account is ready. Sign in and start learning! ⭐', true);
   });
 
   bindForm('student-in-form', async form => {
@@ -334,7 +416,7 @@
   function table(headers, rows) {
     const body = rows.length
       ? rows.map(r => el('tr', {}, r.map(c => el('td', {}, String(c)))))
-      : el('tr', {}, el('td', { colspan: String(headers.length) }, 'Nothing to show yet.'));
+      : el('tr', {}, el('td', { colspan: String(headers.length) }, 'Nothing to show yet. 🌱'));
     return el('div', { class: 'wrap' },
       el('table', {},
         el('thead', {}, el('tr', {}, headers.map(h => el('th', {}, h)))),
@@ -344,32 +426,101 @@
   function drawStudent(root, me) {
     const s = me.student;
     root.append(
-      el('h1', {}, 'Hello, ' + s.name),
-      el('p', { class: 'lead' }, s.schoolName
-        ? 'You study at ' + s.schoolName + ' (code ' + s.schoolCode + ').'
-        : 'You are not linked to a school yet. Add a school code from your school.'),
+      el('div', { class: 'dash-hello' },
+        el('h1', {}, 'Hello, ' + s.name + '! 🎉'),
+        el('p', { class: 'lead' }, s.schoolName
+          ? 'You study at ' + s.schoolName + ' (code ' + s.schoolCode + ').'
+          : 'You are not linked to a school yet. Ask your teacher for the school code!')),
       el('div', { class: 'grid' },
-        stat(s.grade || '-', 'Grade'),
-        stat(s.age ?? '-', 'Age'),
-        stat(s.email, 'Email')),
-      el('h2', {}, 'Recent sign-ins'),
+        stat(s.grade || '-', 'Your grade 🎓'),
+        stat(s.age ?? '-', 'Your age 🎂'),
+        stat(s.email, 'Your email ✉️')),
+      el('h2', {}, 'Your recent visits 🗓️'),
       table(['Signed in', 'Signed out'],
-        me.recentLogins.map(r => [fmt(r.loginAt), r.logoutAt ? fmt(r.logoutAt) : 'Still signed in']))
+        me.recentLogins.map(r => [fmt(r.loginAt), r.logoutAt ? fmt(r.logoutAt) : 'Still learning 📚']))
     );
   }
 
   function drawSchool(root, me) {
     const sc = me.school;
     root.append(
-      el('h1', {}, sc.name),
-      el('p', { class: 'lead' }, 'Students join with your school code: ', el('span', { class: 'code' }, sc.code)),
+      el('div', { class: 'dash-hello' },
+        el('h1', {}, '🏫 ' + sc.name),
+        el('p', { class: 'lead' }, 'Students join with your school code: ', el('span', { class: 'code' }, sc.code))),
       el('div', { class: 'grid' },
-        stat(me.totalStudents, 'Students linked to this school'),
-        stat(sc.email, 'School email')),
-      el('h2', {}, 'Students'),
+        stat(me.totalStudents, 'Students in your school 🧑‍🎓'),
+        stat(sc.email, 'School email ✉️')),
+      el('h2', {}, 'Our students ⭐'),
       table(['Name', 'Email', 'Grade', 'Age', 'Joined'],
-        me.students.map(x => [x.name, x.email, x.grade || '-', x.age ?? '-', fmt(x.createdAt)]))
+        me.students.map(x => [x.name, x.email, x.grade || '-', x.age ?? '-', fmt(x.createdAt)])),
+      admissionSection()
     );
+  }
+
+  // ---------- admissions (school) ----------
+
+  function admissionSection() {
+    const list = el('div', {});
+    const form = el('form', { class: 'panel' },
+      el('h2', {}, 'Admit a student 🎓'),
+      el('p', { class: 'sub' }, 'The admission letter is emailed to the student straight away.'),
+      el('label', { for: 'ad-name' }, 'Student name'),
+      el('input', { id: 'ad-name', name: 'name', required: 'required', maxlength: '100' }),
+      el('label', { for: 'ad-email' }, 'Student email'),
+      el('input', { id: 'ad-email', name: 'email', type: 'email', required: 'required', maxlength: '254' }),
+      el('label', { for: 'ad-date' }, 'Join date'),
+      el('input', { id: 'ad-date', name: 'joinDate', type: 'date', required: 'required' }),
+      el('button', { class: 'btn', type: 'submit' }, 'Admit and send email 📨'),
+      el('div', { class: 'msg' })
+    );
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = form.querySelector('.msg');
+      const btn = form.querySelector('button[type=submit]');
+      setMsg(msg, '', true);
+      btn.disabled = true;
+      try {
+        const data = await api('/api/school/admissions', {
+          method: 'POST',
+          body: {
+            name: val(form, 'name'),
+            email: val(form, 'email'),
+            joinDate: val(form, 'joinDate')
+          }
+        });
+        form.reset();
+        setMsg(msg, data.emailSent
+          ? 'Admitted! The letter was emailed. 📨'
+          : 'Admitted, but the email could not be sent. Ask the site admin to check the email setup.',
+          data.emailSent);
+        loadAdmissions(list);
+      } catch (err) {
+        setMsg(msg, err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadAdmissions(list);
+    return el('div', {},
+      form,
+      el('h2', {}, 'Admissions 📬'),
+      list);
+  }
+
+  async function loadAdmissions(list) {
+    try {
+      const data = await api('/api/school/admissions');
+      list.textContent = '';
+      list.append(table(['Name', 'Email', 'Join date', 'Email sent'],
+        data.admissions.map(a => [
+          a.name, a.email, a.joinDate,
+          a.emailStatus === 'sent' ? 'Yes ✅' : 'No ❌'
+        ])));
+    } catch (err) {
+      list.textContent = err.message;
+    }
   }
 
   async function openDashboard() {

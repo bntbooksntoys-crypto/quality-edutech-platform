@@ -2311,7 +2311,7 @@ function authScreen(){
         (!isSign?'<div class="auth-field"><label>Full Name</label><input id="f_name" type="text" placeholder="e.g. Aarthi Ramesh" required autocomplete="name"/></div>':'')+
         '<div class="auth-field"><label>Email Address</label><input id="f_email" type="email" placeholder="you@example.com" required autocomplete="email"/></div>'+
         '<div class="auth-field"><label>Password</label><input id="f_pass" type="password" placeholder="At least 6 characters" required autocomplete="'+(isSign?'current-password':'new-password')+'"/></div>'+
-        (!isSign?'<div class="auth-row">'+
+        (!isSign?'<div class="auth-field"><label>School or admission code (optional)</label><input id="f_code" type="text" placeholder="e.g. QE-A7K2 or your school code" maxlength="20"/></div>':'')+(!isSign?'<div class="auth-row">'+
           '<div class="auth-field"><label>Grade</label><select id="f_grade" required><option value="">Select grade</option>'+
             ['1','2','3','4','5','6','7','8','9','10','11','12'].map(g=>'<option value="Grade '+g+'">Grade '+g+'</option>').join('')+
           '</select></div>'+
@@ -2542,6 +2542,12 @@ function schoolDashHTML(me){
         '<div id="ad_msg"></div>'+
       '</form></div>'+
     '<h2 class="qp-h2">Admissions 📬</h2><div id="ad_list"></div>'+
+    '<h2 class="qp-h2">Students who joined 🎉</h2>'+
+    '<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Joined at</th></tr></thead><tbody>'+
+      (me.recentJoins && me.recentJoins.length
+        ? me.recentJoins.map(function(j){return '<tr><td>'+esc(j.name)+'</td><td>'+esc(j.email)+'</td><td>'+esc(qpDate(j.joinedAt))+'</td></tr>';}).join('')
+        : '<tr><td colspan="3">No one has used your school code yet. 🌱</td></tr>')+
+    '</tbody></table></div>'+
     '<h2 class="qp-h2">Our students ⭐</h2>'+
     '<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Age</th><th>Joined</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
@@ -2578,10 +2584,10 @@ async function loadAdmissionList(){
     var j=await portalApi('/api/school/admissions',{auth:true});
     var rows=j.admissions.length
       ? j.admissions.map(function(a){
-          return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.email)+'</td><td>'+esc(a.joinDate)+'</td><td>'+(a.emailStatus==='sent'?'Yes ✅':'No ❌')+'</td></tr>';
+          return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.email)+'</td><td>'+esc(a.joinDate)+'</td><td><span class="qp-code">'+esc(a.code||'-')+'</span></td><td>'+(a.emailStatus==='sent'?'Yes ✅':'No ❌')+'</td><td>'+(a.usedAt?'Joined ✅':'Not yet')+'</td></tr>';
         }).join('')
-      : '<tr><td colspan="4">No admissions yet. 🌱</td></tr>';
-    box.innerHTML='<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Join date</th><th>Email sent</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+      : '<tr><td colspan="6">No admissions yet. 🌱</td></tr>';
+    box.innerHTML='<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Join date</th><th>Code</th><th>Email sent</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
   }catch(err){
     box.innerHTML='<p class="auth-error">'+esc(err.message)+'</p>';
   }
@@ -2643,7 +2649,7 @@ async function doSignUp(e){
   }
   state.auth.error = ''; state.auth.loading = true; render();
   try {
-    await apiPost('/api/register', {name, email, password, grade, age: Number(age)});
+    await apiPost('/api/register', {name, email, password, grade, age: Number(age), schoolCode: (document.getElementById('f_code').value||'').trim()});
     const j = await apiPost('/api/login', {email, password});
     saveSession(j.student, j.token);
   } catch(err){

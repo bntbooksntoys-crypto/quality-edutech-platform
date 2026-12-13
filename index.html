@@ -1,2418 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Quality Education — EdTech Platform</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0E7C6B">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Education - Home</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
-
-:root{
-  --ink:#11212D; --slate:#5A6B78; --mute:#8A99A3; --line:#DCE4E4;
-  --canvas:#EDF2F0; --card:#FFFFFF; --teal:#0E7C6B; --tealSoft:#E2F0EC;
-  --marigold:#F5A524; --marigoldSoft:#FDF1D9; --vermilion:#C6362F; --redSoft:#FBE7E5;
-  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
-  --body:'Inter',system-ui,-apple-system,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
-body{background:var(--canvas);font-family:var(--body);color:var(--ink)}
-button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input{font:inherit}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
-
-.mono{font-family:var(--mono)}
-.display{font-family:var(--display)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.eyebrow.teal{color:var(--teal)}
-.muted{color:var(--slate);font-size:14px}
-.small{font-size:12px;color:var(--slate);font-family:var(--mono)}
-
-.shell{display:flex;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;width:236px;flex-shrink:0;background:var(--ink);padding:16px;display:flex;flex-direction:column}
-.brand{display:flex;gap:10px;align-items:center;padding:8px 8px 0}
-.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--marigold);display:grid;place-items:center;color:var(--ink)}
-.brand h1{font-family:var(--display);font-size:14px;font-weight:800;color:#fff;line-height:1.2}
-.brand p{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#7D94A0}
-.nav{margin-top:28px;display:flex;flex-direction:column;gap:2px}
-.nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#9FB3BD;font-size:14px;border-left:2px solid transparent;text-align:left;width:100%}
-.nav button.on{background:rgba(255,255,255,.10);color:#fff;border-left-color:var(--marigold)}
-.whoami{margin-top:auto;background:rgba(255,255,255,.06);border-radius:12px;padding:12px}
-.whoami .n{color:#fff;font-size:14px;font-weight:500;margin-top:4px}
-.whoami .m{color:#9FB3BD;font-size:12px}
-
-.main{flex:1;min-width:0}
-header.top{position:sticky;top:0;z-index:30;background:rgba(237,242,240,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.toprow{display:flex;align-items:center;gap:10px;padding:12px 24px}
-.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.search input{border:none;background:none;outline:none;width:100%;font-size:14px;color:var(--ink)}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px}
-.seg button{padding:6px 10px;border-radius:9px;font-size:12px;color:var(--slate)}
-.seg button.on{background:var(--ink);color:#fff}
-.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;position:relative;display:grid;place-items:center}
-.dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:99px;background:var(--vermilion)}
-.notifwrap{position:relative}
-.notifpanel{position:absolute;top:calc(100% + 8px);right:0;width:300px;max-width:80vw;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(15,30,35,.14);padding:14px;z-index:40}
-.notifitem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.notifitem:last-child{border-bottom:none}
-.notifitem .ic{flex-shrink:0;width:32px;height:32px;border-radius:99px;background:var(--tealSoft);display:grid;place-items:center;color:var(--teal)}
-.roles{display:flex;align-items:center;gap:8px;padding:0 24px 12px;overflow-x:auto}
-.chip{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--slate);border-radius:99px;padding:6px 14px;font-size:12px}
-.chip.on{background:var(--tealSoft);border-color:var(--teal);color:var(--teal)}
-.burger{display:none}
-.mobnav{display:none;background:var(--ink);padding:12px;border-top:1px solid rgba(255,255,255,.08)}
-
-main{padding:24px}
-.pagehead{margin-bottom:20px}
-.pagehead h2{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.p20{padding:20px}.p24{padding:24px}.p0{padding:0}
-.ytthumb{position:relative;width:100%;aspect-ratio:16/9;background-size:cover;background-position:center;cursor:pointer}
-.ytthumb::after{content:"";position:absolute;inset:0;background:rgba(17,33,45,.15);transition:background .18s ease}
-.ytthumb:hover::after{background:rgba(17,33,45,.32)}
-.ytplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:99px;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.vmodal{position:fixed;inset:0;background:rgba(17,33,45,.72);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.vmodal-box{background:#000;border-radius:14px;overflow:hidden;width:100%;max-width:860px}
-.vmodal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--ink)}
-.vmodal-head h4{color:#fff;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vmodal-close{color:#fff;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px}
-.vmodal iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
-/* ── auth ── */
-.auth-bg{min-height:100vh;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px;
-  background-image:radial-gradient(ellipse at 20% 50%,rgba(14,124,107,.18) 0%,transparent 60%),
-                   radial-gradient(ellipse at 80% 20%,rgba(245,165,36,.10) 0%,transparent 55%)}
-.auth-box{background:var(--card);border-radius:20px;padding:40px;width:100%;max-width:440px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
-.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.auth-brand-name{font-family:var(--display);font-size:16px;font-weight:800;color:var(--ink)}
-.auth-brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute)}
-.auth-brand .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--marigold);display:grid;place-items:center;color:var(--ink);flex-shrink:0}
-.auth-title{font-family:var(--display);font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.auth-sub{font-size:14px;color:var(--slate);margin-top:6px;margin-bottom:24px}
-.auth-error{background:var(--redSoft);border:1px solid var(--vermilion);color:var(--vermilion);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
-.auth-form{display:flex;flex-direction:column;gap:14px}
-.auth-field{display:flex;flex-direction:column;gap:5px;flex:1}
-.auth-field label{font-size:12px;font-weight:600;color:var(--slate);letter-spacing:.02em}
-.auth-field input,.auth-field select{border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--ink);background:var(--canvas);outline:none;transition:border-color .18s}
-.auth-field input:focus,.auth-field select:focus{border-color:var(--teal);background:#fff}
-.auth-row{display:flex;gap:12px}
-.auth-btn{margin-top:4px;background:var(--teal);color:#fff;border-radius:12px;padding:13px;font-size:15px;font-weight:600;font-family:var(--display);cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .18s,transform .18s}
-.auth-btn:hover{background:#0a6458;transform:translateY(-1px)}
-.auth-btn:active{transform:none}
-.auth-switch{text-align:center;font-size:13px;color:var(--slate);margin-top:20px}
-.auth-switch a{color:var(--teal);font-weight:600;text-decoration:none}
-.auth-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:99px;animation:spin .7s linear infinite;display:inline-block}
-@keyframes spin{to{transform:rotate(360deg)}}
-.auth-avatar{width:36px;height:36px;border-radius:99px;background:var(--marigold);color:var(--ink);font-family:var(--display);font-weight:800;font-size:16px;display:grid;place-items:center;margin-bottom:6px}
-/* ── end auth ── */
-.libbook{background:var(--canvas);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.libcover{width:100%;aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-weight:800;text-align:center;padding:10px;font-size:13px;line-height:1.25}
-.libgrid{display:grid;gap:14px;grid-template-columns:repeat(6,1fr)}
-@media (max-width:1080px){.libgrid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:620px){.libgrid{grid-template-columns:repeat(2,1fr)}}
-.grid{display:grid;gap:20px}
-.g2{grid-template-columns:1fr 1fr}
-.g3{grid-template-columns:2fr 1fr}
-.g4{grid-template-columns:repeat(4,1fr)}
-.cards3{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
-.cards4{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
-.row{display:flex;align-items:center;gap:12px}
-.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.stack{display:flex;flex-direction:column;gap:12px}
-.wrap{display:flex;flex-wrap:wrap;gap:12px}
-.mt4{margin-top:4px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:500;transition:transform .18s ease,background .18s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:none}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.teal{background:var(--teal);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.full{width:100%}
-
-.tile{background:var(--canvas);border-radius:12px;padding:16px}
-.tile .v{font-family:var(--display);font-size:26px;font-weight:800;margin-top:4px}
-.tile .n{font-size:12px;color:var(--slate)}
-
-.hero{background-image:repeating-linear-gradient(var(--canvas) 0 1px,transparent 1px 28px)}
-.ribbonwrap{overflow-x:auto}
-.ribbon{min-width:620px}
-.ticks{position:relative;height:20px}
-.ticks span{position:absolute;top:0;font-family:var(--mono);font-size:11px;color:var(--mute)}
-.track{position:relative;background:var(--canvas);border-radius:12px;padding:10px 0}
-.slots{position:relative;height:118px}
-.slot{position:absolute;height:52px;border-radius:9px;padding:7px 10px;overflow:hidden;transition:transform .18s ease}
-.slot:hover{transform:translateY(-2px)}
-.slot .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.slot .t{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now{position:absolute;top:0;bottom:0;width:2px;background:var(--vermilion);z-index:5}
-.now i{position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:99px;background:var(--vermilion);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-.listrow{display:flex;align-items:center;gap:16px;background:var(--canvas);border-radius:12px;padding:12px;transition:transform .18s ease}
-.listrow:hover{transform:translateY(-2px)}
-.thumb{width:44px;height:44px;border-radius:10px;background:var(--ink);display:grid;place-items:center;color:#fff;flex-shrink:0}
-.bar{height:6px;background:var(--canvas);border-radius:99px;overflow:hidden;flex:1}
-.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
-.spine{display:flex;align-items:center;gap:12px}
-.spine .lbl{width:140px;flex-shrink:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seg12{display:flex;gap:4px;flex:1}
-.seg12 i{height:20px;flex:1;border-radius:3px;background:var(--canvas)}
-.streak{display:flex;gap:3px;margin-top:12px}
-.streak i{height:24px;flex:1;border-radius:3px;background:var(--tealSoft)}
-
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;font-size:14px;transition:transform .15s ease}
-.opt:hover{transform:translateY(-1px)}
-.opt.on{border-color:var(--ink);background:var(--canvas)}
-.opt.right{border-color:var(--teal);background:var(--tealSoft)}
-.opt.wrong{border-color:var(--vermilion);background:var(--redSoft)}
-.key{width:24px;height:24px;border-radius:7px;background:var(--canvas);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--slate);flex-shrink:0}
-.steps{display:flex;gap:4px;margin-top:12px}
-.steps i{height:4px;flex:1;border-radius:99px;background:var(--canvas)}
-.steps i.on{background:var(--ink)}
-
-.divide>*+*{border-top:1px solid var(--line)}
-.attend{display:flex;flex-wrap:wrap;gap:4px;margin-top:20px}
-.attend i{width:16px;height:16px;border-radius:3px;background:var(--tealSoft)}
-.note{background:var(--marigoldSoft);border-left:3px solid var(--marigold);border-radius:12px;padding:16px;font-size:14px}
-.badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
-.player{background:var(--ink);height:250px;display:grid;place-items:center;position:relative;border-radius:16px 16px 0 0}
-.livetag{background:var(--vermilion);color:#fff;border-radius:99px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;width:fit-content}
-.livetag i{width:7px;height:7px;border-radius:99px;background:#fff;animation:pulse 2.4s ease-in-out infinite}
-footer.legal{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
-/* ── lab ── */
-.lab-grid{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
-@media(max-width:820px){.lab-grid{grid-template-columns:1fr}}
-.lab-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
-.lab-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(17,33,45,.12)}
-.lab-banner{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.lab-banner svg{opacity:.18;position:absolute;inset:0;width:100%;height:100%}
-.lab-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);position:relative;z-index:1}
-.lab-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
-.lab-body h3{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.02em}
-.lab-body p{font-size:13px;color:var(--slate);line-height:1.55;flex:1}
-.lab-tags{display:flex;gap:6px;flex-wrap:wrap}
-.lab-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--canvas);color:var(--slate)}
-.lab-open-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;color:#fff;transition:filter .18s ease;cursor:pointer;border:none;margin:0 20px 20px;font-family:var(--body)}
-.lab-open-btn:hover{filter:brightness(1.1)}
-/* lab iframe overlay */
-.lab-modal{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:rgba(17,33,45,.88);backdrop-filter:blur(4px)}
-.lab-modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--ink);flex-shrink:0}
-.lab-modal-head h4{color:#fff;font-family:var(--display);font-size:15px;font-weight:700}
-.lab-modal-close{color:#fff;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
-.lab-modal iframe{flex:1;border:none;background:#fff}
-.rise{animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#C9D4D4;border-radius:99px}
-
-@media (max-width:1080px){
-  .g3,.g2,.g4{grid-template-columns:1fr}
-  .cards3,.cards4{grid-template-columns:1fr 1fr}
-  .side{display:none}
-  .burger{display:grid;place-items:center}
-  .mobnav.open{display:block}
-  .search{display:none}
-  main{padding:16px}
-  .toprow,.roles{padding-left:16px;padding-right:16px}
-  .pagehead h2{font-size:24px}
-}
-@media (max-width:620px){
-  .cards3,.cards4{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ── auth screen ── */
-.auth-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--canvas);padding:20px}
-.auth-box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:100%;max-width:440px;overflow:hidden;box-shadow:0 8px 40px rgba(17,33,45,.10)}
-.auth-hero{background:var(--ink);padding:32px 32px 28px;text-align:center}
-.auth-logo{width:52px;height:52px;border-radius:14px;background:var(--marigold);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:16px}
-.auth-hero h2{font-family:var(--display);font-size:22px;font-weight:800;color:#fff;margin-bottom:4px}
-.auth-hero p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#7D94A0;text-transform:uppercase}
-.auth-body{padding:28px 32px 32px}
-.auth-tabs{display:flex;background:var(--canvas);border-radius:12px;padding:3px;margin-bottom:24px}
-.auth-tabs button{flex:1;padding:8px;border-radius:9px;font-size:13px;font-weight:500;color:var(--slate);transition:background .18s,color .18s}
-.auth-tabs button.on{background:var(--ink);color:#fff}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.field label{font-size:12px;font-weight:600;color:var(--slate);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.field input,.field select{border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;font-family:var(--body);color:var(--ink);background:var(--card);transition:border-color .18s;outline:none;width:100%}
-.field input:focus,.field select:focus{border-color:var(--teal)}
-.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235A6B78' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.auth-err{background:var(--redSoft);border:1px solid #f5c6c4;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--vermilion);margin-bottom:16px;display:none}
-.auth-err.show{display:block}
-.auth-btn{width:100%;padding:13px;border-radius:12px;background:var(--teal);color:#fff;font-size:15px;font-weight:600;font-family:var(--body);cursor:pointer;border:none;transition:background .18s,transform .18s;margin-top:4px}
-.auth-btn:hover{background:#0a6558;transform:translateY(-1px)}
-.auth-btn:active{transform:none}
-.auth-switch{text-align:center;margin-top:18px;font-size:13px;color:var(--slate)}
-.auth-switch button{color:var(--teal);font-weight:600;background:none;border:none;cursor:pointer;font:inherit}
-.auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--mute);font-size:12px;font-family:var(--mono)}
-.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
-/* Robotics Lab */
-.rb-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.rb-tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;min-width:150px}
-.rb-tab.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--tealSoft)}
-.rb-tab b{display:block;font-size:14px}.rb-tab span{font-size:12px;color:var(--slate)}
-.rb-stars{color:var(--marigold);letter-spacing:2px;font-size:13px}
-.rb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:900px){.rb-wrap{grid-template-columns:1fr}}
-.rb-pad{padding:16px}
-.rb-world{position:relative;margin:0 auto;background:#0F1B24;border-radius:12px;overflow:hidden;width:100%;max-width:420px;aspect-ratio:1/1}
-.rb-cell{position:absolute;box-sizing:border-box}
-.rb-floor{background:#F7FAF9;border:1px solid #DCE4E4}
-.rb-wall{background:#22343F}
-.rb-goal{background:var(--marigoldSoft);border:2px dashed var(--marigold);display:flex;align-items:center;justify-content:center;font-size:20px}
-.rb-bot{position:absolute;transition:left .28s ease,top .28s ease;display:flex;align-items:center;justify-content:center;z-index:2}
-.rb-bot svg{width:76%;height:76%;transition:transform .28s ease}
-.rb-bot.bump{animation:rbbump .3s}
-@keyframes rbbump{0%,100%{transform:translate(0,0)}30%{transform:translate(-3px,0)}60%{transform:translate(3px,0)}}
-@media(prefers-reduced-motion:reduce){.rb-bot,.rb-bot svg{transition:none}.rb-bot.bump{animation:none}}
-.rb-msg{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:14px;background:var(--canvas);color:var(--ink)}
-.rb-msg.ok{background:var(--tealSoft);color:#0A5C50;font-weight:600}
-.rb-msg.bad{background:var(--redSoft);color:var(--vermilion);font-weight:600}
-.rb-pal{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.rb-add{border:0;border-radius:9px;padding:8px 11px;font:inherit;font-size:13px;font-weight:600;color:#fff;cursor:pointer}
-.rb-add:disabled{opacity:.45;cursor:not-allowed}
-.rb-k-act{background:#2F6FDB}.rb-k-loop{background:#8A4FD6}.rb-k-if{background:#C7791A}.rb-k-end{background:#5A6B78}
-.rb-prog{min-height:210px;max-height:360px;overflow:auto;border:1px dashed var(--line);border-radius:12px;padding:8px;background:var(--canvas)}
-.rb-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-.rb-blk{flex:1;border-radius:9px;padding:7px 10px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
-.rb-row.cur .rb-blk{outline:3px solid var(--marigold)}
-.rb-mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;width:26px;height:26px;font-size:13px;cursor:pointer;flex:none;line-height:1}
-.rb-blk .rb-mini{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;width:22px;height:22px}
-.rb-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.rb-link{font-size:12px;color:var(--slate);margin-top:10px;line-height:1.5}
-.rb-chip{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;background:var(--tealSoft);color:#0A5C50;margin:2px 4px 2px 0}
-</style>
-<!-- Google Translate -->
-<style>
-.goog-te-banner-frame,.goog-te-balloon-frame,.goog-te-ftab-frame{display:none!important;}
-.goog-text-highlight{background:none!important;box-shadow:none!important;}
-body{top:0!important;position:static!important;}
-#gt-picker{position:fixed;top:8px;right:56px;z-index:99999;
-  display:flex;align-items:center;gap:4px;background:#1a3344;
-  border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:3px 8px;}
-#gt-picker select{font-size:12px;color:#fff;background:transparent;
-  border:none;outline:none;cursor:pointer;font-family:Inter,sans-serif;padding:2px 0;}
-#gt-picker select option{color:#000;background:#fff;}
-#gt-picker span{font-size:14px;}
-/* Hide Google's own widget but keep engine running */
-#_gt_root{position:fixed;bottom:0;right:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;}
+  :root { --ink:#11212D; --teal:#0E7C6B; --soft:#E2F0EC; --mute:#4F5E6B; --card:#F4F7F6; --mari:#F5A524; --bad:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, Arial, sans-serif; color: var(--ink); background:#fff; }
+  [hidden] { display:none !important; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 24px; background: var(--ink); flex-wrap:wrap; }
+  .brand { font-size:20px; font-weight:bold; color: var(--mari); }
+  nav button { background:transparent; border:1px solid #fff; color:#fff; border-radius:6px; padding:6px 12px; cursor:pointer; margin-left:6px; font: inherit; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 26px 0 10px; }
+  .lead { color: var(--mute); font-size: 17px; margin: 0 0 24px; }
+  .tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap:16px; }
+  .tile { background: var(--card); border:0; border-radius:12px; padding:22px; text-align:left; cursor:pointer; font: inherit; color: inherit; }
+  .tile:hover, .tile:focus-visible { outline: 3px solid var(--teal); }
+  .tile .icon { width:44px; height:44px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; margin-bottom:12px; }
+  .tile h3 { margin:0 0 6px; font-size:19px; }
+  .tile p { margin:0; color: var(--mute); font-size:15px; }
+  .panel { max-width: 480px; background: var(--card); border-radius: 12px; padding: 24px; }
+  .panel h2 { margin:0 0 4px; font-size:26px; }
+  .sub { color:var(--mute); margin:0 0 14px; }
+  label { display:block; font-weight:bold; font-size:15px; margin: 12px 0 4px; }
+  small { color: var(--mute); font-size: 13px; }
+  input, select { width:100%; padding:10px; font: inherit; border:1px solid #B9C7C4; border-radius:6px; background:#fff; }
+  .btn { background: var(--teal); color:#fff; border:0; border-radius:8px; padding:11px 18px; font: inherit; font-weight:bold; cursor:pointer; margin-top:18px; width:100%; }
+  .btn:disabled { opacity:.6; cursor: wait; }
+  .link { background:none; border:0; color:var(--teal); font: inherit; cursor:pointer; padding:0; text-decoration: underline; margin-top: 14px; display:block; }
+  .msg { margin-top:14px; font-size:15px; min-height: 20px; }
+  .msg.err { color: var(--bad); }
+  .msg.ok { color: var(--teal); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin: 18px 0 8px; }
+  .stat { background: var(--card); border-radius:12px; padding:18px; }
+  .stat b { display:block; font-size:26px; color: var(--teal); }
+  .stat span { color: var(--mute); font-size: 14px; }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse: collapse; font-size:15px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #E3EAE9; }
+  th { background: var(--teal); color:#fff; }
+  .code { font-family: Consolas, monospace; font-weight: bold; background: var(--soft); padding: 2px 8px; border-radius: 4px; }
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="_gt_root"></div>
-<div id="gt-picker">
-  <span>🌐</span>
-  <select onchange="gtSet(this.value)" id="gt-sel">
-    <option value="">English</option>
-    <option value="ta">தமிழ்</option>
-    <option value="hi">हिन्दी</option>
-    <option value="fr">Français</option>
-    <option value="de">Deutsch</option>
-    <option value="es">Español</option>
-    <option value="zh-CN">中文</option>
-    <option value="ar">العربية</option>
-    <option value="ja">日本語</option>
-    <option value="ko">한국어</option>
-  </select>
-</div>
+
+<header>
+  <div class="brand">Quality Education</div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+
+  <!-- Home -->
+  <section data-view="home">
+    <h1>Welcome</h1>
+    <p class="lead">Schools and students each have their own sign-in. Choose one to start.</p>
+    <div class="tiles">
+      <button class="tile" data-go="school-up"><div class="icon">S</div><h3>School sign up</h3><p>Register your school and choose a code that students use to join.</p></button>
+      <button class="tile" data-go="school-in"><div class="icon">S</div><h3>School sign in</h3><p>See your school dashboard and the students who joined.</p></button>
+      <button class="tile" data-go="student-up"><div class="icon">U</div><h3>Student sign up</h3><p>Create your account. Add your school code if you have one.</p></button>
+      <button class="tile" data-go="student-in"><div class="icon">U</div><h3>Student sign in</h3><p>Sign in to see your dashboard.</p></button>
+    </div>
+    <p id="home-msg" class="msg err"></p>
+  </section>
+
+  <!-- School sign up -->
+  <form id="school-up-form" class="panel" data-view="school-up" hidden>
+    <h2>School sign up</h2>
+    <p class="sub">Create an account for your school.</p>
+    <label for="su-name">School name</label>
+    <input id="su-name" name="schoolName" required maxlength="150" autocomplete="organization">
+    <label for="su-code">School code</label>
+    <input id="su-code" name="schoolCode" required maxlength="20" pattern="[A-Za-z0-9]{3,20}" title="3 to 20 letters or numbers" placeholder="for example QEMAIN1">
+    <small>3 to 20 letters or numbers. Students type this code when they sign up.</small>
+    <label for="su-email">School email</label>
+    <input id="su-email" name="email" type="email" required maxlength="254" autocomplete="email">
+    <label for="su-pass">Password (at least 6 characters)</label>
+    <input id="su-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
+    <button class="btn" type="submit">Create school account</button>
+    <div class="msg"></div>
+    <button type="button" class="link" data-go="school-in">Already registered? Sign in</button>
+  </form>
+
+  <!-- School sign in -->
+  <form id="school-in-form" class="panel" data-view="school-in" hidden>
+    <h2>School sign in</h2>
+    <p class="sub">Use the email and password you registered with.</p>
+    <label for="si-email">School email</label>
+    <input id="si-email" name="email" type="email" required autocomplete="email">
+    <label for="si-pass">Password</label>
+    <input id="si-pass" name="password" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Sign in</button>
+    <div class="msg"></div>
+    <button type="button" class="link" data-go="school-up">No account yet? Sign up</button>
+  </form>
+
+  <!-- Student sign up -->
+  <form id="student-up-form" class="panel" data-view="student-up" hidden>
+    <h2>Student sign up</h2>
+    <p class="sub">Create your student account.</p>
+    <label for="stu-name">Full name</label>
+    <input id="stu-name" name="name" required maxlength="100" autocomplete="name">
+    <label for="stu-email">Email</label>
+    <input id="stu-email" name="email" type="email" required maxlength="254" autocomplete="email">
+    <label for="stu-pass">Password (at least 6 characters)</label>
+    <input id="stu-pass" name="password" type="password" required minlength="6" autocomplete="new-password">
+    <label for="stu-grade">Grade</label>
+    <select id="stu-grade" name="grade">
+      <option value="">Select grade</option>
+      <option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option>
+      <option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option>
+      <option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option>
+      <option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option>
+    </select>
+    <label for="stu-age">Age</label>
+    <input id="stu-age" name="age" type="number" min="3" max="99" step="1">
+    <label for="stu-school">School code (optional)</label>
+    <input id="stu-school" name="schoolCode" maxlength="20" placeholder="Ask your school">
+    <button class="btn" type="submit">Create student account</button>
+    <div class="msg"></div>
+    <button type="button" class="link" data-go="student-in">Already have an account? Sign in</button>
+  </form>
+
+  <!-- Student sign in -->
+  <form id="student-in-form" class="panel" data-view="student-in" hidden>
+    <h2>Student sign in</h2>
+    <p class="sub">Use the email and password you signed up with.</p>
+    <label for="sti-email">Email</label>
+    <input id="sti-email" name="email" type="email" required autocomplete="email">
+    <label for="sti-pass">Password</label>
+    <input id="sti-pass" name="password" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Sign in</button>
+    <div class="msg"></div>
+    <button type="button" class="link" data-go="student-up">New student? Sign up</button>
+  </form>
+
+  <!-- Dashboard (filled in after sign in) -->
+  <section id="dash" data-view="dash" hidden></section>
+
+</main>
+
 <script>
-// Google Translate integration
-var _gtReady=false;
-function googleTranslateElementInit(){
-  new google.translate.TranslateElement({
-    pageLanguage:'en',
-    autoDisplay:false,
-    multilanguagePage:false
-  },'_gt_root');
-  _gtReady=true;
-  // If a language was pending, apply it now
-  var pending=sessionStorage.getItem('gt_pending');
-  if(pending){sessionStorage.removeItem('gt_pending');_applyLang(pending);}
-}
-function _applyLang(lang){
-  var el=document.querySelector('.goog-te-combo');
-  if(!el){
-    // retry up to 20 times (2s total)
-    var tries=0;
-    var iv=setInterval(function(){
-      el=document.querySelector('.goog-te-combo');
-      if(el||(++tries>20)){clearInterval(iv);if(el)_doSelect(el,lang);}
-    },100);
-    return;
-  }
-  _doSelect(el,lang);
-}
-function _doSelect(el,lang){
-  el.value=lang||'en';
-  el.dispatchEvent(new Event('change'));
-  // Update our picker to match
-  var s=document.getElementById('gt-sel');
-  if(s)s.value=lang||'';
-}
-function gtSet(lang){
-  if(_gtReady){
-    _applyLang(lang);
-    return;
-  }
-  // Engine not loaded yet — store and reload
-  if(lang){
-    sessionStorage.setItem('gt_pending',lang);
-    // Set cookie so engine loads into correct language on reload
-    var v='/en/'+lang;
-    document.cookie='googtrans='+v+'; path=/';
-  } else {
-    sessionStorage.removeItem('gt_pending');
-    document.cookie='googtrans=; path=/; expires=Thu,01 Jan 1970 00:00:00 GMT';
-  }
-  location.reload();
-}
-// On page load: if GT engine already active (from cookie), sync picker
-window.addEventListener('load',function(){
-  setTimeout(function(){
-    var el=document.querySelector('.goog-te-combo');
-    if(el){
-      var s=document.getElementById('gt-sel');
-      if(s&&el.value&&el.value!=='en')s.value=el.value;
+  // The API address. The site calls this server; the server is public on the internet,
+  // so it works from any network as long as the Web App is running.
+  const API_BASE = 'https://nobarriered-aag8c9hbduehh7gt.southindia-01.azurewebsites.net';
+  const KEY_TOKEN = 'qe_token';
+  const KEY_ROLE = 'qe_role';
+
+  // ---------- helpers ----------
+
+  function el(tag, attrs = {}, ...kids) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') node.className = v;
+      else node.setAttribute(k, v);
     }
-  },1500);
-});
-</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-<script>
-/* Load assignment and quiz data */
-window.ASSIGNMENTS={};
-fetch('assignments.json').then(r=>r.json()).then(d=>{window.ASSIGNMENTS=d;}).catch(()=>{});
-window.QUIZZES={};
-fetch('quizzes.json').then(r=>r.json()).then(d=>{window.QUIZZES=d;if(state&&state.view==='quiz')render();}).catch(()=>{});
-
-/* ─────────── icons ─────────── */
-const S = (p, sz) => '<svg width="'+(sz||18)+'" height="'+(sz||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const I = {
-  grid:  s=>S('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',s),
-  book:  s=>S('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',s),
-  radio: s=>S('<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',s),
-  clip:  s=>S('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>',s),
-  trend: s=>S('<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',s),
-  medal: s=>S('<circle cx="12" cy="15" r="6"/><path d="M8.2 9.5 6 2h12l-2.2 7.5"/>',s),
-  search:s=>S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',s),
-  bell:  s=>S('<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',s),
-  play:  s=>S('<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>',s),
-  chev:  s=>S('<polyline points="9 18 15 12 9 6"/>',s),
-  clock: s=>S('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',s),
-  check: s=>S('<circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9.5"/>',s),
-  cross: s=>S('<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',s),
-  down:  s=>S('<path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 20h16"/>',s),
-  users: s=>S('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',s),
-  shield:s=>S('<path d="M12 2 4 5.5v6c0 5 3.4 9.2 8 10.5 4.6-1.3 8-5.5 8-10.5v-6z"/><polyline points="9 12 11 14 15 10"/>',s),
-  globe: s=>S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>',s),
-  cap:   s=>S('<path d="M2 8.5 12 4l10 4.5-10 4.5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',s),
-  star:  s=>S('<polygon points="12 3 14.6 9.1 21 9.7 16.2 14 17.6 20.3 12 17 6.4 20.3 7.8 14 3 9.7 9.4 9.1"/>',s),
-  trophy:s=>S('<path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/><path d="M10 15h4l1 5H9z"/>',s),
-  robot: s=>S('<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13v1.5M15 13v1.5M2 13v3M22 13v3"/>',s),
-  flask: s=>S('<path d="M9 2v6.5L3.8 18A2 2 0 0 0 5.6 21h12.8a2 2 0 0 0 1.8-3L15 8.5V2"/><path d="M8 2h8M6.5 14h11"/>',s),
-  spark: s=>S('<path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5L3.5 11 10 9z"/>',s),
-  cal:   s=>S('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',s),
-  arrow: s=>S('<path d="M4 12h15"/><polyline points="13 6 19 12 13 18"/>',s),
-  menu:  s=>S('<path d="M4 7h16M4 12h16M4 17h16"/>',s),
-  close: s=>S('<path d="M6 6l12 12M18 6L6 18"/>',s),
-  bolt:  s=>S('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',s),
-};
-
-/* ─────────── content ─────────── */
-const STR = {
-  en:{home:"Home",learn:"Learn",live:"Live classes",assess:"Assignment",quiz:"Quiz",progress:"Progress Report",awards:"Achievements",lab:"Lab",
-      search:"Search lessons, chapters, teachers",greet:"Good morning",cont:"Continue learning",join:"Join now",
-      day:"Your day",mastery:"Subject mastery",streak:"day streak",all:"View all",start:"Start",resume:"Resume",viewas:"View as",
-      submit:"Submit Assignment",viewAns:"View Answer Key",hideAns:"Hide Answers",pending:"Pending",submitted:"Submitted",
-      startQuiz:"Start Quiz",nextQ:"Next",checkQ:"Check Answer",retake:"Retake",finish:"Finish"},
-  ta:{home:"முகப்பு",learn:"கற்க",live:"நேரடி வகுப்பு",assess:"பணி",quiz:"வினாடி வினா",progress:"முன்னேற்ற அறிக்கை",awards:"சாதனைகள்",lab:"ஆய்வகம்",
-      search:"பாடங்கள், அத்தியாயங்களைத் தேடுங்கள்",greet:"காலை வணக்கம்",cont:"தொடர்ந்து கற்க",join:"இணைக",
-      day:"உங்கள் நாள்",mastery:"பாட தேர்ச்சி",streak:"நாள் தொடர்ச்சி",all:"அனைத்தும்",start:"தொடங்கு",resume:"தொடர்",viewas:"பார்வை",
-      submit:"பணி சமர்ப்பி",viewAns:"விடை காட்டு",hideAns:"விடை மறை",pending:"நிலுவை",submitted:"சமர்ப்பிக்கப்பட்டது",
-      startQuiz:"வினாவை தொடங்கு",nextQ:"அடுத்து",checkQ:"சரிபார்",retake:"மீண்டும்",finish:"முடி"},
-  hi:{home:"होम",learn:"सीखें",live:"लाइव कक्षा",assess:"असाइनमेंट",quiz:"क्विज़",progress:"प्रगति रिपोर्ट",awards:"उपलब्धियाँ",lab:"प्रयोगशाला",
-      search:"पाठ, अध्याय, शिक्षक खोजें",greet:"सुप्रभात",cont:"सीखना जारी रखें",join:"अभी जुड़ें",
-      day:"आपका दिन",mastery:"विषय दक्षता",streak:"दिन की लय",all:"सभी देखें",start:"शुरू करें",resume:"जारी रखें",viewas:"देखें",
-      submit:"असाइनमेंट जमा करें",viewAns:"उत्तर देखें",hideAns:"उत्तर छुपाएं",pending:"लंबित",submitted:"जमा किया",
-      startQuiz:"क्विज़ शुरू करें",nextQ:"अगला",checkQ:"जाँचें",retake:"फिर से",finish:"समाप्त करें"},
-};
-
-const SCHEDULE = [
-  {s:8.0,e:8.75,t:"Algebra: Linear Equations",k:"live",by:"S. Rajkumar"},
-  {s:9.0,e:9.75,t:"Photosynthesis — Virtual Lab",k:"lab",by:"Meera Nair"},
-  {s:10.25,e:11.0,t:"English: Persuasive Writing",k:"video",by:"Recorded"},
-  {s:11.5,e:12.25,t:"Coding: Loops in Python",k:"live",by:"A. Balaji"},
-  {s:14.0,e:14.5,t:"Unit Test — Social Studies",k:"test",by:"Timed, 30 min"},
-  {s:15.0,e:15.75,t:"Financial Literacy: Budgeting",k:"video",by:"Recorded"},
-];
-const KIND = {
-  live:{bg:"var(--tealSoft)",bar:"var(--teal)",tag:"Live"},
-  lab:{bg:"var(--marigoldSoft)",bar:"var(--marigold)",tag:"Lab"},
-  video:{bg:"#EEF2F1",bar:"var(--slate)",tag:"Recorded"},
-  test:{bg:"var(--redSoft)",bar:"var(--vermilion)",tag:"Timed test"},
-};
-/* ── Courses ── */
-const COURSES = [
-  {t:"Linear Equations — Chapter 2",sub:"Mathematics",d:18,l:45},
-  {t:"Photosynthesis and Respiration",sub:"Science",d:32,l:60},
-  {t:"The French Revolution",sub:"History",d:10,l:40},
-  {t:"Python Fundamentals",sub:"Coding",d:5,l:30},
-];
-/* ── Timetable rules (mirrors the xlsx: one teacher per weekday, 2 periods 08:00–09:20) ── */
-const TIMETABLE = {
-  1: { teacher:"S. Rajkumar",  sub:"Mathematics",    meet:"QEPlatform-Maths",
-       classes:[
-         {cls:"6-A",  grade:6,  book:"Ganita Prakash",              topic:"Perimeter and Area — Chapter 6",           obj:"Understand perimeter and area of rectangles and squares with real-world problems.",       topics:["Perimeter of rectangles","Area calculation","Comparison of shapes","Word problems"],keyPoints:["Perimeter = sum of all sides","Area of rectangle = l × b","Always write units in the answer"],formulas:["P = 2(l + b)","A = l × b"],prepare:["Bring Chapter 6 textbook","Try 3 perimeter problems before class"]},
-         {cls:"10-A", grade:10, book:"Mathematics",                  topic:"Introduction to Trigonometry — Chapter 8", obj:"Build understanding of trigonometric ratios and apply them to right-angled triangles.",    topics:["Trigonometric ratios","Complementary angles","Identities overview","Exercise 8.1"],keyPoints:["sin θ = opposite/hypotenuse","cos θ = adjacent/hypotenuse","Memorise sin 0°, 30°, 45°, 60°, 90°"],formulas:["sin²θ + cos²θ = 1","tan θ = sin θ / cos θ"],prepare:["Revise Pythagoras theorem","Bring log tables if available"]},
-       ]},
-  2: { teacher:"A. Balaji",    sub:"Computer Science / IP", meet:"QEPlatform-CS",
-       classes:[
-         {cls:"11-A", grade:11, book:"Computer Science (Class 11)",     topic:"Strings — Chapter 8",                     obj:"Master Python string operations including indexing, slicing and built-in methods.",          topics:["String indexing","Slicing","String methods","Concatenation & repetition"],keyPoints:["Strings are immutable","Index starts at 0","Negative indexing goes from end"],formulas:["s[start:stop:step]","len(s), s.upper(), s.lower()"],prepare:["Have Python (IDLE or Replit) ready","Update practical file"]},
-         {cls:"12-A", grade:12, book:"Informatics Practices (Class 12)", topic:"Plotting Data using Matplotlib — Ch 4",   obj:"Create and customise line plots using Matplotlib in Python.",                               topics:["plot() function","Labels and title","Customising colour, marker, linestyle","Saving figures"],keyPoints:["Always label axes","plt.show() renders the graph","Use plt.savefig() to export"],formulas:["plt.plot(x, y, color='blue', marker='o')","plt.xlabel() / plt.ylabel()"],prepare:["Update practical file","Write 2 programs on today's topic"]},
-       ]},
-  3: { teacher:"Meera Nair",   sub:"Science",        meet:"QEPlatform-Science",
-       classes:[
-         {cls:"6-A",  grade:6,  book:"Curiosity",                     topic:"Temperature and its Measurement — Ch 7",   obj:"Understand how temperature is measured and the correct use of thermometers.",               topics:["Hot and cold","Clinical thermometer","Laboratory thermometer","Precautions"],keyPoints:["Thermometers measure heat energy level","Normal body temp ≈ 37 °C","Read at eye level"],formulas:["°C = (°F − 32) × 5/9"],prepare:["Read Chapter 7 pages 80–88","Solve back exercise Q1–3"]},
-         {cls:"10-A", grade:10, book:"Science",                        topic:"Light – Reflection and Refraction — Ch 9", obj:"Apply laws of reflection and understand image formation by spherical mirrors.",               topics:["Laws of reflection","Concave & convex mirrors","Image formation","Mirror formula"],keyPoints:["Angle of incidence = angle of reflection","Real images form in front of the mirror","Virtual images are behind"],formulas:["1/f = 1/v + 1/u","m = −v/u"],prepare:["Draw a ray diagram for a concave mirror","Revise sign convention"]},
-       ]},
-  4: { teacher:"L. Fernandes", sub:"English",        meet:"QEPlatform-English",
-       classes:[
-         {cls:"6-A",  grade:6,  book:"Poorvi",                        topic:"Unit 3: Nurturing Nature",                 obj:"Develop reading comprehension and vocabulary through Neem Baba and related poems.",         topics:["Reading comprehension","Vocabulary in context","Poetry appreciation","Grammar exercise"],keyPoints:["Identify theme vs. topic","Poetic devices: personification, imagery","Use context clues for unfamiliar words"],formulas:[],prepare:["Read the lesson once at home","Note 5 unfamiliar words and look them up"]},
-         {cls:"10-A", grade:10, book:"First Flight & Footprints without Feet", topic:"Glimpses of India — Chapter 5",  obj:"Analyse the three-part travelogue and practise answer-writing for board exams.",             topics:["A Baker from Goa","Coorg","Tea from Assam","Board-style answers"],keyPoints:["Each part has a distinct cultural focus","Use textual evidence in answers","Vary vocabulary — avoid repeating 'beautiful'"],formulas:[],prepare:["Read the lesson once","Attempt textbook Q1–3 on your own"]},
-       ]},
-  5: { teacher:"P. Anitha",    sub:"Social Studies", meet:"QEPlatform-SST",
-       classes:[
-         {cls:"6-A",  grade:6,  book:"Exploring Society: India and Beyond", topic:"India's Cultural Roots — Chapter 7", obj:"Explore the origins of Indian civilisation through Vedic culture, Buddhism and Jainism.",    topics:["The Vedas","The Buddha's teachings","Jainism and Mahavira","Cultural legacy"],keyPoints:["The Rig Veda is the oldest","Buddhism spread along trade routes","Jainism emphasises non-violence (ahimsa)"],formulas:[],prepare:["Read Chapter 7","Make a rough mind-map before class"]},
-         {cls:"10-A", grade:10, book:"History, Geography, Political Science & Economics (Class 10)", topic:"The Age of Industrialisation — Ch 4", obj:"Trace how industrialisation developed in Britain and then in India.", topics:["Proto-industrialisation","Factory system","Indian textiles","Impact on artisans"],keyPoints:["Hand production preceded factory production","Indian textiles faced stiff competition","New labour relations emerged in factories"],formulas:[],prepare:["Read Ch 4 pages 80–92","Mark dates and events on a timeline"]},
-       ]},
-};
-
-/* ── Holidays (matches the xlsx Calendar tab) ── */
-const SCHOOL_HOLIDAYS = new Set([
-  "2026-10-02","2026-10-19","2026-10-20",
-  "2026-11-09","2026-11-10",
-]);
-function isHoliday(d){ const s=d.toISOString().slice(0,10); return SCHOOL_HOLIDAYS.has(s)||(d.getDay()===0||d.getDay()===6); }
-
-/* ── Generate LIVE_SCHEDULE dynamically from today's date ── */
-function buildSchedule(){
-  const now = new Date();
-  const fmt = d => d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-  const fmtTime = (h,m) => { const ap=h>=12?'PM':'AM'; const hh=h>12?h-12:h||12; return hh+':'+(m<10?'0'+m:m)+' '+ap; };
-
-  // find the next 6 school days starting from today
-  const schoolDays=[];
-  let cursor=new Date(now); cursor.setHours(0,0,0,0);
-  while(schoolDays.length<6){
-    const dow=cursor.getDay();
-    if(dow>=1&&dow<=5&&!isHoliday(cursor)) schoolDays.push(new Date(cursor));
-    cursor.setDate(cursor.getDate()+1);
+    for (const kid of kids.flat()) {
+      node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return node;
   }
 
-  const schedule=[];
-  schoolDays.forEach((day,si)=>{
-    const dow=day.getDay(); // 1–5
-    const tt=TIMETABLE[dow];
-    if(!tt) return;
-    const dateStr=fmt(day);
-    const isToday=day.toDateString()===now.toDateString();
+  function failure(message, status) {
+    const err = new Error(message);
+    err.status = status;
+    return err;
+  }
 
-    tt.classes.forEach((cls,pi)=>{
-      // Period 1: 08:00–08:40  Period 2: 08:40–09:20
-      const startH=8, startM=pi===0?0:40, endH=8, endM=pi===0?40:80%60;
-      const timeStr=fmtTime(startH, startM);
-      const endStr =fmtTime(endH+(pi===1?1:0), endM===80%60&&pi===1?20:endM);
-      const nowMin=now.getHours()*60+now.getMinutes();
-      const classStart=startH*60+startM;
-      const classEnd=(pi===0?8*60+40:9*60+20);
-      const live=isToday&&nowMin>=classStart&&nowMin<classEnd;
+  // Calls the API. Throws an Error with a readable message and a status code.
+  async function api(path, { method = 'GET', body, auth = true } = {}) {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = sessionStorage.getItem(KEY_TOKEN);
+    if (auth && token) headers.Authorization = 'Bearer ' + token;
 
-      schedule.push({
-        id:`ls-${day.toISOString().slice(0,10)}-p${pi+1}`,
-        sub: pi===0&&dow===2?'Computer Science': pi===1&&dow===2?'Informatics Practices': tt.sub,
-        t: cls.topic,
-        teacher: tt.teacher,
-        date: dateStr,
-        time: timeStr,
-        dur: '40 min',
-        live: live,
-        meet: 'https://meet.jit.si/'+tt.meet+'-'+cls.cls.replace('-',''),
-        cls: cls.cls,
-        grade: cls.grade,
-        notes:{
-          objective: cls.obj,
-          topics:    cls.topics,
-          keyPoints: cls.keyPoints,
-          formulas:  cls.formulas,
-          prepare:   cls.prepare,
-        }
+    let res;
+    try {
+      res = await fetch(API_BASE + path, {
+        method, headers, body: body ? JSON.stringify(body) : undefined
       });
+    } catch (e) {
+      throw failure('Cannot reach the server. Check your internet connection and try again.', 0);
+    }
+
+    let data = {};
+    try { data = await res.json(); } catch (e) { /* not JSON, for example a stopped server page */ }
+
+    if (!res.ok || data.ok === false) {
+      const msg = data.error || (res.status === 403
+        ? 'The server is stopped right now. Please try again in a few minutes.'
+        : 'Server error (' + res.status + ').');
+      throw failure(msg, res.status);
+    }
+    return data;
+  }
+
+  function saveSession(token, role) {
+    sessionStorage.setItem(KEY_TOKEN, token);
+    sessionStorage.setItem(KEY_ROLE, role);
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem(KEY_TOKEN);
+    sessionStorage.removeItem(KEY_ROLE);
+  }
+
+  function hasSession() {
+    return Boolean(sessionStorage.getItem(KEY_TOKEN));
+  }
+
+  function fmt(value) {
+    return value ? new Date(value).toLocaleString() : '-';
+  }
+
+  function setMsg(node, text, ok) {
+    node.className = ok ? 'msg ok' : 'msg err';
+    node.textContent = text;
+  }
+
+  // ---------- views and navigation ----------
+
+  function show(name) {
+    document.querySelectorAll('[data-view]').forEach(section => {
+      section.hidden = section.dataset.view !== name;
     });
+    window.scrollTo(0, 0);
+    renderNav();
+  }
+
+  function navButton(label, onClick) {
+    const b = el('button', { type: 'button' }, label);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function renderNav() {
+    const nav = document.getElementById('nav');
+    nav.textContent = '';
+    nav.append(navButton('Home', () => show('home')));
+    if (hasSession()) {
+      nav.append(navButton('Dashboard', openDashboard));
+      nav.append(navButton('Sign out', signOut));
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const target = e.target.closest('[data-go]');
+    if (target) show(target.dataset.go);
   });
-  return schedule;
-}
-const LIVE_SCHEDULE = buildSchedule();
 
-const SUBJECTS = [
-  {n:"Mathematics",m:82,c:14,d:11,h:"var(--teal)"},
-  {n:"Science",m:74,c:16,d:11,h:"var(--teal)"},
-  {n:"English",m:91,c:12,d:11,h:"var(--teal)"},
-  {n:"Social Studies",m:63,c:15,d:9,h:"var(--marigold)"},
-  {n:"Computer Science",m:88,c:10,d:9,h:"var(--teal)"},
-  {n:"Tamil",m:79,c:12,d:9,h:"var(--teal)"},
-  {n:"Financial Literacy",m:45,c:8,d:3,h:"var(--vermilion)"},
-  {n:"Life Skills",m:68,c:9,d:6,h:"var(--marigold)"},
-];
-/* ── YouTube playlists by grade (auto-selected from user's grade) ── */
-const GRADE_PLAYLISTS = {
-  1:[
-    {sub:"Maths",      t:"Addition and Subtraction",          by:"Khan Academy",   list:"PLSQl0a2vh4HDGBPpSf1oJdaRSa33SxbMf"},
-    {sub:"Maths",      t:"Math for 1st Grade",                by:"Kids Academy",   list:"PLiMIqKsOLxPyPlp6jqHpcLbQO3XLdZzJk"},
-    {sub:"English",    t:"Phonics First Steps (Alphablocks)",  by:"BBC Alphablocks",list:"PLSW2D61TnopTdy7cNOSbBJS0bpajBjAVJ"},
-    {sub:"English",    t:"Class 1 English Complete Course",   by:"Magnet Brains",  list:"PLVLoWQFkZbhUgWG86tMtoodU40io7KFWZ"},
-    {sub:"Maths",      t:"Class 1 Maths",                     by:"Magnet Brains",  list:"PLVLoWQFkZbhX0yhin2ynxbUciVLaA_5CW"},
-    {sub:"Science/EVS",t:"1st Grade Science Lessons",         by:"Homeschool Pop", list:"PLNmq_T1B9ljLInH1JhP0EQu3y1EJltTSU"},
-    {sub:"Science/EVS",t:"Class 1 EVS Full Chapter Videos",   by:"Magnet Brains",  list:"PLVLoWQFkZbhVjuuiOJ7wOZC1QkUzHSHHw"},
-  ],
-  2:[
-    {sub:"Maths",       t:"Addition & Subtraction within 100", by:"Khan Academy",   list:"PLSQl0a2vh4HANBZUWi_685KtRECBh31sj"},
-    {sub:"Maths",       t:"Math — 2nd Grade",                  by:"Kids Academy",   list:"PLiMIqKsOLxPyhrf3_4iVelJtO7hOGZJ4H"},
-    {sub:"English",     t:"Grammar — 2nd Grade",               by:"Kids Academy",   list:"PLiMIqKsOLxPw92OcaIYat3MEu_v61P8hc"},
-    {sub:"English",     t:"Long Vowels Phonics (Alphablocks)",  by:"BBC Alphablocks",list:"PLSW2D61TnopTvTxScjdHlxlBcRYjJreH2"},
-    {sub:"Science",     t:"2nd Grade Science Lesson Videos",   by:"Homeschool Pop", list:"PLNmq_T1B9ljLp6Ml9HqA5H_7GziVGaEnt"},
-    {sub:"Social Studies",t:"Social Studies Adventures",       by:"Homeschool Pop", list:"PLNmq_T1B9ljLHEDh7kWbcYOs2APduqalc"},
-  ],
-  3:[
-    {sub:"Maths",       t:"3rd Grade Maths",                   by:"Khan Academy",   list:"PLSQl0a2vh4HBWaIqqKWiBYG13KlChPd1M"},
-    {sub:"Maths",       t:"Class 3 Maths Full Chapter Videos", by:"Magnet Brains",  list:"PLVLoWQFkZbhX1DUx2RPfhk-n8e3Y05mhr"},
-    {sub:"English",     t:"Class 3 English Grammar",           by:"Magnet Brains",  list:"PLVLoWQFkZbhVthMi7NCeesHcW0nTUmMcR"},
-    {sub:"Science",     t:"3rd Grade Science Videos",          by:"Homeschool Pop", list:"PLNmq_T1B9ljLVbBz_KeGNstReVRj80D3K"},
-    {sub:"Science/EVS", t:"Class 3 EVS Complete Course",       by:"Magnet Brains",  list:"PLVLoWQFkZbhVDervrmyOcy_Bh-6BIrXNu"},
-    {sub:"Science",     t:"The Dr. Binocs Show (Fun Science)", by:"Peekaboo Kidz",  list:"PLmJ33rwb1zZZj2EwyHxV_EntBTLZSTlTQ"},
-  ],
-  4:[
-    {sub:"Maths",       t:"Multiplication & Division",         by:"Khan Academy",   list:"PLSQl0a2vh4HCgwhuvizv_vTLnCMfN1Tsm"},
-    {sub:"Maths",       t:"Fun Math Videos for 4th Graders",   by:"Homeschool Pop", list:"PLNmq_T1B9ljIrerCiaNQKCFwpiOv73UNG"},
-    {sub:"English",     t:"Class 4 English Grammar",           by:"Magnet Brains",  list:"PLVLoWQFkZbhVS3ogfiSlSBQY8VUstufz2"},
-    {sub:"Science/EVS", t:"Class 4 EVS Full Chapter Videos",   by:"Magnet Brains",  list:"PLVLoWQFkZbhUT0LIEvkKrXHmiN3NgI55n"},
-    {sub:"Science",     t:"Explore Our Planet!",               by:"SciShow Kids",   list:"PLw2cuKNQvZ2e8_cKWWgRReLYiIH5XBme1"},
-    {sub:"Coding",      t:"Learn to Code in Scratch 3.0",      by:"learn awesome tuts",list:"PLNIdDxctsZe9gVqjHHj_TxzHfElHszdst"},
-  ],
-  5:[
-    {sub:"Maths",       t:"Get Ready for 5th Grade",           by:"Khan Academy",   list:"PLSQl0a2vh4HCthyyJ8XF1dcvenOkOmE6Q"},
-    {sub:"Maths",       t:"Class 5 Maths Complete Course",     by:"Magnet Brains",  list:"PLVLoWQFkZbhV0kPS6-8eWJw2GuBSSkjYD"},
-    {sub:"English",     t:"Class 5 English Complete Course",   by:"Magnet Brains",  list:"PLVLoWQFkZbhUOY_a1-hgpQFc22MZ8Qqo1"},
-    {sub:"Science/EVS", t:"Class 5 EVS Complete Course",       by:"Magnet Brains",  list:"PLVLoWQFkZbhVxyA3K-Ru0kuVTqhgqOJmO"},
-    {sub:"Computer",    t:"Class 5 Computer",                  by:"Magnet Brains",  list:"PLVLoWQFkZbhX7KHCxcjCnC5LtpRojrsHq"},
-    {sub:"Coding",      t:"Code.org CS Fundamentals",          by:"Mr. Kaiser",     list:"PLbsvRhEyGkKdUm_18wDMd0fIdqGYIbN4i"},
-  ],
-  6:[
-    {sub:"Maths",            t:"Get Ready for 6th Grade",          by:"Khan Academy",  list:"PLSQl0a2vh4HCnw4O0QyV1G_WLFmOkCeXd"},
-    {sub:"Maths",            t:"Class 6 Maths Complete Course",    by:"Magnet Brains", list:"PLVLoWQFkZbhXhyTmv71FsOx0MoMZOLelp"},
-    {sub:"Science",          t:"Class 6 Science Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhW47wzJZJ6mkN_K9jeiAFhK"},
-    {sub:"English",          t:"Class 6 English Grammar",          by:"Magnet Brains", list:"PLVLoWQFkZbhWYCmKqzuzhnq57ENS7kgqO"},
-    {sub:"Social Studies",   t:"Class 6 History Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhX8NJIryAuRqcl9I3xFAZWC"},
-    {sub:"Social Studies",   t:"Class 6 Geography Complete Course",by:"Magnet Brains", list:"PLVLoWQFkZbhVZ18jUx-7kBa9RZGqAYHG_"},
-    {sub:"Coding",           t:"Programming for Kids: Scratch 3.0",by:"learn awesome tuts",list:"PLNIdDxctsZe9gVqjHHj_TxzHfElHszdst"},
-  ],
-  7:[
-    {sub:"Maths",            t:"Get Ready for 7th Grade",          by:"Khan Academy",  list:"PLSQl0a2vh4HADvjXzE4rEo7B60J3RUScn"},
-    {sub:"Maths",            t:"Class 7 Maths Complete Course",    by:"Magnet Brains", list:"PLVLoWQFkZbhVgT5aM-GRuQHnzthwllEHq"},
-    {sub:"Science",          t:"Class 7 Science Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhVcZ8f3BMLxt5E17GmIitf-"},
-    {sub:"Science",          t:"Middle School Physics",            by:"Khan Academy",  list:"PLSQl0a2vh4HC-daPugvP8kL_zuE3u_3Zr"},
-    {sub:"English",          t:"Class 7 English Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhUAwhnMuyKT_XeDn6WGU924"},
-    {sub:"Social Studies",   t:"Class 7 History Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhUUe49TU6pfgcuxA_YFh8m8"},
-    {sub:"Social Studies",   t:"Class 7 Geography Complete Course",by:"Magnet Brains", list:"PLVLoWQFkZbhVjHjFP9Okf_SGiG8drP3nk"},
-  ],
-  8:[
-    {sub:"Maths",            t:"Get Ready for 8th Grade",          by:"Khan Academy",  list:"PLSQl0a2vh4HDJ85Bwgofo-57BWFCIlQfg"},
-    {sub:"Maths",            t:"Class 8 Maths Complete Course",    by:"Magnet Brains", list:"PLVLoWQFkZbhWwuZmoe15zj2Kmq7sApfcw"},
-    {sub:"Science",          t:"Class 8 Science Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhWMHRA2nMUENtoXZ6vmnePu"},
-    {sub:"English",          t:"Class 8 English Grammar",          by:"Magnet Brains", list:"PLVLoWQFkZbhVuMhiezYWOW4AZFkNfbWuS"},
-    {sub:"English",          t:"Class 8 English Literature",       by:"Magnet Brains", list:"PLVLoWQFkZbhWWdPx33Fo55ivvR1K-NyDS"},
-    {sub:"Social Studies",   t:"Class 8 History Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhW0rcXsCUWKK3bUAT12T_iV"},
-    {sub:"Social Studies",   t:"Class 8 Geography Complete Course",by:"Magnet Brains", list:"PLVLoWQFkZbhW5-aYybgbeXQxphcF9jVtv"},
-    {sub:"Coding",           t:"Code.org CS Principles",           by:"Mr. Kaiser",    list:"PLbsvRhEyGkKfNgYm2K5bYKedKDZ_7zPf_"},
-  ],
-  9:[
-    {sub:"Maths",            t:"Algebra 1",                        by:"Khan Academy",  list:"PLSQl0a2vh4HAIu1ZvUEjn1xWBBa7RPQFL"},
-    {sub:"Maths",            t:"Class 9 Maths Complete Course",    by:"Magnet Brains", list:"PLVLoWQFkZbhW1YSpUGOUrqAu7SvJCaZNQ"},
-    {sub:"Science",          t:"Class 9 Science LIVE Course",      by:"Magnet Brains", list:"PLVLoWQFkZbhUF3n-Twoz7I-SM1od80kzw"},
-    {sub:"Science",          t:"Class 9 Chemistry Complete Course",by:"Magnet Brains", list:"PLVLoWQFkZbhXIV0LETVHpfYSz7BtQu-Po"},
-    {sub:"Science",          t:"Biology Learning Playlist",        by:"Amoeba Sisters",list:"PLwL0Myd7Dk1F0iQPGrjehze3eDpco1eVz"},
-    {sub:"English",          t:"Class 9 English Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhWvnzQBSVOj14dJlH6YeoQc"},
-    {sub:"History",          t:"Class 9 History Complete Course",  by:"Magnet Brains", list:"PLVLoWQFkZbhXpspmeJBezKBXmm2DFcv7_"},
-    {sub:"Computer",         t:"Class 9 Information Technology",   by:"Magnet Brains", list:"PLVLoWQFkZbhWgZrgnU4gAfRZDxGY2L-xy"},
-  ],
-  10:[
-    {sub:"Maths",            t:"Class 10 Maths Complete Course",   by:"Magnet Brains", list:"PLVLoWQFkZbhWKEdwnxAMWbVWE16zqNWAv"},
-    {sub:"Maths",            t:"High School Geometry",             by:"Khan Academy",  list:"PLSQl0a2vh4HBPG0QzOpPRB9GoDC2OFG42"},
-    {sub:"Science (Physics)",t:"Class 10 Physics Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhXAipqg8dmzLQOED1uxgUTx"},
-    {sub:"Science (Biology)",t:"Class 10 Biology Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhXuBRmnH3CwHsk3ZzNHbXmG"},
-    {sub:"Science (Chemistry)",t:"Chemistry (CrashCourse)",        by:"CrashCourse",   list:"PL8dPuuaLjXtPHzzYuWy6fYEaX9mQQ8oGr"},
-    {sub:"English",          t:"Class 10 English Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhVGeoo-eZSYwbd-zHpjxKSu"},
-    {sub:"History",          t:"Class 10 History Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhUqoA8LckeDv_d75e0JaQwL"},
-    {sub:"Geography",        t:"Class 10 Geography",               by:"Magnet Brains", list:"PLVLoWQFkZbhWTMCmKVQENOML-eJilisJz"},
-    {sub:"Computer",         t:"Class 10 Information Technology",  by:"Magnet Brains", list:"PLVLoWQFkZbhUs5cKQzIJW08f6ipEiPLjH"},
-  ],
-  11:[
-    {sub:"Maths",            t:"Class 11 Maths Complete Course",   by:"Magnet Brains", list:"PLVLoWQFkZbhURj3eEKnp8ELKuny-EOatu"},
-    {sub:"Maths",            t:"Precalculus",                      by:"Khan Academy",  list:"PLSQl0a2vh4HAaEjpaB03S1FOY7ONBQHig"},
-    {sub:"Physics",          t:"Class 11 Physics Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhU1kLxPm9QtUdrX9I1pCURP"},
-    {sub:"Chemistry",        t:"Class 11 Chemistry Complete Course",by:"Magnet Brains",list:"PLVLoWQFkZbhVZkRbl1jBvgRr1VAnOeQ01"},
-    {sub:"Biology",          t:"Class 11 Biology Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhUwZGuyybTm5CFRiBbtDAa7"},
-    {sub:"English",          t:"Class 11 English Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhVWaTIGB27JMv0btP9bbJb2"},
-    {sub:"Economics",        t:"Class 11 Economics (Microeconomics)",by:"Magnet Brains",list:"PLVLoWQFkZbhWHDLaCWEyWw_KSzoTUjicl"},
-    {sub:"Accountancy",      t:"Class 11 Accounts Complete Course",by:"Magnet Brains", list:"PLVLoWQFkZbhWmLRc107wMYahsyARt7t2D"},
-    {sub:"Computer Science", t:"Computer Science with Python (11)",by:"ScoreShala",    list:"PLmGElG-9wxc-4bD1j88gLwS7w1cIJbiYb"},
-  ],
-  12:[
-    {sub:"Maths",            t:"Class 12 Maths Complete Course",   by:"Magnet Brains", list:"PLVLoWQFkZbhU5r5DlfxPc3gKw-QLLAvLn"},
-    {sub:"Physics",          t:"Class 12 Physics Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhU6U0BhqGieiARjUYmyoa8p"},
-    {sub:"Chemistry",        t:"Class 12 Chemistry Complete Course",by:"Magnet Brains",list:"PLVLoWQFkZbhVlHk1YYLfsSzUCLAGnkD82"},
-    {sub:"Biology",          t:"Class 12 Biology Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhU9wgMK7nJv0eZK4gcaI8FJ"},
-    {sub:"Biology",          t:"Biology (CrashCourse)",            by:"CrashCourse",   list:"PL3EED4C1D684D3ADF"},
-    {sub:"English",          t:"Class 12 English Complete Course", by:"Magnet Brains", list:"PLVLoWQFkZbhV3WUgQA4EZA-0ffqW1B2EX"},
-    {sub:"Economics",        t:"Class 12 Economics",               by:"Magnet Brains", list:"PLVLoWQFkZbhUDHy3Zh0r7MZcUYZXl-DYa"},
-    {sub:"Accountancy",      t:"Class 12 Accountancy",             by:"Magnet Brains", list:"PLVLoWQFkZbhXLbMUqwUCl1GJcjO_G8ByA"},
-    {sub:"Computer Science", t:"Computer Science with Python (12)",by:"ScoreShala",    list:"PLmGElG-9wxc-b3CjZ7gARrp_lZOVviShd"},
-  ],
-};
-/* subject → colour mapping */
-const SUBJ_COLOR={
-  "English":"var(--marigold)","Hindi":"var(--vermilion)","Sanskrit":"#8A5A44",
-  "Maths":"var(--teal)","Science":"#2E6E7E","Social Science":"#3E6259",
-  "Social Science - History":"#3E6259","Social Science - Geography":"#3E6259",
-  "Social Science - Political Science":"#3E6259","Social Science - Economics":"#946A3B",
-  "Physics":"#1A5276","Chemistry":"#1B4F72","Biology":"#1E8449",
-  "History":"#6E2F1A","Geography":"#1A5276","Political Science":"#4A235A",
-  "Economics":"#946A3B","Accountancy":"#7D6608","Business Studies":"#7D6608",
-  "Sociology":"#6C3483","Psychology":"#1A5276","Computer Science":"#2E6E7E",
-  "Informatics Practices":"#2E6E7E","Arts":"#B5762C","Physical Education":"#196F3D",
-  "Vocational":"#626567","EVS (The World Around Us)":"#196F3D",
-};
-function SC(sub){return SUBJ_COLOR[sub]||"var(--slate)";}
+  // ---------- forms ----------
 
-const LIBRARY = [
-  /* ── Grade 1 ── */
-  {gr:1,t:"Mridang",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/aemr1dd.zip",read:"https://ncert.nic.in/textbook.php?aemr1=0-9"},
-  {gr:1,t:"Joyful Mathematics",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/aejm1dd.zip",read:"https://ncert.nic.in/textbook.php?aejm1=0-13"},
-  {gr:1,t:"Anandmay Ganit",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ahjm1dd.zip",read:"https://ncert.nic.in/textbook.php?ahjm1=0-13"},
-  {gr:1,t:"Sarangi",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ahsr1dd.zip",read:"https://ncert.nic.in/textbook.php?ahsr1=0-19"},
-  /* ── Grade 2 ── */
-  {gr:2,t:"Mridang",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/bemr1dd.zip",read:"https://ncert.nic.in/textbook.php?bemr1=0-13"},
-  {gr:2,t:"Joyful Mathematics",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/bejm1dd.zip",read:"https://ncert.nic.in/textbook.php?bejm1=0-11"},
-  {gr:2,t:"Anandmay Ganit",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/bhjm1dd.zip",read:"https://ncert.nic.in/textbook.php?bhjm1=0-11"},
-  {gr:2,t:"Sarangi",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/bhsr1dd.zip",read:"https://ncert.nic.in/textbook.php?bhsr1=0-26"},
-  /* ── Grade 3 ── */
-  {gr:3,t:"Santoor",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/cesa1dd.zip",read:"https://ncert.nic.in/textbook.php?cesa1=0-12"},
-  {gr:3,t:"Maths Mela",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/cemm1dd.zip",read:"https://ncert.nic.in/textbook.php?cemm1=0-14"},
-  {gr:3,t:"Ganit Mela",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/chmm1dd.zip",read:"https://ncert.nic.in/textbook.php?chmm1=0-14"},
-  {gr:3,t:"Veena",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/chve1dd.zip",read:"https://ncert.nic.in/textbook.php?chve1=0-18"},
-  {gr:3,t:"Our Wondrous World",sub:"EVS (The World Around Us)",med:"English",zip:"https://ncert.nic.in/textbook/pdf/ceev1dd.zip",read:"https://ncert.nic.in/textbook.php?ceev1=0-12"},
-  {gr:3,t:"Hamara Adbhut Sansar",sub:"EVS (The World Around Us)",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/chev1dd.zip",read:"https://ncert.nic.in/textbook.php?chev1=0-12"},
-  {gr:3,t:"Bansuri",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/cebu1dd.zip",read:"https://ncert.nic.in/textbook.php?cebu1=0-20"},
-  {gr:3,t:"Khel Yoga",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/ceky1dd.zip",read:"https://ncert.nic.in/textbook.php?ceky1=0-7"},
-  /* ── Grade 4 ── */
-  {gr:4,t:"Santoor",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/desa1dd.zip",read:"https://ncert.nic.in/textbook.php?desa1=0-12"},
-  {gr:4,t:"Maths Mela",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/demm1dd.zip",read:"https://ncert.nic.in/textbook.php?demm1=0-14"},
-  {gr:4,t:"Ganit Mela",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/dhmm1dd.zip",read:"https://ncert.nic.in/textbook.php?dhmm1=0-14"},
-  {gr:4,t:"Veena",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/dhve1dd.zip",read:"https://ncert.nic.in/textbook.php?dhve1=0-13"},
-  {gr:4,t:"Our Wondrous World",sub:"EVS (The World Around Us)",med:"English",zip:"https://ncert.nic.in/textbook/pdf/deev1dd.zip",read:"https://ncert.nic.in/textbook.php?deev1=0-10"},
-  {gr:4,t:"Hamara Adbhut Sansar",sub:"EVS (The World Around Us)",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/dhev1dd.zip",read:"https://ncert.nic.in/textbook.php?dhev1=0-10"},
-  {gr:4,t:"Bansuri",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/debu1dd.zip",read:"https://ncert.nic.in/textbook.php?debu1=0-18"},
-  {gr:4,t:"Khel Yoga",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/deky1dd.zip",read:"https://ncert.nic.in/textbook.php?deky1=0-7"},
-  /* ── Grade 5 ── */
-  {gr:5,t:"Santoor",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/eesa1dd.zip",read:"https://ncert.nic.in/textbook.php?eesa1=0-10"},
-  {gr:5,t:"Maths Mela",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/eemm1dd.zip",read:"https://ncert.nic.in/textbook.php?eemm1=0-15"},
-  {gr:5,t:"Ganit Mela",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ehmm1dd.zip",read:"https://ncert.nic.in/textbook.php?ehmm1=0-15"},
-  {gr:5,t:"Veena",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ehve1dd.zip",read:"https://ncert.nic.in/textbook.php?ehve1=0-12"},
-  {gr:5,t:"Our Wondrous World",sub:"EVS (The World Around Us)",med:"English",zip:"https://ncert.nic.in/textbook/pdf/eeev1dd.zip",read:"https://ncert.nic.in/textbook.php?eeev1=0-10"},
-  {gr:5,t:"Hamara Adbhut Sansar",sub:"EVS (The World Around Us)",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ehev1dd.zip",read:"https://ncert.nic.in/textbook.php?ehev1=0-10"},
-  {gr:5,t:"Bansuri",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/eebu1dd.zip",read:"https://ncert.nic.in/textbook.php?eebu1=0-19"},
-  {gr:5,t:"Khel Yoga",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/eeky1dd.zip",read:"https://ncert.nic.in/textbook.php?eeky1=0-7"},
-  /* ── Grade 6 ── */
-  {gr:6,t:"Poorvi",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fepr1dd.zip",read:"https://ncert.nic.in/textbook.php?fepr1=0-5"},
-  {gr:6,t:"Malhar",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/fhml1dd.zip",read:"https://ncert.nic.in/textbook.php?fhml1=0-13"},
-  {gr:6,t:"Ganita Prakash",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fegp1dd.zip",read:"https://ncert.nic.in/textbook.php?fegp1=0-10"},
-  {gr:6,t:"Ganita Prakash (Hindi)",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/fhgp1dd.zip",read:"https://ncert.nic.in/textbook.php?fhgp1=0-10"},
-  {gr:6,t:"Curiosity",sub:"Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fecu1dd.zip",read:"https://ncert.nic.in/textbook.php?fecu1=0-12"},
-  {gr:6,t:"Jigyasa",sub:"Science",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/fhcu1dd.zip",read:"https://ncert.nic.in/textbook.php?fhcu1=0-12"},
-  {gr:6,t:"Exploring Society",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fees1dd.zip",read:"https://ncert.nic.in/textbook.php?fees1=0-14"},
-  {gr:6,t:"Samaj ka Adhyayan",sub:"Social Science",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/fhes1dd.zip",read:"https://ncert.nic.in/textbook.php?fhes1=0-14"},
-  {gr:6,t:"Deepakam",sub:"Sanskrit",med:"Sanskrit",zip:"https://ncert.nic.in/textbook/pdf/fsde1dd.zip",read:"https://ncert.nic.in/textbook.php?fsde1=0-15"},
-  {gr:6,t:"Kriti",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fekr1dd.zip",read:"https://ncert.nic.in/textbook.php?fekr1=0-22"},
-  {gr:6,t:"Khel Yatra",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/feky1dd.zip",read:"https://ncert.nic.in/textbook.php?feky1=0-5"},
-  {gr:6,t:"Kaushal Bodh",sub:"Vocational",med:"English",zip:"https://ncert.nic.in/textbook/pdf/fekb1dd.zip",read:"https://ncert.nic.in/textbook.php?fekb1=0-6"},
-  /* ── Grade 7 ── */
-  {gr:7,t:"Poorvi",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gepr1dd.zip",read:"https://ncert.nic.in/textbook.php?gepr1=0-5"},
-  {gr:7,t:"Malhar",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ghml1dd.zip",read:"https://ncert.nic.in/textbook.php?ghml1=0-10"},
-  {gr:7,t:"Ganita Prakash Part 1",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gegp1dd.zip",read:"https://ncert.nic.in/textbook.php?gegp1=0-8"},
-  {gr:7,t:"Ganita Prakash Part 2",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gegp2dd.zip",read:"https://ncert.nic.in/textbook.php?gegp2=0-7"},
-  {gr:7,t:"Curiosity",sub:"Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gecu1dd.zip",read:"https://ncert.nic.in/textbook.php?gecu1=0-12"},
-  {gr:7,t:"Jigyasa",sub:"Science",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ghcu1dd.zip",read:"https://ncert.nic.in/textbook.php?ghcu1=0-12"},
-  {gr:7,t:"Exploring Society Part 1",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gees1dd.zip",read:"https://ncert.nic.in/textbook.php?gees1=0-12"},
-  {gr:7,t:"Exploring Society Part 2",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gees2dd.zip",read:"https://ncert.nic.in/textbook.php?gees2=0-8"},
-  {gr:7,t:"Deepakam",sub:"Sanskrit",med:"Sanskrit",zip:"https://ncert.nic.in/textbook/pdf/gsde1dd.zip",read:"https://ncert.nic.in/textbook.php?gsde1=0-15"},
-  {gr:7,t:"Kriti",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gekr1dd.zip",read:"https://ncert.nic.in/textbook.php?gekr1=0-20"},
-  {gr:7,t:"Khel Yatra",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/geky1dd.zip",read:"https://ncert.nic.in/textbook.php?geky1=0-6"},
-  {gr:7,t:"Kaushal Bodh",sub:"Vocational",med:"English",zip:"https://ncert.nic.in/textbook/pdf/gekb1dd.zip",read:"https://ncert.nic.in/textbook.php?gekb1=0-7"},
-  /* ── Grade 8 ── */
-  {gr:8,t:"Poorvi",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hepr1dd.zip",read:"https://ncert.nic.in/textbook.php?hepr1=0-5"},
-  {gr:8,t:"Malhar",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/hhml1dd.zip",read:"https://ncert.nic.in/textbook.php?hhml1=0-10"},
-  {gr:8,t:"Ganita Prakash Part 1",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hegp1dd.zip",read:"https://ncert.nic.in/textbook.php?hegp1=0-7"},
-  {gr:8,t:"Ganita Prakash Part 2",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hegp2dd.zip",read:"https://ncert.nic.in/textbook.php?hegp2=0-7"},
-  {gr:8,t:"Curiosity",sub:"Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hecu1dd.zip",read:"https://ncert.nic.in/textbook.php?hecu1=0-13"},
-  {gr:8,t:"Jigyasa",sub:"Science",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/hhcu1dd.zip",read:"https://ncert.nic.in/textbook.php?hhcu1=0-13"},
-  {gr:8,t:"Exploring Society Part 1",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hees1dd.zip",read:"https://ncert.nic.in/textbook.php?hees1=0-7"},
-  {gr:8,t:"Exploring Society Part 2",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hees2dd.zip",read:"https://ncert.nic.in/textbook.php?hees2=0-8"},
-  {gr:8,t:"Deepakam",sub:"Sanskrit",med:"Sanskrit",zip:"https://ncert.nic.in/textbook/pdf/hsde1dd.zip",read:"https://ncert.nic.in/textbook.php?hsde1=0-17"},
-  {gr:8,t:"Kriti",sub:"Arts",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hekr1dd.zip",read:"https://ncert.nic.in/textbook.php?hekr1=0-19"},
-  {gr:8,t:"Khel Yatra",sub:"Physical Education",med:"English",zip:"https://ncert.nic.in/textbook/pdf/heky1dd.zip",read:"https://ncert.nic.in/textbook.php?heky1=0-6"},
-  {gr:8,t:"Kaushal Bodh",sub:"Vocational",med:"English",zip:"https://ncert.nic.in/textbook/pdf/hekb1dd.zip",read:"https://ncert.nic.in/textbook.php?hekb1=0-8"},
-  /* ── Grade 9 ── */
-  {gr:9,t:"Ganita Manjari Part 1",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/iemh1dd.zip",read:"https://ncert.nic.in/textbook.php?iemh1=0-8"},
-  {gr:9,t:"Exploration",sub:"Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/iesc1dd.zip",read:"https://ncert.nic.in/textbook.php?iesc1=0-13"},
-  {gr:9,t:"Understanding Society Part 1",sub:"Social Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/iest1dd.zip",read:"https://ncert.nic.in/textbook.php?iest1=0-9"},
-  {gr:9,t:"Kaveri",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/iebe1dd.zip",read:"https://ncert.nic.in/textbook.php?iebe1=0-8"},
-  {gr:9,t:"Ganga",sub:"Hindi",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/ihga1dd.zip",read:"https://ncert.nic.in/textbook.php?ihga1=0-12"},
-  {gr:9,t:"Sharada",sub:"Sanskrit",med:"Sanskrit",zip:"https://ncert.nic.in/textbook/pdf/ihsh1dd.zip",read:"https://ncert.nic.in/textbook.php?ihsh1=0-16"},
-  /* ── Grade 10 ── */
-  {gr:10,t:"Mathematics",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jemh1dd.zip",read:"https://ncert.nic.in/textbook.php?jemh1=0-14"},
-  {gr:10,t:"Ganit",sub:"Maths",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/jhmh1dd.zip",read:"https://ncert.nic.in/textbook.php?jhmh1=0-14"},
-  {gr:10,t:"Science",sub:"Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jesc1dd.zip",read:"https://ncert.nic.in/textbook.php?jesc1=0-13"},
-  {gr:10,t:"Vigyan",sub:"Science",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/jhsc1dd.zip",read:"https://ncert.nic.in/textbook.php?jhsc1=0-13"},
-  {gr:10,t:"India & Contemporary World II",sub:"Social Science - History",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jess3dd.zip",read:"https://ncert.nic.in/textbook.php?jess3=0-5"},
-  {gr:10,t:"Contemporary India II",sub:"Social Science - Geography",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jess1dd.zip",read:"https://ncert.nic.in/textbook.php?jess1=0-7"},
-  {gr:10,t:"Democratic Politics II",sub:"Social Science - Political Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jess4dd.zip",read:"https://ncert.nic.in/textbook.php?jess4=0-5"},
-  {gr:10,t:"Understanding Economic Development",sub:"Social Science - Economics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jess2dd.zip",read:"https://ncert.nic.in/textbook.php?jess2=0-5"},
-  {gr:10,t:"First Flight",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jeff1dd.zip",read:"https://ncert.nic.in/textbook.php?jeff1=0-9"},
-  {gr:10,t:"Footprints without Feet",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/jefp1dd.zip",read:"https://ncert.nic.in/textbook.php?jefp1=0-9"},
-  {gr:10,t:"Kshitij 2",sub:"Hindi A",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/jhks1dd.zip",read:"https://ncert.nic.in/textbook.php?jhks1=0-13"},
-  {gr:10,t:"Kritika 2",sub:"Hindi A",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/jhkr1dd.zip",read:"https://ncert.nic.in/textbook.php?jhkr1=0-3"},
-  {gr:10,t:"Sparsh 2",sub:"Hindi B",med:"Hindi",zip:"https://ncert.nic.in/textbook/pdf/jhsp1dd.zip",read:"https://ncert.nic.in/textbook.php?jhsp1=0-14"},
-  {gr:10,t:"Shemushi 2",sub:"Sanskrit",med:"Sanskrit",zip:"https://ncert.nic.in/textbook/pdf/jhsk1dd.zip",read:"https://ncert.nic.in/textbook.php?jhsk1=0-12"},
-  /* ── Grade 11 ── */
-  {gr:11,t:"Physics Part I",sub:"Physics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keph1dd.zip",read:"https://ncert.nic.in/textbook.php?keph1=0-7"},
-  {gr:11,t:"Physics Part II",sub:"Physics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keph2dd.zip",read:"https://ncert.nic.in/textbook.php?keph2=0-7"},
-  {gr:11,t:"Chemistry Part I",sub:"Chemistry",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kech1dd.zip",read:"https://ncert.nic.in/textbook.php?kech1=0-6"},
-  {gr:11,t:"Chemistry Part II",sub:"Chemistry",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kech2dd.zip",read:"https://ncert.nic.in/textbook.php?kech2=0-3"},
-  {gr:11,t:"Biology",sub:"Biology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kebo1dd.zip",read:"https://ncert.nic.in/textbook.php?kebo1=0-19"},
-  {gr:11,t:"Mathematics",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kemh1dd.zip",read:"https://ncert.nic.in/textbook.php?kemh1=0-14"},
-  {gr:11,t:"Financial Accounting Part I",sub:"Accountancy",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keac1dd.zip",read:"https://ncert.nic.in/textbook.php?keac1=0-7"},
-  {gr:11,t:"Financial Accounting Part II",sub:"Accountancy",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keac2dd.zip",read:"https://ncert.nic.in/textbook.php?keac2=0-2"},
-  {gr:11,t:"Business Studies",sub:"Business Studies",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kebs1dd.zip",read:"https://ncert.nic.in/textbook.php?kebs1=0-11"},
-  {gr:11,t:"Statistics for Economics",sub:"Economics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kest1dd.zip",read:"https://ncert.nic.in/textbook.php?kest1=0-8"},
-  {gr:11,t:"Themes in World History",sub:"History",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kehs1dd.zip",read:"https://ncert.nic.in/textbook.php?kehs1=0-7"},
-  {gr:11,t:"Fundamentals of Physical Geography",sub:"Geography",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kegy2dd.zip",read:"https://ncert.nic.in/textbook.php?kegy2=0-14"},
-  {gr:11,t:"India: Physical Environment",sub:"Geography",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kegy1dd.zip",read:"https://ncert.nic.in/textbook.php?kegy1=0-6"},
-  {gr:11,t:"Political Theory",sub:"Political Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keps1dd.zip",read:"https://ncert.nic.in/textbook.php?keps1=0-8"},
-  {gr:11,t:"Indian Constitution at Work",sub:"Political Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keps2dd.zip",read:"https://ncert.nic.in/textbook.php?keps2=0-10"},
-  {gr:11,t:"Introducing Sociology",sub:"Sociology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kesy1dd.zip",read:"https://ncert.nic.in/textbook.php?kesy1=0-5"},
-  {gr:11,t:"Understanding Society",sub:"Sociology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kesy2dd.zip",read:"https://ncert.nic.in/textbook.php?kesy2=0-5"},
-  {gr:11,t:"Introduction to Psychology",sub:"Psychology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kepy1dd.zip",read:"https://ncert.nic.in/textbook.php?kepy1=0-8"},
-  {gr:11,t:"Computer Science",sub:"Computer Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kecs1dd.zip",read:"https://ncert.nic.in/textbook.php?kecs1=0-11"},
-  {gr:11,t:"Informatics Practices",sub:"Informatics Practices",med:"English",zip:"https://ncert.nic.in/textbook/pdf/keip1dd.zip",read:"https://ncert.nic.in/textbook.php?keip1=0-8"},
-  {gr:11,t:"Hornbill",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kehb1dd.zip",read:"https://ncert.nic.in/textbook.php?kehb1=0-14"},
-  {gr:11,t:"Snapshots",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/kesp1dd.zip",read:"https://ncert.nic.in/textbook.php?kesp1=0-5"},
-  /* ── Grade 12 ── */
-  {gr:12,t:"Physics Part I",sub:"Physics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leph1dd.zip",read:"https://ncert.nic.in/textbook.php?leph1=0-8"},
-  {gr:12,t:"Physics Part II",sub:"Physics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leph2dd.zip",read:"https://ncert.nic.in/textbook.php?leph2=0-6"},
-  {gr:12,t:"Chemistry Part I",sub:"Chemistry",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lech1dd.zip",read:"https://ncert.nic.in/textbook.php?lech1=0-5"},
-  {gr:12,t:"Chemistry Part II",sub:"Chemistry",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lech2dd.zip",read:"https://ncert.nic.in/textbook.php?lech2=0-5"},
-  {gr:12,t:"Biology",sub:"Biology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lebo1dd.zip",read:"https://ncert.nic.in/textbook.php?lebo1=0-13"},
-  {gr:12,t:"Mathematics Part I",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lemh1dd.zip",read:"https://ncert.nic.in/textbook.php?lemh1=0-6"},
-  {gr:12,t:"Mathematics Part II",sub:"Maths",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lemh2dd.zip",read:"https://ncert.nic.in/textbook.php?lemh2=0-7"},
-  {gr:12,t:"Accountancy Part I",sub:"Accountancy",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leac1dd.zip",read:"https://ncert.nic.in/textbook.php?leac1=0-4"},
-  {gr:12,t:"Accountancy Part II",sub:"Accountancy",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leac2dd.zip",read:"https://ncert.nic.in/textbook.php?leac2=0-6"},
-  {gr:12,t:"Business Studies Part I",sub:"Business Studies",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lebs1dd.zip",read:"https://ncert.nic.in/textbook.php?lebs1=0-8"},
-  {gr:12,t:"Business Studies Part II",sub:"Business Studies",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lebs2dd.zip",read:"https://ncert.nic.in/textbook.php?lebs2=0-3"},
-  {gr:12,t:"Introductory Macroeconomics",sub:"Economics",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leec1dd.zip",read:"https://ncert.nic.in/textbook.php?leec1=0-6"},
-  {gr:12,t:"Themes in Indian History Part I",sub:"History",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lehs1dd.zip",read:"https://ncert.nic.in/textbook.php?lehs1=0-4"},
-  {gr:12,t:"Themes in Indian History Part II",sub:"History",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lehs2dd.zip",read:"https://ncert.nic.in/textbook.php?lehs2=0-4"},
-  {gr:12,t:"Themes in Indian History Part III",sub:"History",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lehs3dd.zip",read:"https://ncert.nic.in/textbook.php?lehs3=0-4"},
-  {gr:12,t:"Fundamentals of Human Geography",sub:"Geography",med:"English",zip:"https://ncert.nic.in/textbook/pdf/legy1dd.zip",read:"https://ncert.nic.in/textbook.php?legy1=0-8"},
-  {gr:12,t:"India: People and Economy",sub:"Geography",med:"English",zip:"https://ncert.nic.in/textbook/pdf/legy2dd.zip",read:"https://ncert.nic.in/textbook.php?legy2=0-9"},
-  {gr:12,t:"Contemporary World Politics",sub:"Political Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leps1dd.zip",read:"https://ncert.nic.in/textbook.php?leps1=0-7"},
-  {gr:12,t:"Politics in India since Independence",sub:"Political Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leps2dd.zip",read:"https://ncert.nic.in/textbook.php?leps2=0-8"},
-  {gr:12,t:"Indian Society",sub:"Sociology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lesy1dd.zip",read:"https://ncert.nic.in/textbook.php?lesy1=0-7"},
-  {gr:12,t:"Social Change and Development in India",sub:"Sociology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lesy2dd.zip",read:"https://ncert.nic.in/textbook.php?lesy2=0-8"},
-  {gr:12,t:"Psychology",sub:"Psychology",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lepy1dd.zip",read:"https://ncert.nic.in/textbook.php?lepy1=0-7"},
-  {gr:12,t:"Computer Science",sub:"Computer Science",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lecs1dd.zip",read:"https://ncert.nic.in/textbook.php?lecs1=0-13"},
-  {gr:12,t:"Informatics Practices",sub:"Informatics Practices",med:"English",zip:"https://ncert.nic.in/textbook/pdf/leip1dd.zip",read:"https://ncert.nic.in/textbook.php?leip1=0-7"},
-  {gr:12,t:"Flamingo",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/lefl1dd.zip",read:"https://ncert.nic.in/textbook.php?lefl1=0-13"},
-  {gr:12,t:"Vistas",sub:"English",med:"English",zip:"https://ncert.nic.in/textbook/pdf/levt1dd.zip",read:"https://ncert.nic.in/textbook.php?levt1=0-6"},
-];
-const QUIZ = [
-  {sub:"Mathematics",q:"Solve for x:  3x + 7 = 25",o:["x = 4","x = 6","x = 9","x = 11"],a:1,
-   why:"Subtract 7 from both sides to get 3x = 18, then divide by 3."},
-  {sub:"Science",q:"Which gas do plants take in during photosynthesis?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2,
-   why:"Leaves absorb carbon dioxide through stomata and release oxygen."},
-  {sub:"Financial Literacy",q:"₹5,000 is deposited at 8% simple interest for 2 years. What is the interest earned?",o:["₹400","₹800","₹1,000","₹1,600"],a:1,
-   why:"Simple interest = P × R × T ÷ 100 = 5000 × 8 × 2 ÷ 100 = ₹800."},
-  {sub:"Computer Science",q:"A loop that repeats a fixed number of times is best written with:",o:["if statement","for loop","function","variable"],a:1,
-   why:"A for loop runs a known number of iterations over a range or sequence."},
-  {sub:"Social Studies",q:"Which of these is a renewable resource?",o:["Coal","Petroleum","Solar energy","Natural gas"],a:2,
-   why:"Solar energy replenishes continuously; the others are fossil fuels."},
-];
-const WEEK = [{d:"Mon",v:62},{d:"Tue",v:88},{d:"Wed",v:45},{d:"Thu",v:96},{d:"Fri",v:74},{d:"Sat",v:120},{d:"Sun",v:38}];
-const COMP = [{k:"Reasoning",v:84},{k:"Application",v:72},{k:"Recall",v:90},{k:"Analysis",v:66},{k:"Creativity",v:78},{k:"Collaboration",v:81}];
-const TERMS = [{t:"Term 1",v:68},{t:"Term 2",v:74},{t:"Term 3",v:79},{t:"Term 4",v:86}];
-const BADGES = [
-  {n:"Equation Solver",tier:"Gold",note:"40 algebra problems, no hints",ic:"trophy"},
-  {n:"Lab Explorer",tier:"Silver",note:"6 virtual experiments completed",ic:"flask"},
-  {n:"Consistent Learner",tier:"Gold",note:"24-day unbroken streak",ic:"spark"},
-  {n:"Peer Helper",tier:"Bronze",note:"18 forum answers marked useful",ic:"users"},
-];
-// LEADERS now generated dynamically in awardsView() using real user data
-function ROLES(){
-  const u=state&&state.user?state.user:{name:'Student',grade:''};
-  const n=u.name, g=u.grade||'';
-  return [
-    {id:"student",label:"Student",who:n,meta:g+' · Student'},
-    {id:"parent",label:"Parent",who:"Guardian",meta:"Guardian of "+n},
-    {id:"teacher",label:"Teacher",who:"S. Rajkumar",meta:"Mathematics · 4 sections"},
-    {id:"admin",label:"Administrator",who:"Principal's office",meta:"Kongu Vidyalaya"},
-  ];
-}
+  function bindForm(id, handler) {
+    const form = document.getElementById(id);
+    const msg = form.querySelector('.msg');
+    const btn = form.querySelector('button[type=submit]');
 
-/* ─────────── Local Auth (localStorage — no server needed) ─────────── */
-function sha256js(str){
-  const K=[],H=[];let n=2,i=0;const frac=x=>((x-Math.floor(x))*4294967296)|0;
-  while(i<64){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p){if(i<8)H[i]=frac(Math.pow(n,1/2));K[i++]=frac(Math.pow(n,1/3));}n++;}
-  const m=Array.from(new TextEncoder().encode(str)),l=m.length*8;m.push(128);while(m.length%64!==56)m.push(0);
-  for(let j=7;j>=0;j--)m.push(j>3?0:(l>>>(j*8))&255);
-  const r=(x,c)=>(x>>>c)|(x<<(32-c));
-  for(let o=0;o<m.length;o+=64){const w=[];for(let t=0;t<64;t++)w[t]=t<16?(m[o+t*4]<<24)|(m[o+t*4+1]<<16)|(m[o+t*4+2]<<8)|m[o+t*4+3]:(((r(w[t-2],17)^r(w[t-2],19)^(w[t-2]>>>10))+w[t-7]+(r(w[t-15],7)^r(w[t-15],18)^(w[t-15]>>>3))+w[t-16])|0);
-    let [a,b,c,d,e,f,g,h]=H;
-    for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+w[t])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}
-    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;}
-  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
-}
-async function sha256(str){
-  /* crypto.subtle is missing on plain http:// LAN addresses, so fall back to a JS version (same result) */
-  if(!(window.crypto&&crypto.subtle)) return sha256js(str);
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-/* Tell the school server who signed in. Only runs on the local server (private network address). */
-function qeLog(event,u){
-  try{
-    if(!/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) return;
-    fetch('/api/log',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
-      body:JSON.stringify({event:event,name:(u&&u.name)||'',email:(u&&u.email)||'',grade:(u&&u.grade)||''})}).catch(function(){});
-  }catch(e){}
-}
-function getUsers(){ try{return JSON.parse(localStorage.getItem('qe_users')||'[]');}catch(e){return [];} }
-function saveUsers(u){ localStorage.setItem('qe_users', JSON.stringify(u)); }
-
-/* ─────────── state ─────────── */
-const state = {
-  view:"home",role:"student",lang:"en",navOpen:false,filter:"All",video:null,libOpen:false,notifOpen:false,
-  libGrade: (()=>{try{const u=JSON.parse(localStorage.getItem('qe_user')||'null');if(!u||!u.grade)return 8;const m=String(u.grade).match(/\d+/);return m?parseInt(m[0])||8:8;}catch(e){return 8;}})(),
-  liveJoin: null, liveNotes: null, labOpen: null,
-  quiz:{i:0,picked:null,answers:[],done:false},
-  qz:(()=>{try{return JSON.parse(localStorage.getItem('qe_qz')||'null');}catch(e){return null;}})() || {grade:null,subject:null,active:false,i:0,picked:null,answers:{},done:false},
-  auth:{screen:(()=>{try{return (localStorage.getItem('qe_token')&&localStorage.getItem('qe_user'))?'app':'signin';}catch(e){return 'signin';}})(), error:"", loading:false},  /* school server: sign-in is required */  /* signin | signup | app */
-  user: (()=>{try{return JSON.parse(localStorage.getItem('qe_user')||'null');}catch(e){return null;}})() || null,  /* school server: no guest entry, sign-in is required */
-};
-const T = () => STR[state.lang];
-const ME = () => ROLES().find(r=>r.id===state.role);
-
-/* ─────────── chart helpers ─────────── */
-function ring(v,size,label){
-  const r=size/2-7, circ=2*Math.PI*r;
-  return '<div style="position:relative;width:'+size+'px;height:'+size+'px;flex-shrink:0">'+
-    '<svg width="'+size+'" height="'+size+'">'+
-    '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--canvas)" stroke-width="7"/>'+
-    '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-v/100))+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>'+
-    '</svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">'+
-    '<span class="display" style="font-size:'+(size>100?24:19)+'px;font-weight:800">'+v+'%</span>'+
-    (label?'<span class="mono" style="font-size:10px;color:var(--mute)">'+label+'</span>':'')+'</div></div>';
-}
-function areaChart(data){
-  const W=560,H=210,L=36,R=10,Tp=12,B=26, max=130;
-  const x=i=>L+(i*(W-L-R))/(data.length-1), y=v=>Tp+(1-v/max)*(H-Tp-B);
-  const pts=data.map((d,i)=>x(i)+','+y(d.v)).join(' ');
-  let g=''; [0,65,130].forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--canvas)"/><text x="4" y="'+(y(v)+4)+'" font-size="11" fill="var(--slate)">'+v+'</text>';});
-  let lb=data.map((d,i)=>'<text x="'+x(i)+'" y="'+(H-6)+'" font-size="11" fill="var(--slate)" text-anchor="middle">'+d.d+'</text>').join('');
-  let dots=data.map((d,i)=>'<circle cx="'+x(i)+'" cy="'+y(d.v)+'" r="3.5" fill="var(--teal)"/>').join('');
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="220" preserveAspectRatio="none">'+
-    '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0E7C6B" stop-opacity=".30"/><stop offset="100%" stop-color="#0E7C6B" stop-opacity="0"/></linearGradient></defs>'+
-    g+'<polygon points="'+L+','+(H-B)+' '+pts+' '+(W-R)+','+(H-B)+'" fill="url(#ag)"/>'+
-    '<polyline points="'+pts+'" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>'+dots+lb+'</svg>';
-}
-function radar(data){
-  const cx=130,cy=125,rad=82;
-  const pt=(i,f)=>{const a=(-90+i*(360/data.length))*Math.PI/180;return [cx+Math.cos(a)*rad*f, cy+Math.sin(a)*rad*f];};
-  let rings=''; [.33,.66,1].forEach(f=>{
-    rings+='<polygon points="'+data.map((_,i)=>pt(i,f).join(',')).join(' ')+'" fill="none" stroke="var(--line)"/>';});
-  let axes=data.map((_,i)=>{const p=pt(i,1);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--line)"/>';}).join('');
-  const shape=data.map((d,i)=>pt(i,d.v/100).join(',')).join(' ');
-  let labels=data.map((d,i)=>{const p=pt(i,1.24);return '<text x="'+p[0]+'" y="'+(p[1]+4)+'" font-size="10.5" fill="var(--slate)" text-anchor="middle">'+d.k+'</text>';}).join('');
-  return '<svg viewBox="0 0 260 250" width="100%" height="230">'+rings+axes+
-    '<polygon points="'+shape+'" fill="#0E7C6B" fill-opacity=".22" stroke="var(--teal)" stroke-width="2"/>'+labels+'</svg>';
-}
-function bars(data){
-  return '<div style="display:flex;align-items:flex-end;gap:16px;height:190px;padding-top:10px">'+
-    data.map(d=>'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">'+
-      '<span class="mono" style="font-size:12px">'+d.v+'</span>'+
-      '<div style="width:100%;background:var(--teal);border-radius:7px 7px 0 0;height:'+(d.v/100*130)+'px"></div>'+
-      '<span class="small">'+d.t+'</span></div>').join('')+'</div>';
-}
-
-/* ─────────── pieces ─────────── */
-const card=(inner,cls)=>'<section class="card '+(cls||'p20')+'">'+inner+'</section>';
-const eyebrow=(t,c)=>'<div class="eyebrow'+(c?' '+c:'')+'">'+t+'</div>';
-const btn=(label,kind,icon,attrs)=>'<button class="btn '+(kind||'solid')+'" '+(attrs||'')+'>'+(icon?I[icon](16):'')+'<span>'+label+'</span></button>';
-
-function ribbon(){
-  const t=T(), now=new Date();
-  const h=Math.min(17,Math.max(7,now.getHours()+now.getMinutes()/60));
-  const pct=x=>((x-7)/10)*100;
-  let slots=SCHEDULE.map((s,i)=>{const k=KIND[s.k];
-    return '<div class="slot" title="'+s.t+' · '+s.by+'" style="left:'+pct(s.s)+'%;width:'+(pct(s.e)-pct(s.s))+'%;top:'+((i%2)*60)+'px;background:'+k.bg+';border-left:3px solid '+k.bar+'">'+
-      '<div class="k" style="color:'+k.bar+'">'+k.tag+'</div><div class="t">'+s.t+'</div></div>';}).join('');
-  let ticks=[7,9,11,13,15,17].map(x=>'<span style="left:'+pct(x)+'%">'+(x>12?(x-12)+' pm':x+' am')+'</span>').join('');
-  return '<div class="between" style="align-items:flex-end;margin-bottom:12px"><div>'+eyebrow(t.day)+
-    '<h3 class="display" style="font-size:22px;font-weight:800;margin-top:4px">'+LIVE_SCHEDULE.length+' sessions scheduled this week</h3></div>'+
-    '<div class="small">'+now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"})+'</div></div>'+
-    '<div class="ribbonwrap"><div class="ribbon"><div class="ticks">'+ticks+'</div>'+
-    '<div class="track"><div class="now" style="left:'+pct(h)+'%"><i></i></div><div class="slots">'+slots+'</div></div></div></div>';
-}
-function spine(list){
-  return (list||SUBJECTS).map(s=>{
-    let segs=''; const filled=Math.round(s.m/100*12);
-    for(let i=0;i<12;i++) segs+='<i style="background:'+(i<filled?s.h:'var(--canvas)')+'"></i>';
-    return '<div class="spine"><div class="lbl">'+s.n+'</div><div class="seg12">'+segs+'</div>'+
-      '<div class="small" style="width:56px;text-align:right">'+s.d+'/'+s.c+'</div></div>';
-  }).join('');
-}
-
-/* ─────────── views ─────────── */
-function studentHome(){
-  const t=T();
-  let cont=COURSES.slice(0,3).map(c=>'<div class="listrow"><div class="thumb">'+I.play(15)+'</div>'+
-    '<div style="flex:1;min-width:0"><div class="small">'+c.sub+'</div>'+
-    '<div style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.t+'</div>'+
-    '<div class="bar" style="margin-top:8px;background:#D8E1E0"><i style="width:'+(c.d/c.l*100)+'%"></i></div></div>'+
-    '<span style="color:var(--mute)">'+I.chev(18)+'</span></div>').join('');
-
-  return card(ribbon()+'<div class="wrap" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">'+
-      btn(t.join+' · '+(LIVE_SCHEDULE.find(s=>s.live)||LIVE_SCHEDULE[0]||{sub:'class',time:''}).sub+' '+(LIVE_SCHEDULE.find(s=>s.live)?'(Live now)':(LIVE_SCHEDULE[0]||{time:''}).time),'teal','radio','onclick="go(\'live\')"')+
-      btn('Unit test at 2:00 pm','ghost','clip','onclick="go(\'assess\')"')+'</div>','p24 hero rise')+
-    '<div class="mt20">'+
-      card('<div class="between">'+eyebrow(t.cont)+'<button class="mono" style="font-size:11px;color:var(--teal)" onclick="go(\'learn\')">'+t.all+' →</button></div>'+
-           '<div class="stack mt16">'+cont+'</div>')+
-    '</div>';
-}
-
-function parentHome(){
-  const tiles=[["Attendance","96%","2 absences this term"],["Assignments","22/24","2 pending, both due Friday"],
-    ["Term average","86","Class median 79"],["Screen time","7h 40m","This week, across devices"]]
-    .map(x=>'<div class="tile">'+eyebrow(x[0])+'<div class="v">'+x[1]+'</div><div class="n">'+x[2]+'</div></div>').join('');
-  const childName=(state.user&&state.user.name)||'Your child';
-  const childFirst=childName.split(' ')[0];
-  return card(eyebrow('Guardian view')+
-    '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">'+childFirst+' is on track this term</h3>'+
-    '<p class="muted mt12" style="max-width:640px">Attendance is steady, assessment scores have risen for three terms in a row, and one subject is falling behind the class median. The Mathematics teacher has left a note.</p>'+
-    '<div class="grid g4 mt20">'+tiles+'</div>','p24 rise')+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Note from the teacher')+'<div class="note mt12">"'+childFirst+' solves equations confidently but rushes word problems. Fifteen minutes of the Financial Literacy practice set, three times a week, would close the gap before the term exam."'+
-        '<div class="small mt12">S. RAJKUMAR · MATHEMATICS · 2 DAYS AGO</div></div>'+
-        '<div class="wrap mt16">'+btn('Reply','ghost')+btn('Book a meeting','ghost')+'</div>')+
-      card(eyebrow('Term scores')+bars(TERMS))+
-    '</div>';
-}
-
-function teacherHome(){
-  const rows=[["Ch 3 · Linear equations",88,4],["Ch 4 · Quadrilaterals",71,9],["Ch 5 · Data handling",54,17],["Ch 6 · Squares & roots",42,21]]
-    .map(r=>'<div class="row"><div style="width:180px;flex-shrink:0;font-size:14px">'+r[0]+'</div>'+
-      '<div class="bar" style="height:24px;border-radius:7px"><i style="width:'+r[1]+'%;background:'+(r[1]<60?'var(--vermilion)':'var(--teal)')+'"></i></div>'+
-      '<div class="small" style="width:104px;text-align:right">'+r[2]+' need help</div></div>').join('');
-  const flags=["Karthik V. · 3 missed labs","Divya M. · score fell 14 pts","Imran S. · 6 days inactive"]
-    .map(s=>'<div style="background:var(--redSoft);border-radius:10px;padding:12px;font-size:14px">'+s+'</div>').join('');
-  return card(eyebrow('Mathematics · 4 sections · 148 learners')+
-    '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">31 submissions are waiting for you</h3>'+
-    '<div class="wrap mt20">'+btn('Open grading queue','teal','clip')+btn('Start 11:30 class','ghost','radio')+btn('Export section report','ghost','down')+'</div>','p24 rise')+
-    '<div class="grid g3 mt20">'+
-      card(eyebrow('Chapter mastery across 8-B')+'<div class="stack mt16">'+rows+'</div>')+
-      card(eyebrow('Needs intervention')+'<div class="stack mt12">'+flags+'</div><div class="mt16">'+btn('Assign remedial path','ghost',null,'style="width:100%"')+'</div>')+
-    '</div>';
-}
-
-function adminHome(){
-  const tiles=[["Active learners","2,418","+184 this term"],["Teachers onboarded","126","98% completion"],
-    ["Course completion","81%","Target 75%"],["Scholarships awarded","37","₹12.4L disbursed"]]
-    .map(x=>'<div class="tile">'+eyebrow(x[0])+'<div class="v">'+x[1]+'</div><div class="n">'+x[2]+'</div></div>').join('');
-  const gov=[["shield","Role-based access","4 roles, 19 permission sets active"],
-    ["globe","Languages served","English, தமிழ், हिन्दी — 3 of 8 enabled"],
-    ["users","Data protection","Encrypted at rest · consent on file for 2,418"],
-    ["cal","Content review","Next curriculum audit: 14 Sept"]]
-    .map(g=>'<div class="row" style="align-items:flex-start;background:var(--canvas);border-radius:10px;padding:12px">'+
-      '<span style="color:var(--teal)">'+I[g[0]](18)+'</span><div><div style="font-size:14px;font-weight:500">'+g[1]+'</div>'+
-      '<div style="font-size:12px;color:var(--slate)">'+g[2]+'</div></div></div>').join('');
-  return card(eyebrow('Kongu Vidyalaya · Academic year 2026–27')+
-    '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">Institution snapshot</h3>'+
-    '<div class="grid g4 mt20">'+tiles+'</div>','p24 rise')+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Weekly platform minutes per learner')+'<div class="mt12">'+areaChart(WEEK)+'</div>')+
-      card(eyebrow('Governance')+'<div class="stack mt12">'+gov+'</div>')+
-    '</div>';
-}
-
-function learnView(){
-  const t=T();
-  const userGrade=state.libGrade;
-  const gradeLabel='Grade '+userGrade;
-  const allPlaylists=GRADE_PLAYLISTS[userGrade]||GRADE_PLAYLISTS[6];
-  const subFilters=['All',...[...new Set(allPlaylists.map(p=>p.sub))]];
-  const activeFilter=subFilters.includes(state.filter)?state.filter:'All';
-  const list=activeFilter==='All'?allPlaylists:allPlaylists.filter(p=>p.sub===activeFilter);
-  const chips=subFilters.map(x=>'<button class="chip'+(activeFilter===x?' on':'')+'" style="'+(activeFilter===x?'background:var(--ink);color:#fff;border-color:var(--ink)':'')+'" onclick="setFilter(\''+x+'\')">'+x+'</button>').join('');
-  const cards=list.map(p=>{
-    const col=SC(p.sub)||'var(--teal)';
-    const playlistUrl='https://www.youtube.com/playlist?list='+p.list;
-    const thumbId=p.list.substring(0,11); // use first 11 chars as a fake id for thumbnail
-    return card(
-      '<a href="'+playlistUrl+'" target="_blank" rel="noopener" style="display:block;text-decoration:none">'+
-        '<div style="background:linear-gradient(135deg,'+col+'cc,'+col+'44);height:110px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:12px 12px 0 0;overflow:hidden">'+
-          '<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.18)"/><polygon points="19,15 37,24 19,33" fill="#fff"/></svg>'+
-          '<div style="position:absolute;top:8px;right:8px;background:rgba(255,0,0,.85);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px">▶ PLAYLIST</div>'+
-        '</div>'+
-      '</a>'+
-      '<div class="p20">'+
-        '<div class="between">'+
-          eyebrow(p.sub)+
-          '<span style="font-size:11px;font-weight:600;color:var(--slate);background:var(--canvas);border:1px solid var(--line);border-radius:99px;padding:2px 8px">'+gradeLabel+'</span>'+
-        '</div>'+
-        '<h3 class="display" style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.35">'+p.t+'</h3>'+
-        '<p class="muted mt4" style="font-size:13px">'+p.by+'</p>'+
-        '<div class="mt16">'+
-          '<a href="'+playlistUrl+'" target="_blank" rel="noopener" style="text-decoration:none;display:block">'+
-            btn('Watch playlist','solid','play','style="width:100%"')+
-          '</a>'+
-        '</div>'+
-      '</div>',
-    'p0');
-  }).join('');
-  const gradeBooks=LIBRARY.filter(b=>b.gr===userGrade);
-  const books=gradeBooks.map(b=>{
-    const col=SC(b.sub);
-    const medBadge='<span style="font-size:10px;background:'+col+'22;color:'+col+';border-radius:99px;padding:2px 7px;font-weight:600">'+b.med+'</span>';
-    const subBadge='<span style="font-size:10px;background:var(--canvas);border:1px solid var(--line);border-radius:99px;padding:2px 7px;color:'+col+';font-weight:600">'+b.sub+'</span>';
-    return '<div class="libbook">'+
-      '<div class="libcover" style="background:linear-gradient(160deg,'+col+',rgba(0,0,0,.40));min-height:100px"><div style="font-size:12px;line-height:1.3">'+b.t+'</div></div>'+
-      '<div><div style="font-size:13px;font-weight:600;line-height:1.3;margin-bottom:4px">'+b.t+'</div>'+
-      '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">'+subBadge+medBadge+'</div></div>'+
-      '<div style="display:flex;gap:6px;margin-top:auto">'+
-        '<a href="'+b.read+'" target="_blank" rel="noopener" style="text-decoration:none;flex:1">'+btn('📖 Read','ghost','','style="width:100%;font-size:12px;padding:7px 8px"')+'</a>'+
-        '<a href="'+b.zip+'" target="_blank" rel="noopener" style="text-decoration:none;flex:1">'+btn('⬇ ZIP','ghost','','style="width:100%;font-size:12px;padding:7px 8px"')+'</a>'+
-      '</div></div>';
-  }).join('');
-  return '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px">'+
-      '<div>'+
-        '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--slate)">YouTube Learning</div>'+
-        '<h2 class="display" style="font-size:20px;font-weight:800;margin:4px 0 0">Playlists for '+gradeLabel+'</h2>'+
-      '</div>'+
-      '<span style="font-size:12px;color:var(--mute)">'+allPlaylists.length+' playlists · auto-matched to your grade</span>'+
-    '</div>'+
-    '<div class="wrap" style="margin-bottom:20px">'+chips+'</div>'+
-    '<div class="cards3">'+cards+'</div>'+
-    card('<div class="between" style="flex-wrap:wrap">'+
-      '<div>'+eyebrow('Library')+'<h3 class="display" style="font-size:17px;font-weight:700;margin-top:4px">NCERT Textbooks — Grade '+userGrade+'</h3>'+
-      '<p class="muted">'+gradeBooks.length+' official NCERT titles for your grade</p></div>'+
-      btn(state.libOpen?'Hide library':'Browse library','ghost','book','onclick="toggleLib()"')+'</div>'+
-      (state.libOpen?'<div class="libgrid mt20">'+books+'</div>':''),'p20 mt20');
-}
-
-function liveView(){
-  const liveNow = LIVE_SCHEDULE.filter(s=>s.live);
-  const upcoming = LIVE_SCHEDULE.filter(s=>!s.live);
-  const subColor = s => SC(s)||'var(--teal)';
-
-  /* ── in-page meeting embed ── */
-  if(state.liveJoin){
-    const cls=LIVE_SCHEDULE.find(s=>s.id===state.liveJoin);
-    if(!cls) return '';
-    const room=cls.meet.replace('https://meet.jit.si/','');
-    const userName=encodeURIComponent((state.user&&state.user.name)||'Student');
-    return '<div style="max-width:900px;margin:0 auto">'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'+
-        '<button onclick="state.liveJoin=null;render()" style="font-size:13px;color:var(--slate);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;padding:0">'+I.chev(14)+' Leave class</button>'+
-        '<div class="livetag"><i></i>LIVE</div>'+
-      '</div>'+
-      '<div style="font-size:16px;font-weight:700;margin-bottom:4px">'+cls.t+'</div>'+
-      '<p class="muted" style="margin-bottom:14px">'+cls.teacher+' · '+cls.sub+'</p>'+
-      '<div style="position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)">'+
-        '<iframe id="jitsi-frame" allow="camera;microphone;display-capture;autoplay" '+
-          'src="https://meet.jit.si/'+room+'#userInfo.displayName='+userName+'&config.prejoinPageEnabled=false&config.startWithAudioMuted=true&config.startWithVideoMuted=false&config.disableDeepLinking=true&config.toolbarButtons=[%22microphone%22,%22camera%22,%22hangup%22,%22chat%22,%22raisehand%22,%22tileview%22]" '+
-          'style="position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:16px">'+
-        '</iframe>'+
-      '</div>'+
-    '</div>';
-  }
-
-  /* ── notes modal (auto-generated) ── */
-  if(state.liveNotes){
-    const cls=LIVE_SCHEDULE.find(s=>s.id===state.liveNotes);
-    if(!cls) return '';
-    const n=cls.notes||{};
-    const noteSection=(label,icon,items,code)=>{
-      if(!items||!items.length) return '';
-      const rows=items.map(item=>
-        code
-          ? '<li style="background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:13px;color:var(--ink);white-space:pre-wrap;margin-bottom:6px;list-style:none">'+item+'</li>'
-          : '<li style="margin-bottom:6px;font-size:14px;color:var(--ink);padding-left:4px">'+item+'</li>'
-      ).join('');
-      return '<div style="margin-bottom:20px">'+
-        '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:10px">'+icon+' '+label+'</div>'+
-        '<ul style="margin:0;padding:'+(code?'0':'0 0 0 18px')+'">'+rows+'</ul>'+
-      '</div>';
-    };
-    return '<div style="max-width:700px;margin:0 auto">'+
-      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'+
-        '<button onclick="state.liveNotes=null;render()" style="font-size:13px;color:var(--slate);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;padding:0">'+I.chev(14)+' Back to Live</button>'+
-        (cls.live?'<div class="livetag"><i></i>LIVE</div>':'<span style="font-size:12px;color:var(--mute);font-weight:600;background:var(--canvas);border:1px solid var(--line);border-radius:20px;padding:4px 10px">Scheduled</span>')+
-      '</div>'+
-      card(
-        '<div style="margin-bottom:20px">'+
-          eyebrow(cls.sub)+
-          '<h2 class="display" style="font-size:20px;font-weight:800;margin:6px 0 4px">'+cls.t+'</h2>'+
-          '<p class="muted" style="margin:0">'+cls.teacher+' · '+cls.date+' · '+cls.time+' · '+cls.dur+'</p>'+
-        '</div>'+
-        '<div style="background:var(--tealSoft);border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:20px;font-size:14px;color:var(--ink)">'+
-          '<strong>🎯 Objective:</strong> '+(n.objective||'Session notes for this class.')+'</div>'+
-        noteSection('Topics Covered','📚',n.topics,false)+
-        noteSection('Key Points to Remember','💡',n.keyPoints,false)+
-        noteSection('Formulas &amp; Syntax','🔢',n.formulas,true)+
-        noteSection('How to Prepare','✅',n.prepare,false),
-      'p24 rise');
-  }
-
-  /* ── live now banner ── */
-  const liveBanner = liveNow.length ? liveNow.map(cls=>
-    '<section class="card rise" style="overflow:hidden;background:var(--ink);border:none;margin-bottom:20px">'+
-      '<div style="padding:24px">'+
-        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">'+
-          '<div>'+
-            '<div class="livetag" style="margin-bottom:10px"><i></i>LIVE NOW</div>'+
-            '<h3 class="display" style="color:#fff;font-size:20px;font-weight:800;margin-bottom:4px">'+cls.t+'</h3>'+
-            '<p style="color:#9FB3BD;font-size:13px;font-family:var(--mono)">'+cls.teacher.toUpperCase()+' · '+cls.sub.toUpperCase()+' · '+cls.dur+'</p>'+
-          '</div>'+
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-            '<button onclick="state.liveJoin=\''+cls.id+'\';render()" style="background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">'+I.radio(16)+'Join now</button>'+
-            '<button onclick="state.liveNotes=\''+cls.id+'\';render()" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer">📝 Session Notes</button>'+
-          '</div>'+
-        '</div>'+
-      '</div>'+
-    '</section>').join('') :
-    card('<div style="text-align:center;padding:20px 0">'+
-      '<div style="width:52px;height:52px;border-radius:99px;background:var(--canvas);display:grid;place-items:center;margin:0 auto 12px;color:var(--mute)">'+I.radio(22)+'</div>'+
-      '<div style="font-size:15px;font-weight:600;margin-bottom:4px">No class is live right now</div>'+
-      '<p class="muted">Check the schedule below for your next session</p>'+
-    '</div>','p20 mt0 mb20');
-
-  /* ── schedule list ── */
-  const scheduleRows = upcoming.map(cls=>{
-    const col=subColor(cls.sub);
-    return '<div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)">'+
-      '<div style="width:44px;height:44px;border-radius:12px;background:'+col+'22;display:grid;place-items:center;flex-shrink:0;color:'+col+'">'+I.cal(18)+'</div>'+
-      '<div style="flex:1;min-width:0">'+
-        '<div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+cls.t+'</div>'+
-        '<div style="font-size:12px;color:var(--slate);margin-top:2px">'+cls.teacher+' · <span style="color:'+col+';font-weight:600">'+cls.sub+'</span></div>'+
-      '</div>'+
-      '<div style="text-align:right;flex-shrink:0">'+
-        '<div style="font-size:13px;font-weight:600">'+cls.time+'</div>'+
-        '<div style="font-size:11px;color:var(--mute)">'+cls.date+' · '+cls.dur+'</div>'+
-      '</div>'+
-      (cls.live
-        ? '<button onclick="state.liveJoin=\''+cls.id+'\';render()" style="background:var(--teal);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0">Join</button>'
-        : '<button disabled style="background:var(--canvas);color:var(--mute);border:1.5px solid var(--line);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:not-allowed;flex-shrink:0">Scheduled</button>')+
-    '</div>';
-  }).join('');
-
-  return liveBanner +
-    card(
-      eyebrow('Upcoming sessions')+
-      '<h3 class="display" style="font-size:17px;font-weight:700;margin-top:4px;margin-bottom:4px">Your class schedule</h3>'+
-      '<p class="muted">Teachers update this schedule from the admin portal</p>'+
-      '<div style="margin-top:8px">'+scheduleRows+'</div>',
-    'p20');
-}
-
-/* ─────────── labView ─────────── */
-const LABS = [
-  {
-    id:"physics",
-    title:"Physics Measurement Lab",
-    sub:"Physics · Grades 8–12",
-    desc:"Take real readings with virtual instruments — Vernier caliper, screw gauge, simple pendulum, metre scale, and measuring cylinder. Every trial logs error vs. reference just like a practical notebook.",
-    tags:["Vernier Caliper","Screw Gauge","Pendulum","Metre Scale","Cylinder"],
-    url:"https://bntbooksntoys-crypto.github.io/Quality-Education/",
-    embedUrl:"labs/physics.html",
-    color:"#0E7C6B",
-    bg:"linear-gradient(135deg,#0E7C6B 0%,#0a5548 100%)",
-    icon:'<path d="M9 2v6.5L3.8 18A2 2 0 0 0 5.6 21h12.8a2 2 0 0 0 1.8-3L15 8.5V2"/><path d="M8 2h8M6.5 14h11"/>',
-  },
-  {
-    id:"biology",
-    title:"BioScope — Biology Lab",
-    sub:"Biology · Grades 6–12",
-    desc:"Explore cells under a virtual microscope, study plant and animal cell structures, learn organ systems, conduct virtual dissections, and test yourself on NCERT Biology topics from Class 6 to 12.",
-    tags:["Cell Biology","Microscope","Organ Systems","Genetics","NCERT"],
-    url:"labs/biology.html",
-    embedUrl:"labs/biology.html",
-    color:"#16A34A",
-    bg:"linear-gradient(135deg,#16A34A 0%,#14532d 100%)",
-    icon:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M6.35 6.35a9 9 0 0 1 11.3 0M6.35 17.65a9 9 0 0 0 11.3 0M3 12h18"/>',
-  },
-  {
-    id:"chemistry",
-    title:"Spectra Lab — Chemistry",
-    sub:"Chemistry · Grades 9–12",
-    desc:"Explore all 118 elements on an interactive periodic table. Mix elements in a virtual beaker to simulate reactions, build compound formulas, visualise electron shells, and plot property trends.",
-    tags:["Periodic Table","Reactions","Compounds","Bohr Model","Trends"],
-    url:"https://claude.ai/artifact/Cx1sK7WiKFvTNyCDDovQsb",
-    embedUrl:"labs/chemistry.html",
-    color:"#7C3AED",
-    bg:"linear-gradient(135deg,#7C3AED 0%,#4c1d95 100%)",
-    icon:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="4.5" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="11" ry="4.5" stroke="currentColor" stroke-width="1.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.5" stroke="currentColor" stroke-width="1.6" transform="rotate(120 12 12)"/>',
-  },
-];
-
-/* ─────────── Robotics Lab: robot simulator with block coding ─────────── */
-const RB_MISSIONS=[
- {id:'m1',name:'1. First Steps',goal:'Drive the robot to the star.',skill:'Sequencing',
-  links:['Maths: counting steps','Maths: right angles (90° turns)'],
-  hint:'Count the squares. Move up, turn right, then move across.',
-  map:['#######','#....G#','#.#####','#S#####'],dir:0,blocks:['move','left','right','repeat','end'],par:[7,9]},
- {id:'m2',name:'2. Climb the Stairs',goal:'Climb the staircase. Try it with a Repeat block.',skill:'Loops',
-  links:['Maths: patterns','Coding: loops save work'],
-  hint:'One stair is: move, turn left, move, turn right. Repeat it 4 times.',
-  map:['#######','#####G#','####..#','###..##','##..###','#S.####','#######'],dir:1,blocks:['move','left','right','repeat','end'],par:[5,9]},
- {id:'m3',name:'3. Smart Maze',goal:'Use the wall sensor so the robot finds its own way.',skill:'Sensors and decisions',
-  links:['Physics: ultrasonic distance sensor','Coding: if / else decisions'],
-  hint:'Repeat until goal: if there is a wall ahead, turn left, else move forward.',
-  map:['#######','#.....#','#.###.#','#..G#.#','#####.#','#S....#','#######'],dir:1,blocks:['move','left','right','repeat','until','ifwall','else','end'],par:[4,8]}
-];
-const RB_BLOCKS={
- move:{label:'Move forward',k:'act'},left:{label:'Turn left',k:'act'},right:{label:'Turn right',k:'act'},
- repeat:{label:'Repeat',k:'loop',open:true},until:{label:'Repeat until goal',k:'loop',open:true},
- ifwall:{label:'If wall ahead',k:'if',open:true},else:{label:'Else',k:'if'},end:{label:'End',k:'end'}
-};
-const RB_DX=[0,1,0,-1], RB_DY=[-1,0,1,0];   /* 0 up, 1 right, 2 down, 3 left */
-let rb={m:0,prog:[],running:false,stop:false,msg:'',msgKind:'',bot:null,fast:false};
-function rbDone(){try{return JSON.parse(localStorage.getItem('qe_robotics')||'{}')||{};}catch(e){return {};}}
-function rbSaveDone(id,stars){const d=rbDone();if((d[id]||0)<stars){d[id]=stars;try{localStorage.setItem('qe_robotics',JSON.stringify(d));}catch(e){}}}
-function rbMission(){return RB_MISSIONS[rb.m];}
-function rbStart(){const mp=rbMission().map;for(let y=0;y<mp.length;y++){const x=mp[y].indexOf('S');if(x>=0)return {x:x,y:y,d:rbMission().dir};}return {x:1,y:1,d:1};}
-function rbCell(x,y){const mp=rbMission().map;return (mp[y]&&mp[y][x])||'#';}
-function rbStarsText(n){return '★★★'.slice(0,n)+'☆☆☆'.slice(0,3-n);}
-function rbCount(){return rb.prog.filter(b=>b.t!=='end'&&b.t!=='else').length;}
-
-function rbPick(i){if(rb.running)return;rb.m=i;rb.prog=[];rb.msg='';rb.msgKind='';rb.bot=null;render();}
-function rbAdd(t){if(rb.running)return;if(rb.prog.length>=40){rbSay('That is a lot of blocks. Try a Repeat block.','bad');return;}
-  rb.prog.push(t==='repeat'?{t:t,n:4}:{t:t});rbPaintProg();}
-function rbDel(i){if(rb.running)return;rb.prog.splice(i,1);rbPaintProg();}
-function rbMove(i,by){if(rb.running)return;const j=i+by;if(j<0||j>=rb.prog.length)return;const a=rb.prog[i];rb.prog[i]=rb.prog[j];rb.prog[j]=a;rbPaintProg();}
-function rbN(i,by){if(rb.running)return;const b=rb.prog[i];b.n=Math.max(2,Math.min(9,(b.n||4)+by));rbPaintProg();}
-function rbClear(){if(rb.running)return;rb.prog=[];rbReset();rbPaintProg();}
-function rbSay(t,kind){rb.msg=t;rb.msgKind=kind||'';const el=document.getElementById('rbMsg');if(el){el.textContent=t;el.className='rb-msg'+(kind?' '+kind:'');}}
-
-/* turn the flat block list into a tree; returns {tree} or {error} */
-function rbParse(){
-  const root=[],stack=[{body:root}];
-  for(let i=0;i<rb.prog.length;i++){
-    const b=rb.prog[i],top=stack[stack.length-1];
-    if(b.t==='move'||b.t==='left'||b.t==='right'){top.body.push({t:b.t,i:i});}
-    else if(b.t==='repeat'||b.t==='until'){const n={t:b.t,n:b.n,i:i,body:[]};top.body.push(n);stack.push({node:n,body:n.body});}
-    else if(b.t==='ifwall'){const n={t:'ifwall',i:i,body:[],other:[]};top.body.push(n);stack.push({node:n,body:n.body});}
-    else if(b.t==='else'){if(!top.node||top.node.t!=='ifwall'||top.inElse)return {error:'"Else" must come inside an "If wall ahead" block.'};top.inElse=true;top.body=top.node.other;}
-    else if(b.t==='end'){if(stack.length<2)return {error:'There is an "End" with nothing to close. Remove it.'};stack.pop();}
-  }
-  return {tree:root};   /* blocks left open are closed automatically */
-}
-function rbPlace(){
-  const mp=rbMission().map,cols=mp[0].length,rows=mp.length,el=document.getElementById('rbBot');if(!el||!rb.bot)return;
-  el.style.left=(rb.bot.x/cols*100)+'%';el.style.top=(rb.bot.y/rows*100)+'%';
-  const sv=el.querySelector('svg');if(sv)sv.style.transform='rotate('+(rb.bot.turns*90)+'deg)';
-}
-function rbReset(){rb.stop=true;rb.running=false;const s=rbStart();rb.bot={x:s.x,y:s.y,d:s.d,turns:s.d};rbPlace();rbHi(-1);rbButtons();if(rb.msgKind!=='ok')rbSay(rbMission().goal,'');}
-function rbHi(i){document.querySelectorAll('#rbProg .rb-row').forEach((r,k)=>r.classList.toggle('cur',k===i));}
-function rbButtons(){const r=document.getElementById('rbRun'),s=document.getElementById('rbStop');if(r)r.disabled=rb.running;if(s)s.disabled=!rb.running;
-  document.querySelectorAll('.rb-add,.rb-mini').forEach(b=>b.disabled=rb.running);}
-const rbWait=ms=>new Promise(r=>setTimeout(r,ms));
-async function rbRun(){
-  if(rb.running)return;
-  if(!rb.prog.length){rbSay('Add some blocks first.','bad');return;}
-  const p=rbParse();if(p.error){rbSay(p.error,'bad');return;}
-  const s=rbStart();rb.bot={x:s.x,y:s.y,d:s.d,turns:s.d};rbPlace();
-  rb.running=true;rb.stop=false;rbButtons();rbSay('Running…','');
-  let steps=0;const delay=()=>rb.fast?120:340;
-  const atGoal=()=>rbCell(rb.bot.x,rb.bot.y)==='G';
-  const wallAhead=()=>rbCell(rb.bot.x+RB_DX[rb.bot.d],rb.bot.y+RB_DY[rb.bot.d])==='#';
-  async function exec(list){
-    for(const n of list){
-      if(rb.stop)return 'stop'; if(atGoal())return 'goal';
-      if(++steps>400)return 'long';
-      rbHi(n.i);
-      if(n.t==='move'){
-        if(wallAhead()){const el=document.getElementById('rbBot');if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}await rbWait(delay());return 'crash';}
-        rb.bot.x+=RB_DX[rb.bot.d];rb.bot.y+=RB_DY[rb.bot.d];rbPlace();await rbWait(delay());
-      }else if(n.t==='left'){rb.bot.d=(rb.bot.d+3)%4;rb.bot.turns--;rbPlace();await rbWait(delay());}
-      else if(n.t==='right'){rb.bot.d=(rb.bot.d+1)%4;rb.bot.turns++;rbPlace();await rbWait(delay());}
-      else if(n.t==='repeat'){for(let k=0;k<n.n;k++){const r=await exec(n.body);if(r)return r;}}
-      else if(n.t==='until'){if(!n.body.length)return 'empty';while(!atGoal()){const r=await exec(n.body);if(r)return r;if(++steps>400)return 'long';}}
-      else if(n.t==='ifwall'){await rbWait(delay()/3);const r=await exec(wallAhead()?n.body:n.other);if(r)return r;}
-    }
-    return '';
-  }
-  const res=await exec(p.tree);
-  rb.running=false;rbHi(-1);rbButtons();
-  if(res==='stop'){rbSay('Stopped.','');return;}
-  if(atGoal()){
-    const m=rbMission(),c=rbCount(),stars=c<=m.par[0]?3:c<=m.par[1]?2:1;
-    rbSaveDone(m.id,stars);
-    rbSay('Mission complete! '+rbStarsText(stars)+'  You used '+c+' blocks.'+(stars<3?' Use '+m.par[0]+' or fewer for 3 stars.':''),'ok');
-    rbPaintTabs();return;
-  }
-  rbSay(res==='crash'?'Bump! The robot hit a wall. Check your turns and step count.':
-        res==='long'?'The program ran too long without reaching the star. Check your loop.':
-        res==='empty'?'Put some blocks inside "Repeat until goal".':
-        'The program ended before the robot reached the star. Add more steps.','bad');
-}
-function rbStop(){rb.stop=true;}
-function rbSpeed(el){rb.fast=el.checked;}
-
-function rbProgHTML(){
-  if(!rb.prog.length)return '<div class="muted" style="padding:18px;text-align:center">Tap the blocks above to build your program.</div>';
-  let depth=0,h='';
-  rb.prog.forEach((b,i)=>{
-    const def=RB_BLOCKS[b.t];
-    if(b.t==='end'||b.t==='else')depth=Math.max(0,depth-1);
-    h+='<div class="rb-row" style="margin-left:'+(depth*18)+'px"><div class="rb-blk rb-k-'+def.k+'"><span>'+def.label+'</span>'+
-      (b.t==='repeat'?'<button class="rb-mini" aria-label="Fewer times" onclick="rbN('+i+',-1)">−</button><span>'+b.n+' times</span><button class="rb-mini" aria-label="More times" onclick="rbN('+i+',1)">+</button>':'')+'</div>'+
-      '<button class="rb-mini" aria-label="Move up" onclick="rbMove('+i+',-1)">↑</button><button class="rb-mini" aria-label="Move down" onclick="rbMove('+i+',1)">↓</button><button class="rb-mini" aria-label="Remove" onclick="rbDel('+i+')">✕</button></div>';
-    if(def.open||b.t==='else')depth++;
-  });
-  return h;
-}
-function rbPaintProg(){const el=document.getElementById('rbProg');if(el)el.innerHTML=rbProgHTML();const c=document.getElementById('rbCnt');if(c)c.textContent=rbCount();}
-function rbTabsHTML(){const d=rbDone();return RB_MISSIONS.map((m,i)=>'<button class="rb-tab'+(i===rb.m?' on':'')+'" onclick="rbPick('+i+')"><b>'+m.name+'</b><span>'+m.skill+'</span><div class="rb-stars" aria-label="'+(d[m.id]||0)+' of 3 stars">'+rbStarsText(d[m.id]||0)+'</div></button>').join('');}
-function rbPaintTabs(){const el=document.getElementById('rbTabs');if(el)el.innerHTML=rbTabsHTML();}
-function rbWorldHTML(){
-  const mp=rbMission().map,cols=mp[0].length,rows=mp.length,w=100/cols,hh=100/rows;let h='';
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const c=mp[y][x];
-    h+='<div class="rb-cell '+(c==='#'?'rb-wall':c==='G'?'rb-goal':'rb-floor')+'" style="left:'+(x*w)+'%;top:'+(y*hh)+'%;width:'+w+'%;height:'+hh+'%">'+(c==='G'?'⭐':'')+'</div>';}
-  h+='<div class="rb-bot" id="rbBot" style="width:'+w+'%;height:'+hh+'%"><svg viewBox="0 0 40 40" aria-label="Robot"><rect x="7" y="10" width="26" height="24" rx="6" fill="#0E7C6B"/><path d="M20 2 28 12H12z" fill="#F5A524"/><circle cx="15" cy="21" r="3" fill="#fff"/><circle cx="25" cy="21" r="3" fill="#fff"/><rect x="14" y="27" width="12" height="3" rx="1.5" fill="#fff"/></svg></div>';
-  return '<div class="rb-world" style="aspect-ratio:'+cols+'/'+rows+'">'+h+'</div>';
-}
-function roboticsView(){
-  const m=rbMission();
-  if(!rb.bot){const s=rbStart();rb.bot={x:s.x,y:s.y,d:s.d,turns:s.d};}
-  setTimeout(()=>{rbPlace();rbButtons();},0);
-  return '<div class="pagehead">'+eyebrow('Build & explore')+'<h2 class="display">Robotics Lab</h2>'+
-    '<p class="muted">Program the robot with blocks and watch it drive. No kit needed.</p></div>'+
-    '<div class="rb-tabs" id="rbTabs">'+rbTabsHTML()+'</div>'+
-    '<div class="rb-wrap">'+
-      '<div class="card rb-pad">'+rbWorldHTML()+
-        '<div id="rbMsg" class="rb-msg'+(rb.msgKind?' '+rb.msgKind:'')+'" aria-live="polite">'+(rb.msg||m.goal)+'</div>'+
-        '<div class="rb-link"><b>What you learn:</b><br>'+m.links.map(l=>'<span class="rb-chip">'+l+'</span>').join('')+'</div>'+
-        '<details class="rb-link"><summary style="cursor:pointer;font-weight:600">Need a hint?</summary>'+m.hint+'</details></div>'+
-      '<div class="card rb-pad"><div style="font-weight:700;margin-bottom:8px">Blocks</div><div class="rb-pal">'+
-        m.blocks.map(t=>'<button class="rb-add rb-k-'+RB_BLOCKS[t].k+'" onclick="rbAdd(\''+t+'\')">+ '+RB_BLOCKS[t].label+'</button>').join('')+'</div>'+
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Your program</b><span class="muted" style="font-size:12px">Blocks used: <b id="rbCnt">'+rbCount()+'</b> · 3 stars at '+m.par[0]+' or fewer</span></div>'+
-        '<div class="rb-prog" id="rbProg">'+rbProgHTML()+'</div>'+
-        '<div class="rb-acts"><button class="btn teal" id="rbRun" onclick="rbRun()">▶ Run</button><button class="btn ghost" id="rbStop" onclick="rbStop()">■ Stop</button>'+
-        '<button class="btn ghost" onclick="rbReset()">Reset robot</button><button class="btn ghost" onclick="rbClear()">Clear blocks</button>'+
-        '<label style="font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto"><input type="checkbox" onchange="rbSpeed(this)"'+(rb.fast?' checked':'')+'> Fast</label></div></div>'+
-    '</div>';
-}
-
-function labView(){
-  /* If a lab is open, show full-screen iframe */
-  if(state.labOpen){
-    const lab = LABS.find(l=>l.id===state.labOpen);
-    if(!lab) { state.labOpen=null; }
-    else {
-      return '<div class="lab-modal">'+
-        '<div class="lab-modal-head">'+
-          '<div style="display:flex;align-items:center;gap:10px">'+
-            '<div style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:'+lab.color+';color:#fff">'+
-              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'+lab.icon+'</svg>'+
-            '</div>'+
-            '<h4>'+lab.title+'</h4>'+
-          '</div>'+
-          '<button class="lab-modal-close" onclick="state.labOpen=null;render()">'+I.close(14)+' Close lab</button>'+
-        '</div>'+
-        '<iframe src="'+lab.embedUrl+'" allow="camera;microphone;accelerometer" title="'+lab.title+'"></iframe>'+
-      '</div>';
-    }
-  }
-
-  const cards = LABS.map(lab=>{
-    const btnStyle='background:'+lab.color;
-    return '<div class="lab-card">'+
-      '<div class="lab-banner" style="'+lab.bg+'">'+
-        '<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
-          '<circle cx="160" cy="20" r="60" fill="white" opacity="0.08"/><circle cx="30" cy="120" r="50" fill="white" opacity="0.06"/>'+
-          '<rect x="80" y="50" width="40" height="40" rx="8" fill="white" opacity="0.05"/>'+
-        '</svg>'+
-        '<div class="lab-icon" style="color:#fff">'+
-          '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'+lab.icon+'</svg>'+
-        '</div>'+
-      '</div>'+
-      '<div class="lab-body">'+
-        '<div>'+
-          '<div class="eyebrow">'+lab.sub+'</div>'+
-          '<h3>'+lab.title+'</h3>'+
-        '</div>'+
-        '<p>'+lab.desc+'</p>'+
-        '<div class="lab-tags">'+lab.tags.map(t=>'<span class="lab-tag">'+t+'</span>').join('')+'</div>'+
-      '</div>'+
-      '<button class="lab-open-btn" style="'+btnStyle+'" onclick="openLab(\''+lab.id+'\')">'+
-        I.flask(16)+' Open Lab'+
-      '</button>'+
-    '</div>';
-  }).join('');
-
-  return '<div class="pagehead">'+eyebrow('Interactive Labs')+'<h2 class="display">Virtual Lab Bench</h2>'+
-    '<p class="muted" style="margin-top:6px">Hands-on simulations for Physics, Chemistry, and Biology. No setup needed — open and start experimenting.</p></div>'+
-    '<div class="lab-grid">'+cards+'</div>';
-}
-
-function openLab(id){
-  state.labOpen=id;
-  render();
-}
-
-/* ── Assignment state ── */
-if(!state.assign) state.assign={grade:null,subject:null,showAnswers:false,submitted:{}};
-
-/* Due dates per subject index (cycling pattern: 7-day windows from today) */
-function asDueDate(idx){
-  const base = new Date('2026-10-01');
-  const d = new Date(base); d.setDate(base.getDate() + idx*7);
-  return d;
-}
-function asDueFmt(d){
-  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-}
-
-function asText(q){return String(q.q).replace(/\\n/g,'\n');}
-function asParse(q){
-  const txt=asText(q);
-  if(q.type==='MCQ'||q.type==='Assertion-Reason'){
-    const i=Math.max(txt.lastIndexOf('(a)'),txt.lastIndexOf('(क)'));
-    if(i>=0){
-      const opts=txt.slice(i).split(/(?=\([a-dकखगघ]\)\s)/).map(x=>x.trim()).filter(Boolean);
-      if(opts.length>=2) return {stem:txt.slice(0,i).trim(),opts};
-    }
-  }
-  return {stem:txt,opts:null};
-}
-function asKey(){const a=state.assign;return a.grade+'|'+a.subject;}
-function asAns(i,v){const a=state.assign;a.answers=a.answers||{};const k=asKey();a.answers[k]=a.answers[k]||{};a.answers[k][i]=v;}
-function asEsc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function asInput(q,i,saved,locked){
-  const p=asParse(q), dis=locked?' disabled':'';
-  const wrap=h=>'<div class="asin" style="margin-top:12px">'+h+'</div>';
-  const radios=(name,opts)=>opts.map(o=>'<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:'+(locked?'default':'pointer')+';font-size:14px;line-height:1.5;background:'+(saved===o.v?'var(--tealSoft)':'var(--card)')+'">'+
-    '<input type="radio" name="'+name+'" value="'+asEsc(o.v)+'"'+(saved===o.v?' checked':'')+dis+' onchange="asAns('+i+',this.value);this.closest(\'.asin\').querySelectorAll(\'label\').forEach(l=>l.style.background=l.querySelector(\'input\').checked?\'var(--tealSoft)\':\'var(--card)\')" style="margin-top:3px;accent-color:var(--teal)"><span>'+asEsc(o.t)+'</span></label>').join('');
-  if(p.opts) return {stem:p.stem,html:wrap(radios('as'+i,p.opts.map(o=>({v:o.slice(0,3),t:o}))))};
-  if(q.type==='True/False') return {stem:p.stem,html:wrap(radios('as'+i,[{v:'True',t:'True'},{v:'False',t:'False'}]))};
-  const ta=q.type==='Fill in the blank'
-    ? '<input type="text" placeholder="Type your answer"'+dis+' value="'+asEsc(saved||'')+'" oninput="asAns('+i+',this.value)" style="width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--card)">'
-    : '<textarea rows="'+(/Long|Case|HOTS/.test(q.type)?7:3)+'" placeholder="Write your answer here"'+dis+' oninput="asAns('+i+',this.value)" style="width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:1.5;resize:vertical;background:var(--card)">'+asEsc(saved||'')+'</textarea>';
-  return {stem:p.stem,html:wrap(ta)};
-}
-function asCheck(q,val){
-  const a=String(q.answer||'');
-  if(q.type==='MCQ'||q.type==='Assertion-Reason'){const m=a.match(/^\(([a-dकखगघ])\)/);return m?(val===('('+m[1]+')')):null;}
-  if(q.type==='True/False'){const m=a.match(/^(true|false)/i);return m?(val===m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()):null;}
-  return null;
-}
-function asSubmit(){
-  const a=state.assign,k=asKey(),qs=((window.ASSIGNMENTS||{})[a.grade]||{})[a.subject].questions||[];
-  const ans=(a.answers&&a.answers[k])||{};
-  const blank=qs.filter((q,i)=>!String(ans[i]||'').trim()).length;
-  if(blank&&!confirm(blank+' question'+(blank>1?'s are':' is')+' not answered. Submit anyway?')) return;
-  let got=0,tot=0;
-  qs.forEach((q,i)=>{const r=asCheck(q,ans[i]);if(r!==null){tot+=q.marks||1;if(r)got+=q.marks||1;}});
-  a.result=a.result||{};a.result[k]={got,tot};
-  a.submitted[k]=true;render();window.scrollTo(0,0);
-}
-
-function assessView(){
-  const t=T();
-  const gradeStr = (state.user&&state.user.grade)||'Grade 8';
-  const gradeNum = String(parseInt(gradeStr.replace(/\D/g,''))||8);
-  const as = state.assign;
-  // Always auto-lock to student's own grade
-  as.grade = gradeNum;
-
-  const gradeData = (window.ASSIGNMENTS||{})[as.grade]||{};
-  const subjects = Object.keys(gradeData);
-  const now = new Date();
-
-  if(!as.subject || !gradeData[as.subject]){
-    // Landing — assignment list styled like the screenshot
-    const subRows = subjects.map((s,i)=>{
-      const key = as.grade+'|'+s;
-      const done = (as.submitted||{})[key];
-      const due = asDueDate(i);
-      const overdue = !done && now > due;
-      let badge, icon;
-      if(done){
-        badge='<span style="color:var(--teal);font-size:13px;display:flex;align-items:center;gap:4px">'+
-          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="var(--teal)" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Completed</span>';
-      } else if(overdue){
-        badge='<span style="color:var(--vermilion);font-size:13px;display:flex;align-items:center;gap:4px">'+
-          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="var(--vermilion)" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="var(--vermilion)" stroke-width="1.5" stroke-linecap="round"/></svg>Overdue</span>';
-      } else {
-        badge='<span style="color:var(--slate);font-size:13px">Due '+asDueFmt(due)+'</span>';
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      setMsg(msg, '', true);
+      btn.disabled = true;
+      try {
+        await handler(form, msg);
+      } catch (err) {
+        setMsg(msg, err.message, false);
+      } finally {
+        btn.disabled = false;
       }
-      return '<div onclick="asSub(\''+s.replace(/'/g,"\\'")+'\','+i+')" style="display:flex;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;gap:12px">'+
-        '<div style="flex:1;min-width:0">'+
-        '<div style="font-size:15px;font-weight:500;color:var(--ink)">'+(i+1)+'. '+s+' | '+gradeData[s].book+'</div>'+
-        '<div style="margin-top:2px">'+badge+'</div></div>'+
-        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
-        '</div>';
-    }).join('');
-
-    const total=subjects.length, done=subjects.filter((_,i)=>(as.submitted||{})[as.grade+'|'+subjects[i]]).length;
-    const overdue=subjects.filter((_,i)=>!as.submitted?.[as.grade+'|'+subjects[i]] && now>asDueDate(i)).length;
-
-    return card(
-      eyebrow('Assignment — Grade '+as.grade)+
-      '<div style="display:flex;gap:16px;margin:12px 0 20px;flex-wrap:wrap">'+
-      '<div style="flex:1;min-width:120px;background:var(--tealSoft);border-radius:10px;padding:12px 16px">'+
-        '<div style="font-size:22px;font-weight:700;color:var(--teal)">'+done+'/'+total+'</div>'+
-        '<div style="font-size:12px;color:var(--teal)">Completed</div></div>'+
-      (overdue?'<div style="flex:1;min-width:120px;background:var(--redSoft);border-radius:10px;padding:12px 16px">'+
-        '<div style="font-size:22px;font-weight:700;color:var(--vermilion)">'+overdue+'</div>'+
-        '<div style="font-size:12px;color:var(--vermilion)">Overdue</div></div>':'')+
-      '<div style="flex:1;min-width:120px;background:var(--canvas);border-radius:10px;padding:12px 16px">'+
-        '<div style="font-size:22px;font-weight:700;color:var(--slate)">'+(total-done)+'</div>'+
-        '<div style="font-size:12px;color:var(--slate)">Remaining</div></div>'+
-      '</div>'+
-      subRows
-    ,'p24 rise');
+    });
   }
 
-  // Questions view
-  const subData = gradeData[as.subject];
-  const qs = subData.questions||[];
-  const key = as.grade+'|'+as.subject;
-  const done = (as.submitted||{})[key];
-  const subIdx = subjects.indexOf(as.subject);
-  const due = asDueDate(subIdx);
-  const overdue = !done && now > due;
+  const val = (form, name) => form.elements[name].value.trim();
 
-  const qHTML = qs.map((q,i)=>{
-    const typeColor={'MCQ':'var(--teal)','Fill in the blank':'var(--marigold)','True/False':'var(--vermilion)',
-      'Short answer':'#7C5CBF','Long answer':'#1A6B6B','Match the following':'#B05E00',
-      'Activity':'#0E6B3D','Thinking (HOTS)':'#B00020'}[q.type]||'var(--slate)';
-    const saved=((as.answers||{})[key]||{})[i], inp=asInput(q,i,saved,!!done);
-    return '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px">'+
-      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">'+
-      '<span style="font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 8px">Q'+(i+1)+'</span>'+
-      '<span style="font-size:11px;font-weight:600;color:'+typeColor+';background:'+typeColor+'22;border-radius:20px;padding:2px 8px">'+q.type+'</span>'+
-      '<span class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+q.topic+'</span>'+
-      '<span style="font-size:12px;font-weight:600;color:var(--slate)">['+q.marks+' mark'+(q.marks>1?'s':'')+']</span></div>'+
-      '<p style="font-size:14px;line-height:1.6;white-space:pre-wrap">'+asEsc(inp.stem)+'</p>'+inp.html+
-      (done&&asCheck(q,saved)!==null?'<div style="margin-top:8px;font-size:13px;font-weight:600;color:'+(asCheck(q,saved)?'var(--teal)':'var(--vermilion)')+'">'+(asCheck(q,saved)?'✓ Correct':'✗ Not correct — see the answer key')+'</div>':'')+
-      (as.showAnswers?'<div style="margin-top:10px;background:var(--tealSoft);border-left:3px solid var(--teal);border-radius:8px;padding:10px 14px">'+
-        '<span style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.08em">Answer</span>'+
-        '<p style="font-size:13px;margin-top:4px;line-height:1.5;white-space:pre-wrap">'+q.answer+'</p></div>':'')+
-      '</div>';
-  }).join('');
+  bindForm('school-up-form', async (form, msg) => {
+    await api('/api/school/register', {
+      method: 'POST', auth: false,
+      body: {
+        schoolName: val(form, 'schoolName'),
+        schoolCode: val(form, 'schoolCode'),
+        email: val(form, 'email'),
+        password: form.elements.password.value
+      }
+    });
+    form.reset();
+    setMsg(msg, 'School account created. You can sign in now.', true);
+  });
 
-  const dueLine = done
-    ? '<span style="font-size:13px;color:var(--teal)">✓ Submitted</span>'
-    : overdue
-      ? '<span style="font-size:13px;color:var(--vermilion)">⚠ Overdue · was due '+asDueFmt(due)+'</span>'
-      : '<span style="font-size:13px;color:var(--slate)">Due '+asDueFmt(due)+'</span>';
+  bindForm('school-in-form', async form => {
+    const data = await api('/api/school/login', {
+      method: 'POST', auth: false,
+      body: { email: val(form, 'email'), password: form.elements.password.value }
+    });
+    saveSession(data.token, 'school');
+    form.reset();
+    await openDashboard();
+  });
 
-  return '<div>'+
-    '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">'+
-    '<button onclick="asSub(null)" style="display:flex;align-items:center;gap:4px;font-size:14px;color:var(--teal);font-weight:500;padding:6px 0">'+
-    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4L6 8l4 4" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>'+
-    '<h2 class="display" style="font-size:18px;font-weight:700;flex:1">'+as.subject+'</h2></div>'+
-    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">'+
-    '<div style="display:flex;align-items:center;gap:12px">'+dueLine+
-    '<span style="font-size:12px;color:var(--mute)">'+subData.book+' · 10 Q · 20 marks</span></div>'+
-    '<div style="display:flex;gap:8px">'+
-    (done
-      ? '<span style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;background:var(--tealSoft);color:var(--teal)">✓ '+t.submitted+'</span>'
-      : '<button onclick="asSubmit()" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:600;background:var(--teal);color:#fff">'+t.submit+'</button>')+
-    '<button onclick="asToggleAns()" style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--line);background:var(--card)">'+
-    (as.showAnswers?t.hideAns:t.viewAns)+'</button></div></div>'+
-    qHTML+
-    (!done?'<div style="text-align:center;padding:16px 0 8px">'+
-      '<button onclick="asSubmit()" style="padding:12px 40px;border-radius:12px;font-size:15px;font-weight:700;background:var(--teal);color:#fff">'+t.submit+'</button></div>':'')+
-    '</div>';
-}
+  bindForm('student-up-form', async (form, msg) => {
+    const grade = val(form, 'grade');
+    await api('/api/register', {
+      method: 'POST', auth: false,
+      body: {
+        name: val(form, 'name'),
+        email: val(form, 'email'),
+        password: form.elements.password.value,
+        grade: grade ? 'Grade ' + grade : '',
+        age: val(form, 'age'),
+        schoolCode: val(form, 'schoolCode')
+      }
+    });
+    form.reset();
+    setMsg(msg, 'Account created. You can sign in now.', true);
+  });
 
-/* ── Progress state ── */
-if(!state.pr) state.pr={range:'week',customFrom:'',customTo:''};
+  bindForm('student-in-form', async form => {
+    const data = await api('/api/login', {
+      method: 'POST', auth: false,
+      body: { email: val(form, 'email'), password: form.elements.password.value }
+    });
+    saveSession(data.token, 'student');
+    form.reset();
+    await openDashboard();
+  });
 
-/* Generate deterministic attendance calendar for last 90 days */
-function prAttDays(from, to){
-  const out=[]; let d=new Date(from);
-  const absent=[3,11,19,28,42,57,63,78]; // fixed absent indices
-  let idx=0;
-  while(d<=to){
-    const dow=d.getDay();
-    if(dow>0&&dow<6){ // Mon–Fri only
-      out.push({date:new Date(d), present:!absent.includes(idx)});
-      idx++;
+  // ---------- dashboard ----------
+
+  function stat(value, label) {
+    return el('div', { class: 'stat' }, el('b', {}, String(value)), el('span', {}, label));
+  }
+
+  function table(headers, rows) {
+    const body = rows.length
+      ? rows.map(r => el('tr', {}, r.map(c => el('td', {}, String(c)))))
+      : el('tr', {}, el('td', { colspan: String(headers.length) }, 'Nothing to show yet.'));
+    return el('div', { class: 'wrap' },
+      el('table', {},
+        el('thead', {}, el('tr', {}, headers.map(h => el('th', {}, h)))),
+        el('tbody', {}, body)));
+  }
+
+  function drawStudent(root, me) {
+    const s = me.student;
+    root.append(
+      el('h1', {}, 'Hello, ' + s.name),
+      el('p', { class: 'lead' }, s.schoolName
+        ? 'You study at ' + s.schoolName + ' (code ' + s.schoolCode + ').'
+        : 'You are not linked to a school yet. Add a school code from your school.'),
+      el('div', { class: 'grid' },
+        stat(s.grade || '-', 'Grade'),
+        stat(s.age ?? '-', 'Age'),
+        stat(s.email, 'Email')),
+      el('h2', {}, 'Recent sign-ins'),
+      table(['Signed in', 'Signed out'],
+        me.recentLogins.map(r => [fmt(r.loginAt), r.logoutAt ? fmt(r.logoutAt) : 'Still signed in']))
+    );
+  }
+
+  function drawSchool(root, me) {
+    const sc = me.school;
+    root.append(
+      el('h1', {}, sc.name),
+      el('p', { class: 'lead' }, 'Students join with your school code: ', el('span', { class: 'code' }, sc.code)),
+      el('div', { class: 'grid' },
+        stat(me.totalStudents, 'Students linked to this school'),
+        stat(sc.email, 'School email')),
+      el('h2', {}, 'Students'),
+      table(['Name', 'Email', 'Grade', 'Age', 'Joined'],
+        me.students.map(x => [x.name, x.email, x.grade || '-', x.age ?? '-', fmt(x.createdAt)]))
+    );
+  }
+
+  async function openDashboard() {
+    const homeMsg = document.getElementById('home-msg');
+    homeMsg.textContent = '';
+    try {
+      const me = await api('/api/me');
+      const root = document.getElementById('dash');
+      root.textContent = '';
+      if (me.role === 'student') drawStudent(root, me);
+      else drawSchool(root, me);
+      show('dash');
+    } catch (err) {
+      if (err.status === 401) clearSession();
+      show('home');
+      homeMsg.textContent = err.message;
     }
-    d.setDate(d.getDate()+1);
-  }
-  return out;
-}
-
-function prDateRange(){
-  const now=new Date('2026-09-29'); // use today
-  const r=state.pr.range;
-  let from=new Date(now), to=new Date(now);
-  if(r==='week'){ from.setDate(now.getDate()-6); }
-  else if(r==='month'){ from.setDate(now.getDate()-29); }
-  else if(r==='year'){ from=new Date(now.getFullYear(),0,1); }
-  else if(r==='custom'){
-    from=state.pr.customFrom?new Date(state.pr.customFrom):new Date(now.getFullYear(),0,1);
-    to=state.pr.customTo?new Date(state.pr.customTo):now;
-  }
-  return {from,to};
-}
-
-function progressView(){
-  const pr=state.pr;
-  const {from,to}=prDateRange();
-  const days=prAttDays(from,to);
-  const present=days.filter(d=>d.present).length;
-  const total=days.length;
-  const pct=total?Math.round(present/total*100):0;
-
-  // Quiz results from state.qz (new quiz system)
-  const qzAnswers=state.qz?state.qz.answers:{};
-  const allEntries=Object.entries(qzAnswers);
-  const totalAttempted=allEntries.length;
-  const totalCorrect=allEntries.filter(([,v])=>v===true).length;
-  const totalWrong=allEntries.filter(([,v])=>v===false).length;
-  const quizDone=totalAttempted>0;
-
-  // Study hours — derive from WEEK data (convert minutes→hours)
-  const totalMins=WEEK.reduce((s,d)=>s+d.v,0);
-  const studyHours=(totalMins/60).toFixed(1);
-  const dailyAvg=(totalMins/WEEK.length/60).toFixed(1);
-
-  // Date filter bar
-  const ranges=[['week','This Week'],['month','This Month'],['year','This Year'],['custom','Custom']];
-  const filterBar='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center">'+
-    ranges.map(([k,l])=>'<button onclick="prRange(\''+k+'\')" style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid '+(pr.range===k?'var(--teal)':'var(--line)')+';background:'+(pr.range===k?'var(--teal)':'var(--card)')+';color:'+(pr.range===k?'#fff':'var(--ink)')+'">'+l+'</button>').join('')+
-    (pr.range==='custom'?
-      '<input type="date" value="'+pr.customFrom+'" onchange="prFrom(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);background:var(--card)">'+
-      '<span style="color:var(--slate);font-size:13px">to</span>'+
-      '<input type="date" value="'+pr.customTo+'" onchange="prTo(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);background:var(--card)">':'')+
-    '</div>';
-
-  // Attendance dot calendar
-  const attDots=days.map(d=>{
-    const label=d.date.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    return '<span title="'+label+(d.present?' · Present':' · Absent')+'" style="display:inline-block;width:10px;height:10px;border-radius:3px;margin:2px;background:'+(d.present?'var(--teal)':'var(--vermilion)')+'"></span>';
-  }).join('');
-
-  // Quiz results table — group by grade|subject from qz.answers keys
-  const subjectRows={};
-  allEntries.forEach(([k,v])=>{
-    // key format: "grade|subject|questionIndex"
-    const parts=k.split('|');
-    if(parts.length<3)return;
-    const subj=parts[1];
-    if(!subjectRows[subj])subjectRows[subj]={correct:0,wrong:0,total:0};
-    subjectRows[subj].total++;
-    if(v===true)subjectRows[subj].correct++;
-    else subjectRows[subj].wrong++;
-  });
-
-  const quizTable=quizDone
-    ? '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px">'+
-      '<thead><tr style="border-bottom:2px solid var(--line)">'+
-      '<th style="text-align:left;padding:8px 0;color:var(--slate);font-weight:600">Subject</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--teal);font-weight:600">Correct</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--vermilion);font-weight:600">Wrong</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--slate);font-weight:600">Total</th>'+
-      '<th style="text-align:right;padding:8px 0;color:var(--ink);font-weight:600">Score</th>'+
-      '</tr></thead><tbody>'+
-      Object.entries(subjectRows).map(([s,r])=>{
-        const pctS=Math.round(r.correct/r.total*100);
-        return '<tr style="border-bottom:1px solid var(--line)">'+
-          '<td style="padding:10px 0;font-weight:500">'+s+'</td>'+
-          '<td style="text-align:center;color:var(--teal);font-weight:600">'+r.correct+'</td>'+
-          '<td style="text-align:center;color:var(--vermilion);font-weight:600">'+r.wrong+'</td>'+
-          '<td style="text-align:center;color:var(--slate)">'+r.total+'</td>'+
-          '<td style="text-align:right"><span style="font-weight:700;color:'+(pctS>=60?'var(--teal)':'var(--vermilion)')+'">'+pctS+'%</span></td></tr>';
-      }).join('')+'</tbody></table>'
-    : '<div style="text-align:center;padding:24px 0;color:var(--slate)">'+
-      '<p style="font-size:14px">No quiz results yet.</p>'+
-      '<button onclick="go(\'quiz\')" style="margin-top:12px;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;background:var(--teal);color:#fff">Take a Quiz</button></div>';
-
-  // Overall quiz summary bar
-  const quizSummary=quizDone?'<div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--tealSoft);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--teal)">'+totalCorrect+'</div><div style="font-size:11px;color:var(--teal);font-weight:600;text-transform:uppercase">Correct</div></div>'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--redSoft);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--vermilion)">'+totalWrong+'</div><div style="font-size:11px;color:var(--vermilion);font-weight:600;text-transform:uppercase">Wrong</div></div>'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--canvas);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--slate)">'+totalAttempted+'</div><div style="font-size:11px;color:var(--slate);font-weight:600;text-transform:uppercase">Attempted</div></div>'+
-    '</div>':'';
-
-  return '<div>'+filterBar+
-    '<div class="grid g3">'+
-      card(eyebrow('Learning hours this week')+
-        '<div style="margin-top:8px;display:flex;align-items:baseline;gap:6px"><span style="font-size:32px;font-weight:800;color:var(--ink)">'+studyHours+'</span><span style="font-size:14px;color:var(--slate)">hrs · '+dailyAvg+' avg/day</span></div>'+
-        '<div class="mt12">'+areaChart(WEEK.map(d=>({...d,v:+(d.v/60).toFixed(1)})))+'</div>')+
-      card(eyebrow('Attendance')+
-        '<div style="display:flex;align-items:center;gap:16px;margin-top:12px">'+
-        ring(pct,80,'present')+
-        '<div><div style="font-size:24px;font-weight:700">'+present+'/'+total+'</div>'+
-        '<div class="small">days attended</div>'+
-        (pct>=90?'<div style="font-size:12px;color:var(--teal);margin-top:4px">● Excellent</div>':
-          pct>=75?'<div style="font-size:12px;color:var(--marigold);margin-top:4px">● Good</div>':
-          '<div style="font-size:12px;color:var(--vermilion);margin-top:4px">● Needs improvement</div>')+
-        '</div></div>'+
-        '<div style="margin-top:14px;line-height:1.8">'+attDots+'</div>'+
-        '<div style="display:flex;gap:16px;margin-top:8px">'+
-        '<span style="font-size:12px;color:var(--slate);display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:var(--teal);display:inline-block"></span>Present</span>'+
-        '<span style="font-size:12px;color:var(--slate);display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:var(--vermilion);display:inline-block"></span>Absent</span>'+
-        '</div>')+
-    '</div>'+
-    '<div style="margin-top:20px">'+
-      card(eyebrow('Quiz Results — Test Scores')+quizSummary+quizTable)+
-    '</div>'+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Chapter completion')+'<div class="stack mt16">'+spine()+'</div>')+
-    '</div>'+
-  '</div>';
-}
-
-function awardsView(){
-  const u=state.user||{};
-  const uName=u.name||'You';
-  const uFirst=uName.split(' ')[0];
-  const uGrade=String(u.grade||'').replace(/[^0-9]/g,'')||'?';
-  const uSchool='Kongu Vidyalaya';
-  // Compute quiz score for points
-  const qzAnswers=state.qz?state.qz.answers:{};
-  const correct=Object.values(qzAnswers).filter(v=>v===true).length;
-  const totalQ=Object.keys(qzAnswers).length;
-  const points=correct*50;
-  // Leaderboard
-  const lboard=[
-    {r:1,n:'Nithya S.',c:uGrade+'-A',p:points+820},
-    {r:2,n:uName,c:uGrade+'-B',p:points,me:true},
-    {r:3,n:'Karthik V.',c:uGrade+'-B',p:Math.max(0,points-165)},
-    {r:4,n:'Divya M.',c:uGrade+'-C',p:Math.max(0,points-445)},
-    {r:5,n:'Imran S.',c:uGrade+'-A',p:Math.max(0,points-580)},
-  ];
-  const board=lboard.map(l=>'<div class="row" style="padding:12px '+(l.me?'10px':'0')+';'+(l.me?'background:var(--tealSoft);border-radius:10px;':'')+'">'+
-    '<span class="display" style="width:24px;font-size:18px;font-weight:800;color:'+(l.r<=3?'var(--marigold)':'var(--mute)')+'">'+l.r+'</span>'+
-    '<div style="flex:1"><div style="font-size:14px;font-weight:500">'+l.n+(l.me?' <span style="color:var(--teal)">· you</span>':'')+'</div>'+
-    '<div class="small">Class '+l.c+'</div></div><span class="mono" style="font-size:14px">'+l.p.toLocaleString('en-IN')+'</span></div>').join('');
-  const ptLabel=points>0?points.toLocaleString('en-IN')+' points · rank 2 in Grade '+uGrade:'Start quizzes to earn points';
-
-  // ── Certificate definitions: auto-selected from rank/assignments/quizzes/labs/attendance ──
-  const today=new Date();
-  const dateStr=today.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
-  const quizPct=totalQ>0?Math.round(correct/totalQ*100):0;
-  const assignScore=82; // placeholder from assignment data
-  const attendPct=94;   // placeholder from attendance data
-  const labsCompleted=6; // Lab Explorer badge: 6 experiments
-  const CERTS=[
-    {id:'rank',   label:'Academic Rank Certificate',    icon:'trophy',  color:'#B45309', bg:'#FDF1D9',
-     earned:points>=100, earnedNote:'Rank 2 · Grade '+uGrade,
-     detail:'Class rank based on cumulative quiz and assignment scores'},
-    {id:'assign', label:'Assignment Excellence',        icon:'clip',    color:'#0E7C6B', bg:'#E2F0EC',
-     earned:assignScore>=75, earnedNote:assignScore+'% average score',
-     detail:'Based on scores across all submitted assignments'},
-    {id:'quiz',   label:'Quiz Achiever Certificate',   icon:'star',    color:'#7C3AED', bg:'#EDE9FE',
-     earned:quizPct>=60||correct>=4, earnedNote:correct+' correct · '+quizPct+'% accuracy',
-     detail:'Awarded for quiz performance and consistency'},
-    {id:'lab',    label:'Lab Explorer Certificate',    icon:'flask',   color:'#0369A1', bg:'#E0F2FE',
-     earned:labsCompleted>=1, earnedNote:labsCompleted+' lab experiment'+(labsCompleted!==1?'s':'')+' completed',
-     detail:'Virtual lab experiments across Physics, Chemistry & Biology'},
-    {id:'attend', label:'Attendance Excellence',       icon:'cal',     color:'#15803D', bg:'#DCFCE7',
-     earned:attendPct>=90, earnedNote:attendPct+'% attendance this term',
-     detail:'Awarded for maintaining 90%+ attendance'},
-  ];
-  const earnedCount=CERTS.filter(c=>c.earned).length;
-  const dlBtn='<button onclick="downloadAllCerts()" style="background:var(--teal);color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;justify-content:center">'+
-    I.down(18)+' Download All Certificates ('+earnedCount+') — Single PDF</button>';
-
-  return card('<div class="between" style="flex-wrap:wrap"><div>'+eyebrow('Recognition')+
-      '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">'+ptLabel+'</h3>'+
-      '<p class="muted mt4">'+uFirst+', complete more quizzes to climb the leaderboard!</p></div>'+
-      '</div>','p24 rise')+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Grade '+uGrade+' leaderboard')+'<div class="divide mt12">'+board+'</div>')+
-      card(eyebrow('Download certificates')+'<p class="muted mt4" style="margin-bottom:16px">Certificates auto-generated from your rank, assignments, quizzes, lab experiments and attendance.</p>'+dlBtn)+
-    '</div>';
-}
-
-// ── All-in-one PDF Certificate Generator ──
-function downloadAllCerts(){
-  const u=state.user||{};
-  const uName=u.name||'Student';
-  const uGrade=String(u.grade||'').replace(/[^0-9]/g,'')||'?';
-  const school='Kongu Vidyalaya';
-  const today=new Date();
-  const dateStr=today.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
-  const qzAnswers=state.qz?state.qz.answers:{};
-  const correct=Object.values(qzAnswers).filter(v=>v===true).length;
-  const totalQ=Object.keys(qzAnswers).length;
-  const quizPct=totalQ>0?Math.round(correct/totalQ*100):0;
-  const assignScore=82, attendPct=94, labsCompleted=6, points=correct*50;
-  const ALL_CERTS=[
-    {id:'rank',  earned:points>=100, accent:'#B45309',
-     title:'Academic Rank Certificate',
-     line1:'is ranked 2nd in Grade '+uGrade,
-     line2:'based on cumulative quiz and assignment performance'},
-    {id:'assign',earned:assignScore>=75, accent:'#0E7C6B',
-     title:'Assignment Excellence',
-     line1:'has demonstrated excellence in assignments',
-     line2:'with an average score of 82% across all submissions'},
-    {id:'quiz',  earned:quizPct>=60||correct>=4, accent:'#7C3AED',
-     title:'Quiz Achiever Certificate',
-     line1:'has achieved outstanding quiz performance',
-     line2:correct+' correct answers · '+quizPct+'% accuracy'},
-    {id:'lab',   earned:labsCompleted>=1, accent:'#0369A1',
-     title:'Lab Explorer Certificate',
-     line1:'has successfully completed '+labsCompleted+' virtual lab experiments',
-     line2:'across Physics, Chemistry, and Biology'},
-    {id:'attend',earned:attendPct>=90, accent:'#15803D',
-     title:'Attendance Excellence',
-     line1:'has maintained '+attendPct+'% attendance this term',
-     line2:'demonstrating exceptional commitment to learning'},
-  ];
-  const earned=ALL_CERTS.filter(c=>c.earned);
-  if(!earned.length){alert('No certificates earned yet. Complete quizzes and assignments to earn certificates!');return;}
-
-  function certPage(c,idx,total){
-    const certNo='QE-'+c.id.toUpperCase()+'-'+today.getFullYear()+String(today.getMonth()+1).padStart(2,'0')+String(today.getDate()).padStart(2,'0');
-    const isLast=idx===total-1;
-    // Decorative SVG border pattern (interlocking diamond chain)
-    const borderSvg=`<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' style='position:absolute;inset:0;pointer-events:none'>
-      <rect x='14' y='14' width='calc(100% - 28px)' height='calc(100% - 28px)' rx='2' fill='none' stroke='#8B6914' stroke-width='2.5'/>
-      <rect x='20' y='20' width='calc(100% - 40px)' height='calc(100% - 40px)' rx='1' fill='none' stroke='#C9A227' stroke-width='1'/>
-      <rect x='24' y='24' width='calc(100% - 48px)' height='calc(100% - 48px)' rx='1' fill='none' stroke='#8B6914' stroke-width='0.5' stroke-dasharray='4 3'/>
-    </svg>`;
-    // Corner ornament (fleur-de-lis style using paths)
-    const cornerSvg=(flip)=>`<svg width='52' height='52' viewBox='0 0 52 52' fill='none' xmlns='http://www.w3.org/2000/svg' style='transform:${flip}'>
-      <path d='M4 4 L4 22 M4 4 L22 4' stroke='#8B6914' stroke-width='2.5' stroke-linecap='round'/>
-      <path d='M4 4 L12 12' stroke='#C9A227' stroke-width='1' stroke-linecap='round'/>
-      <circle cx='14' cy='14' r='3' fill='none' stroke='#8B6914' stroke-width='1.5'/>
-      <path d='M14 11 Q17 8 20 11 Q17 14 14 11Z' fill='#C9A227'/>
-      <path d='M11 14 Q8 17 11 20 Q14 17 11 14Z' fill='#C9A227'/>
-    </svg>`;
-    return `<div class="cert" style="page-break-after:${isLast?'avoid':'always'}">
-  <!-- background texture lines -->
-  <div class="bg-lines"></div>
-  <!-- border rings -->
-  <div class="ring ring1"></div>
-  <div class="ring ring2"></div>
-  <div class="ring ring3"></div>
-  <!-- corner ornaments -->
-  <div class="corner-orn tl">${cornerSvg('none')}</div>
-  <div class="corner-orn tr">${cornerSvg('scaleX(-1)')}</div>
-  <div class="corner-orn bl">${cornerSvg('scaleY(-1)')}</div>
-  <div class="corner-orn br">${cornerSvg('scale(-1)')}</div>
-  <!-- top band -->
-  <div class="top-band"><span class="band-text">${school.toUpperCase()}</span></div>
-  <!-- emblem -->
-  <div class="emblem">
-    <div class="emblem-ring">
-      <div class="emblem-inner">
-        <div class="emblem-q">QE</div>
-        <div class="emblem-sub">EDUCATION</div>
-      </div>
-    </div>
-  </div>
-  <!-- title area -->
-  <div class="cert-label">CERTIFICATE OF</div>
-  <div class="cert-title" style="color:${c.accent}">${c.title.toUpperCase()}</div>
-  <div class="ornament-rule"><span class="rule-left"></span><span class="rule-diamond">◆</span><span class="rule-right"></span></div>
-  <!-- body -->
-  <div class="presented-to">This certificate is proudly presented to</div>
-  <div class="student-name" style="color:${c.accent}">${uName}</div>
-  <div class="student-detail">Grade ${uGrade} &nbsp;·&nbsp; ${school}</div>
-  <div class="achievement-text">${uName} ${c.line1}</div>
-  <div class="achievement-sub">${c.line2}</div>
-  <!-- footer -->
-  <div class="cert-footer">
-    <div class="sig-col">
-      <div class="sig-image"></div>
-      <div class="sig-line"></div>
-      <div class="sig-name">S. Rajkumar</div>
-      <div class="sig-role">Class Teacher</div>
-    </div>
-    <div class="seal-col">
-      <div class="seal">
-        <div class="seal-inner">
-          <div class="seal-no">${certNo}</div>
-          <div class="seal-date">${dateStr}</div>
-        </div>
-      </div>
-      <div class="page-num">${idx+1} / ${total}</div>
-    </div>
-    <div class="sig-col">
-      <div class="sig-image"></div>
-      <div class="sig-line"></div>
-      <div class="sig-name">Dr. K. Meenakshi</div>
-      <div class="sig-role">Principal, ${school}</div>
-    </div>
-  </div>
-  <!-- bottom ribbon -->
-  <div class="bottom-ribbon">
-    <span class="ribbon-text">★ &nbsp; Excellence &nbsp;·&nbsp; Knowledge &nbsp;·&nbsp; Character &nbsp; ★</span>
-  </div>
-</div>`;
   }
 
-  const pages=earned.map((c,i)=>certPage(c,i,earned.length)).join('');
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>Certificates — ${uName}</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap');
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#d4cfc6;font-family:'Inter',sans-serif;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:40px}
-  @media print{body{background:#fff;padding:0;gap:0}@page{size:A4 landscape;margin:0}.print-btn{display:none}.cert{box-shadow:none!important}}
-  .print-btn{position:fixed;top:16px;right:16px;background:#1a472a;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.3);letter-spacing:.05em}
-  .print-btn:hover{background:#2d6a4f}
-
-  /* ── CERTIFICATE CARD ── */
-  .cert{
-    width:277mm;min-height:190mm;
-    background:#FBF7EE;
-    position:relative;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:44px 68px 36px;
-    text-align:center;
-    box-shadow:0 12px 40px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.15);
-    overflow:hidden;
+  async function signOut() {
+    try { await api('/api/logout', { method: 'POST' }); } catch (e) { /* still clear this browser */ }
+    clearSession();
+    show('home');
   }
 
-  /* subtle diagonal line texture */
-  .bg-lines{position:absolute;inset:0;pointer-events:none;
-    background-image:repeating-linear-gradient(45deg,rgba(139,105,20,.04) 0,rgba(139,105,20,.04) 1px,transparent 1px,transparent 12px);
+  // ---------- start ----------
+
+  if (hasSession()) {
+    openDashboard();
+  } else {
+    show('home');
   }
-
-  /* border rings */
-  .ring{position:absolute;pointer-events:none;border-style:solid;}
-  .ring1{inset:10px;border-width:3px;border-color:#8B6914;border-radius:2px;}
-  .ring2{inset:16px;border-width:0.75px;border-color:#C9A227;}
-  .ring3{inset:20px;border-width:0.5px;border-color:#8B6914;opacity:.4;border-style:dashed;border-dash-offset:4;}
-
-  /* corner ornaments */
-  .corner-orn{position:absolute;width:52px;height:52px;}
-  .tl{top:6px;left:6px}
-  .tr{top:6px;right:6px}
-  .bl{bottom:6px;left:6px}
-  .br{bottom:6px;right:6px}
-
-  /* top band */
-  .top-band{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap}
-  .band-text{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:.45em;color:#8B6914;text-transform:uppercase}
-
-  /* emblem */
-  .emblem{margin-bottom:8px;margin-top:8px}
-  .emblem-ring{width:66px;height:66px;border-radius:50%;border:2px solid #C9A227;display:flex;align-items:center;justify-content:center;margin:0 auto;background:radial-gradient(circle,#fffbf0 60%,#f5e8c0 100%);box-shadow:0 0 0 1px #8B6914,inset 0 0 0 3px rgba(201,162,39,.3)}
-  .emblem-inner{display:flex;flex-direction:column;align-items:center;gap:0}
-  .emblem-q{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#8B6914;line-height:1}
-  .emblem-sub{font-size:5px;letter-spacing:.2em;text-transform:uppercase;color:#8B6914;font-family:'Cinzel',serif;opacity:.8}
-
-  /* certificate title */
-  .cert-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:#8B6914;margin-bottom:4px}
-  .cert-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-bottom:10px}
-
-  /* ornament rule */
-  .ornament-rule{display:flex;align-items:center;gap:0;justify-content:center;margin-bottom:12px}
-  .rule-left,.rule-right{height:1px;width:80px;background:linear-gradient(to right,transparent,#C9A227)}
-  .rule-right{background:linear-gradient(to left,transparent,#C9A227)}
-  .rule-diamond{color:#C9A227;font-size:8px;margin:0 6px;line-height:1}
-
-  /* body text */
-  .presented-to{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:#6B5B30;margin-bottom:6px}
-  .student-name{font-family:'Cinzel',serif;font-size:34px;font-weight:700;letter-spacing:.04em;line-height:1.1;margin-bottom:6px;text-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .student-detail{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.25em;color:#8B6914;margin-bottom:14px;text-transform:uppercase}
-  .achievement-text{font-family:'Cormorant Garamond',serif;font-size:14px;color:#3D2E0A;font-weight:500;margin-bottom:3px}
-  .achievement-sub{font-family:'Cormorant Garamond',serif;font-size:12.5px;font-style:italic;color:#7A6540;margin-bottom:18px}
-
-  /* footer */
-  .cert-footer{display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding-top:14px;border-top:1px solid rgba(139,105,20,.3);margin-top:auto}
-  .sig-col{text-align:center;flex:1}
-  .sig-image{height:28px;margin-bottom:4px}
-  .sig-line{width:130px;height:1px;background:#3D2E0A;margin:0 auto 5px}
-  .sig-name{font-family:'Cinzel',serif;font-size:9.5px;font-weight:600;color:#3D2E0A;letter-spacing:.06em}
-  .sig-role{font-family:'Cormorant Garamond',serif;font-size:10px;font-style:italic;color:#8B6914;margin-top:2px}
-
-  .seal-col{text-align:center;flex:0 0 auto;padding:0 20px}
-  .seal{width:76px;height:76px;border-radius:50%;border:2px solid #C9A227;background:radial-gradient(circle,#fffbf0,#f0e0a0);box-shadow:0 0 0 1px #8B6914,0 2px 8px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
-  .seal-inner{padding:6px;text-align:center}
-  .seal-no{font-size:6.5px;font-family:'Courier New',monospace;color:#6B5B30;letter-spacing:.06em;word-break:break-all;line-height:1.4}
-  .seal-date{font-family:'Cinzel',serif;font-size:7px;color:#8B6914;letter-spacing:.05em;margin-top:3px;font-weight:600}
-  .page-num{font-family:'Cinzel',serif;font-size:7px;color:#8B6914;letter-spacing:.15em;margin-top:3px}
-
-  /* bottom ribbon */
-  .bottom-ribbon{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap}
-  .ribbon-text{font-family:'Cormorant Garamond',serif;font-size:9.5px;font-style:italic;letter-spacing:.18em;color:#8B6914;opacity:.85}
-</style></head><body>
-<button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
-${pages}
-</body></html>`;
-  // Use Blob + anchor to avoid popup-blocker (works inside iframes)
-  try{
-    const blob=new Blob([html],{type:'text/html'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url; a.target='_blank'; a.rel='noopener';
-    a.download='Certificates-'+uName.replace(/\s+/g,'_')+'.html';
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  }catch(e){
-    // fallback: open in new tab
-    const w=window.open('','_blank');
-    if(w){w.document.write(html);w.document.close();}
-  }
-}
-
-/* ─────────── Quiz view ─────────── */
-function saveQz(){try{localStorage.setItem('qe_qz',JSON.stringify(state.qz));}catch(e){}}
-function quizView(){
-  const t=T(), qz=state.qz;
-  if(!qz.grade){
-    const m=String((state.user&&state.user.grade)||'8').match(/\d+/);
-    qz.grade=m?String(parseInt(m[0])):'8'; saveQz();
-  }
-  const gradeData=(window.QUIZZES||{})[qz.grade]||{};
-  const subjects=Object.keys(gradeData);
-  /* Subject picker */
-  if(!qz.subject||!qz.active){
-    const subjCards=subjects.map(s=>{
-      const qs=gradeData[s], prefix=qz.grade+'|'+s+'|';
-      const attempted=Object.keys(qz.answers).filter(k=>k.startsWith(prefix)).length;
-      const cCount=Object.entries(qz.answers).filter(([k,v])=>k.startsWith(prefix)&&v===true).length;
-      const done=attempted>=10;
-      const pct=done?Math.round(cCount/10*100):null;
-      return card(
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">'+
-        '<span style="font-size:15px;font-weight:600">'+s+'</span>'+
-        (done?'<span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:'+(pct>=60?'var(--tealSoft)':'var(--redSoft)')+';color:'+(pct>=60?'var(--teal)':'var(--vermilion)')+'">'+pct+'%</span>':
-          (attempted>0?'<span style="font-size:12px;color:var(--slate)">'+attempted+'/10</span>':'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--canvas);color:var(--slate)">Not started</span>'))+
-        '</div>'+
-        '<div style="font-size:12px;color:var(--slate);margin-bottom:10px">'+qs.book+' · 10 questions</div>'+
-        '<div style="display:flex;gap:5px;margin-bottom:12px">'+
-          ['Easy','Medium','Hard'].map(l=>{const n=qs.questions.filter(q=>q.level===l).length;
-            return n?'<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--canvas);color:var(--slate)">'+l+': '+n+'</span>':''}).join('')+
-        '</div>'+
-        '<button onclick="qzStart(\''+s+'\')" style="width:100%;padding:10px;border-radius:10px;font-size:13px;font-weight:600;background:var(--teal);color:#fff">'+
-        (done?t.retake+' Quiz':attempted>0?'Continue ('+attempted+'/10)':t.startQuiz)+'</button>'
-      );
-    }).join('');
-    return card(eyebrow('Quiz · Grade '+qz.grade,true)+
-      '<h2 class="display" style="font-size:22px;font-weight:800;margin-top:4px">Choose a Subject</h2>'+
-      '<p class="muted" style="margin-top:4px">10 MCQs · auto-graded with explanations</p>','p24 rise')+
-      (subjects.length?'<div class="cards4 mt20">'+subjCards+'</div>':
-        '<div style="text-align:center;padding:48px;color:var(--slate)">'+I.bolt(32)+'<p style="margin-top:12px">Loading quizzes…</p></div>');
-  }
-  /* Active quiz */
-  const qs=(gradeData[qz.subject]||{}).questions||[];
-  const book=(gradeData[qz.subject]||{}).book||'';
-  const qi=qz.i, q=qs[qi];
-  if(!q){qz.active=false;saveQz();return quizView();}
-  const key=qz.grade+'|'+qz.subject+'|'+qi;
-  const answered=qz.answers[key], hasAnswered=answered!==undefined, isCorrect=answered===true;
-  const opts=['a','b','c','d'], letters=['A','B','C','D'];
-  const prefix=qz.grade+'|'+qz.subject+'|';
-  const correctSoFar=Object.entries(qz.answers).filter(([k,v])=>k.startsWith(prefix)&&v===true).length;
-  const attemptedSoFar=Object.keys(qz.answers).filter(k=>k.startsWith(prefix)).length;
-  const levelCol={'Easy':'var(--teal)','Medium':'var(--marigold)','Hard':'var(--vermilion)'}[q.level]||'var(--slate)';
-  const optHTML=opts.map((o,n)=>{
-    const isCorrectOpt=(q.ans===letters[n]);
-    let bg='var(--card)',border='var(--line)',col='var(--ink)',badge='var(--canvas)',badgeC='var(--slate)';
-    if(hasAnswered){
-      if(isCorrectOpt){bg='var(--tealSoft)';border='var(--teal)';col='var(--teal)';badge='var(--teal)';badgeC='#fff';}
-      else if(qz.picked===n){bg='var(--redSoft)';border='var(--vermilion)';col='var(--vermilion)';}
-    } else if(qz.picked===n){bg='var(--tealSoft)';border='var(--teal)';col='var(--teal)';badge='var(--teal)';badgeC='#fff';}
-    return '<button onclick="'+(hasAnswered?'':'qzPick('+n+')')+'" '+
-      'style="display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid '+border+';background:'+bg+';cursor:'+(hasAnswered?'default':'pointer')+';text-align:left;margin-bottom:8px">'+
-      '<span style="width:28px;height:28px;border-radius:8px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:'+badge+';color:'+badgeC+'">'+letters[n]+'</span>'+
-      '<span style="font-size:14px;color:'+col+'">'+q[o]+'</span>'+
-      (hasAnswered&&isCorrectOpt?'<span style="margin-left:auto">✓</span>':'')+'</button>';
-  }).join('');
-  const expHTML=hasAnswered?
-    '<div style="margin-top:12px;padding:14px 16px;border-radius:10px;background:'+(isCorrect?'var(--tealSoft)':'var(--redSoft)')+';border-left:3px solid '+(isCorrect?'var(--teal)':'var(--vermilion)')+'">'+
-    '<div style="font-size:13px;font-weight:700;color:'+(isCorrect?'var(--teal)':'var(--vermilion)')+';">'+(isCorrect?'✓ Correct!':'✗ Incorrect — correct answer is '+q.ans)+'</div>'+
-    '<div style="font-size:13px;color:var(--ink);margin-top:6px;line-height:1.6">'+q.exp+'</div></div>':'';
-  const isLast=(qi===qs.length-1);
-  return card(
-    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">'+
-    '<button onclick="qzBack()" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;background:var(--canvas);color:var(--slate)">← Subjects</button>'+
-    '<div style="flex:1"><div class="eyebrow">'+qz.subject+' · '+book+'</div>'+
-    '<h3 class="display" style="font-size:17px;font-weight:800">Grade '+qz.grade+' Quiz</h3></div>'+
-    '<span style="font-size:12px;color:var(--slate)">'+correctSoFar+'/'+attemptedSoFar+' correct</span></div>'+
-    '<div style="height:6px;background:var(--canvas);border-radius:4px;margin-bottom:20px;overflow:hidden">'+
-      '<div style="height:100%;width:'+(Math.round((Math.max(qi,attemptedSoFar)/qs.length)*100))+'%;background:var(--teal);border-radius:4px;transition:width .3s"></div></div>'+
-    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">'+
-      '<span style="font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 9px">Q'+(qi+1)+'/'+qs.length+'</span>'+
-      '<span style="font-size:11px;font-weight:600;color:'+levelCol+';background:'+levelCol+'22;border-radius:20px;padding:2px 8px">'+q.level+'</span>'+
-      '<span class="small" style="flex:1">'+q.topic+'</span></div>'+
-    '<p style="font-size:15px;line-height:1.65;font-weight:500;margin-bottom:16px">'+q.q.replace(/\n/g,'<br>')+'</p>'+
-    optHTML+expHTML+
-    '<div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end">'+
-    (!hasAnswered?
-      '<button onclick="qzCheck()" style="padding:10px 28px;border-radius:10px;font-size:14px;font-weight:600;background:var(--teal);color:#fff;opacity:'+(qz.picked===null?'.4':'1')+'">'+t.checkQ+'</button>':
-      (!isLast?
-        '<button onclick="qzNext()" style="padding:10px 28px;border-radius:10px;font-size:14px;font-weight:600;background:var(--teal);color:#fff">'+t.nextQ+' →</button>':
-        '<button onclick="qzFinish()" style="padding:10px 28px;border-radius:10px;font-size:14px;font-weight:600;background:var(--marigold);color:var(--ink)">'+t.finish+' 🎉</button>'))+
-    '</div>','p24 rise');
-}
-function qzStart(s){
-  const qz=state.qz;
-  const questions=(((window.QUIZZES||{})[qz.grade]||{})[s]||{}).questions||[];
-  // If all 10 answered → retake (clear answers for this subject)
-  const prefix=qz.grade+'|'+s+'|';
-  const attempted=Object.keys(qz.answers).filter(k=>k.startsWith(prefix)).length;
-  if(attempted>=questions.length){
-    Object.keys(qz.answers).forEach(k=>{if(k.startsWith(prefix))delete qz.answers[k];});
-  }
-  // Find first unanswered
-  let startI=0;
-  for(let i=0;i<questions.length;i++){if(qz.answers[prefix+i]===undefined){startI=i;break;}}
-  qz.subject=s; qz.active=true; qz.i=startI; qz.picked=null;
-  saveQz(); render(); window.scrollTo(0,0);
-}
-function qzBack(){state.qz.active=false;state.qz.picked=null;saveQz();render();window.scrollTo(0,0);}
-function qzPick(n){if(state.qz.answers[state.qz.grade+'|'+state.qz.subject+'|'+state.qz.i]!==undefined)return;state.qz.picked=n;render();}
-function qzCheck(){
-  const qz=state.qz;
-  if(qz.picked===null)return;
-  const question=(((window.QUIZZES||{})[qz.grade]||{})[qz.subject]||{questions:[]}).questions[qz.i];
-  if(!question)return;
-  qz.answers[qz.grade+'|'+qz.subject+'|'+qz.i]=(question.ans===['A','B','C','D'][qz.picked]);
-  saveQz(); render();
-}
-function qzNext(){state.qz.picked=null;state.qz.i++;saveQz();render();window.scrollTo(0,0);}
-function qzFinish(){
-  const qz=state.qz;
-  if(qz.picked!==null&&qz.answers[qz.grade+'|'+qz.subject+'|'+qz.i]===undefined){
-    const question=(((window.QUIZZES||{})[qz.grade]||{})[qz.subject]||{questions:[]}).questions[qz.i];
-    if(question) qz.answers[qz.grade+'|'+qz.subject+'|'+qz.i]=(question.ans===['A','B','C','D'][qz.picked]);
-  }
-  qz.active=false; qz.subject=null; qz.picked=null;
-  saveQz(); render(); window.scrollTo(0,0);
-}
-
-/* ─────────── shell ─────────── */
-function navHTML(){
-  const t=T();
-  const items=[["home",t.home,"grid"],["learn",t.learn,"book"],["live",t.live,"radio"],
-    ["assess",t.assess,"clip"],["quiz",t.quiz,"bolt"],["progress",t.progress,"trend"],["awards",t.awards,"medal"],["lab",t.lab,"flask"],["robotics","Robotics Lab","robot"]];
-  return '<div class="nav">'+items.map(n=>'<button class="'+(state.view===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')">'+
-    I[n[2]](18)+'<span>'+n[1]+'</span></button>').join('')+'</div>';
-}
-function title(){
-  const t=T(), map={home:t.home,learn:t.learn,live:t.live,assess:t.assess,quiz:t.quiz,progress:t.progress,awards:t.awards,lab:t.lab,robotics:"Robotics Lab"};
-  return state.view==="home" ? t.greet+", "+ME().who.split(" ")[0] : map[state.view];
-}
-function bodyHTML(){
-  if(state.view==="home") return {student:studentHome,parent:parentHome,teacher:teacherHome,admin:adminHome}[state.role]();
-  return {learn:learnView,live:liveView,assess:assessView,quiz:quizView,progress:progressView,awards:awardsView,lab:labView,robotics:roboticsView}[state.view]();
-}
-/* ─────────── auth screens ─────────── */
-function authScreen(){
-  const s=state.auth, err=s.error?'<div class="auth-error">'+s.error+'</div>':'';
-  const isSign = s.screen==='signin';
-  return '<div class="auth-bg">'+
-    '<div class="auth-box">'+
-      '<div class="auth-brand">'+I.cap(28)+'<div><div class="auth-brand-name">Quality Education</div><div class="auth-brand-sub">EDTECH PLATFORM</div></div></div>'+
-      '<h2 class="auth-title">'+(isSign?'Welcome back':'Create your account')+'</h2>'+
-      '<p class="auth-sub">'+(isSign?'Sign in to continue learning':'Join thousands of students learning every day')+'</p>'+
-      err+
-      '<form class="auth-form" onsubmit="'+(isSign?'doSignIn':'doSignUp')+'(event)">'+
-        (!isSign?'<div class="auth-field"><label>Full Name</label><input id="f_name" type="text" placeholder="e.g. Aarthi Ramesh" required autocomplete="name"/></div>':'')+
-        '<div class="auth-field"><label>Email Address</label><input id="f_email" type="email" placeholder="you@example.com" required autocomplete="email"/></div>'+
-        '<div class="auth-field"><label>Password</label><input id="f_pass" type="password" placeholder="At least 6 characters" required autocomplete="'+(isSign?'current-password':'new-password')+'"/></div>'+
-        (!isSign?'<div class="auth-row">'+
-          '<div class="auth-field"><label>Grade</label><select id="f_grade" required><option value="">Select grade</option>'+
-            ['1','2','3','4','5','6','7','8','9','10','11','12'].map(g=>'<option value="Grade '+g+'">Grade '+g+'</option>').join('')+
-          '</select></div>'+
-          '<div class="auth-field"><label>Age</label><input id="f_age" type="number" placeholder="e.g. 14" min="5" max="25" required/></div>'+
-        '</div>':'')+
-        '<button type="submit" class="auth-btn">'+(s.loading?'<span class="auth-spinner"></span> Please wait…':(isSign?'Sign In →':'Create Account →'))+'</button>'+
-      '</form>'+
-      '<p class="auth-switch">'+(isSign?'New here? <a href="#" onclick="switchAuth(\'signup\')">Create an account</a>':'Already have an account? <a href="#" onclick="switchAuth(\'signin\')">Sign in</a>')+'</p>'+
-    '</div>'+
-  '</div>';
-}
-
-function render(){
-  // Show auth screen if not logged in
-  if(!state.user){
-    document.getElementById('app').innerHTML = authScreen();
-    return;
-  }
-
-  const t=T(), me=ME();
-  const u=state.user;
-
-  document.getElementById('app').innerHTML =
-  '<div class="shell">'+
-    '<aside class="side"><div class="brand"><div class="brand-mark">'+I.cap(18)+'</div>'+
-      '<div><h1>Quality Education</h1><p>EDTECH PLATFORM</p></div></div>'+
-      navHTML()+
-      '<div class="whoami">'+
-        '<div class="auth-avatar">'+u.name.charAt(0).toUpperCase()+'</div>'+
-        '<div class="n">'+u.name+'</div>'+
-        '<div class="m">'+u.grade+' · Age '+u.age+'</div>'+
-        '<div class="m" style="margin-top:2px;font-size:10px;word-break:break-all">'+u.email+'</div>'+
-        '<button onclick="doSignOut()" style="margin-top:10px;color:#9FB3BD;font-size:11px;font-family:var(--mono);letter-spacing:.05em;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;width:100%;text-align:center">Sign out</button>'+
-      '</div></aside>'+
-    '<div class="main">'+
-      '<header class="top"><div class="toprow">'+
-        '<button class="iconbtn burger" onclick="toggleNav()">'+(state.navOpen?I.close(18):I.menu(18))+'</button>'+
-        '<div class="search">'+I.search(16)+'<input placeholder="'+t.search+'" /></div>'+
-        '<div class="notifwrap">'+
-          '<button class="iconbtn" onclick="toggleNotif()">'+I.bell(16)+(state.notifOpen?'':'<span class="dot"></span>')+'</button>'+
-          (state.notifOpen?'<div class="notifpanel">'+
-            '<div class="between" style="margin-bottom:8px"><span class="eyebrow">Notifications</span></div>'+
-            '<div class="notifitem"><div class="ic">'+I.bell(15)+'</div><div><div style="font-size:13px;font-weight:600">Unit test reminder</div>'+
-              '<div class="small muted mt4">Your Mathematics unit test starts at 2:00 pm today.</div></div></div>'+
-          '</div>':'')+
-        '</div>'+
-      '</div>'+
-      '<div class="mobnav'+(state.navOpen?' open':'')+'">'+navHTML()+'</div>'+
-      '</header>'+
-      '<main><div class="pagehead">'+eyebrow(me.label+' workspace')+
-        '<h2>'+t.greet+', '+u.name.split(' ')[0]+'</h2></div>'+bodyHTML()+
-        '<footer class="legal">'+
-        [["shield","Role-based access"],["globe","3 languages enabled"],["check","Works offline on mobile"]]
-          .map(f=>'<div class="row" style="gap:6px;color:var(--mute)">'+I[f[0]](14)+'<span class="mono" style="font-size:11px">'+f[1]+'</span></div>').join('')+
-        '</footer></main>'+
-    '</div>'+
-  '</div>';
-}
-
-/* ─────────── auth actions ─────────── */
-function switchAuth(screen){state.auth={screen,error:'',loading:false};render();}
-
-/* ───── Server accounts (replaces doSignIn and doSignUp) ─────
-   Paste this over the old doSignIn and doSignUp functions in index.html.
-   Accounts are stored in the Azure SQL database through the API. */
-
-const API_BASE = 'https://nobarriered-aag8c9hbduehh7gt.southindia-01.azurewebsites.net';
-
-async function apiPost(path, data){
-  const r = await fetch(API_BASE + path, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(data)
-  });
-  const j = await r.json().catch(() => ({}));
-  if(!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
-  return j;
-}
-
-function saveSession(userData, sessionId){
-  localStorage.setItem('qe_token', 'srv-' + sessionId);
-  localStorage.setItem('qe_user', JSON.stringify(userData));
-  state.user = userData;
-  const gm = String(userData.grade || '').match(/\d+/);
-  state.libGrade = gm ? parseInt(gm[0]) || 8 : 8;
-  state.auth = {screen: 'app', error: '', loading: false};
-  render();
-}
-
-async function doSignIn(e){
-  e.preventDefault();
-  const email = document.getElementById('f_email').value.trim().toLowerCase();
-  const password = document.getElementById('f_pass').value;
-  state.auth.error = ''; state.auth.loading = true; render();
-  try {
-    const j = await apiPost('/api/login', {email, password});
-    saveSession(j.student, j.sessionId);
-  } catch(err){
-    state.auth.error = err.message;
-    state.auth.loading = false;
-    render();
-  }
-}
-
-async function doSignUp(e){
-  e.preventDefault();
-  const name = document.getElementById('f_name').value.trim();
-  const email = document.getElementById('f_email').value.trim().toLowerCase();
-  const password = document.getElementById('f_pass').value;
-  const grade = document.getElementById('f_grade').value;
-  const age = document.getElementById('f_age').value;
-  if(password.length < 6){
-    state.auth.error = 'Password must be at least 6 characters.'; render(); return;
-  }
-  state.auth.error = ''; state.auth.loading = true; render();
-  try {
-    await apiPost('/api/register', {name, email, password, grade, age: Number(age)});
-    const j = await apiPost('/api/login', {email, password});
-    saveSession(j.student, j.sessionId);
-  } catch(err){
-    state.auth.error = err.message;
-    state.auth.loading = false;
-    render();
-  }
-}
-
-function doSignOut(){
-  qeLog('signout',state.user);
-  localStorage.removeItem('qe_token');
-  localStorage.removeItem('qe_user');
-  state.user = null;
-  state.auth = {screen:'signin',error:'',loading:false};
-  render();
-}
-
-/* ─────────── actions ─────────── */
-function go(v){state.view=v;state.navOpen=false;state.labOpen=null;render();window.scrollTo(0,0);}
-function setRole(r){state.role=r;state.view="home";render();}
-function setLang(l){state.lang=l;render();}
-function setFilter(f){state.filter=f;render();}
-function toggleNav(){state.navOpen=!state.navOpen;render();}
-function toggleLib(){state.libOpen=!state.libOpen;render();}
-function toggleNotif(){state.notifOpen=!state.notifOpen;render();}
-function setLibGrade(g){state.libGrade=g;render();}
-function pick(n){if(state.quiz.answers.length===state.quiz.i+1)return;state.quiz.picked=n;render();}
-function checkQ(){const q=state.quiz;if(q.picked===null)return;q.answers.push(q.picked===QUIZ[q.i].a);render();}
-function nextQ(){const q=state.quiz;q.picked=null;if(q.i+1<QUIZ.length)q.i++;else q.done=true;render();}
-function resetQuiz(){state.quiz={i:0,picked:null,answers:[],done:false};render();}
-/* ── Assignment helpers ── */
-/* ── Progress report helpers ── */
-function prRange(r){if(!state.pr)state.pr={range:'week',customFrom:'',customTo:''};state.pr.range=r;render();}
-function prFrom(v){state.pr.customFrom=v;render();}
-function prTo(v){state.pr.customTo=v;render();}
-/* ── Assignment helpers ── */
-function asSub(s,idx){if(!state.assign)state.assign={grade:null,subject:null,showAnswers:false,submitted:{}};state.assign.subject=s;state.assign.showAnswers=false;render();window.scrollTo(0,0);}
-function asGrade(g){if(!state.assign)state.assign={grade:null,subject:null,showAnswers:false,submitted:{}};state.assign.grade=String(g);state.assign.subject=null;render();}
-function asToggleAns(){state.assign.showAnswers=!state.assign.showAnswers;render();}
-
-render();
 </script>
 </body>
 </html>

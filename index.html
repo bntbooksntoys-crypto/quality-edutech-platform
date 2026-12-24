@@ -1476,23 +1476,15 @@ async function sha256(str){
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 /* Tell the school server who signed in. Only runs on the local server (private network address). */
-function qeLog(event,u){
-  try{
-    const d={event:event,name:(u&&u.name)||'',email:(u&&u.email)||'',grade:(u&&u.grade)||'',age:(u&&u.age)||''};
-    /* school server on the local network */
-    if(/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))
-      fetch('/api/log',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(d)}).catch(function(){});
-    /* instant Google Chat message for each login and sign-up (set in report-config.js) */
-    if((event==='signin'||event==='signup')&&d.email&&window.QE_REPORT_URL&&/^https:\/\/script\.google\.com\//.test(window.QE_REPORT_URL))
-      fetch(window.QE_REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,body:JSON.stringify(Object.assign({key:window.QE_REPORT_KEY||''},d))}).catch(function(){});
-  }catch(e){}
-}
+/* Student activity is no longer sent to any outside service. */
+function qeLog(){}
 function getUsers(){ try{return JSON.parse(localStorage.getItem('qe_users')||'[]');}catch(e){return [];} }
 function saveUsers(u){ localStorage.setItem('qe_users', JSON.stringify(u)); }
 
 /* The address page was removed: clear any address saved on this device by older versions. */
 (function(){try{
   const u=JSON.parse(localStorage.getItem('qe_user')||'null');
+  if(u&&'age' in u){delete u.age;localStorage.setItem('qe_user',JSON.stringify(u));}
   if(u&&('address' in u||'needAddress' in u)){delete u.address;delete u.needAddress;localStorage.setItem('qe_user',JSON.stringify(u));}
   const us=JSON.parse(localStorage.getItem('qe_users')||'[]');
   if(Array.isArray(us)&&us.some(x=>x&&x.address)){us.forEach(x=>{if(x)delete x.address;});localStorage.setItem('qe_users',JSON.stringify(us));}
@@ -5119,179 +5111,68 @@ function prDateRange(){
   return {from,to};
 }
 
-function progressView(){return trendHTML()+progressViewBase();}
-function progressViewBase(){
-  const pr=state.pr;
-  const {from,to}=prDateRange();
-  const days=prAttDays(from,to);
-  const present=days.filter(d=>d.present).length;
-  const total=days.length;
-  const pct=total?Math.round(present/total*100):0;
-
-  // Quiz results from state.qz (new quiz system)
-  const qzAnswers=state.qz?state.qz.answers:{};
-  const allEntries=Object.entries(qzAnswers);
-  const totalAttempted=allEntries.length;
-  const totalCorrect=allEntries.filter(([,v])=>v===true).length;
-  const totalWrong=allEntries.filter(([,v])=>v===false).length;
-  const quizDone=totalAttempted>0;
-
-  // Study hours — derive from WEEK data (convert minutes→hours)
-  const totalMins=WEEK.reduce((s,d)=>s+d.v,0);
-  const studyHours=(totalMins/60).toFixed(1);
-  const dailyAvg=(totalMins/WEEK.length/60).toFixed(1);
-
-  // Date filter bar
-  const ranges=[['week','This Week'],['month','This Month'],['year','This Year'],['custom','Custom']];
-  const filterBar='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center">'+
-    ranges.map(([k,l])=>'<button onclick="prRange(\''+k+'\')" style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid '+(pr.range===k?'var(--teal)':'var(--line)')+';background:'+(pr.range===k?'var(--teal)':'var(--card)')+';color:'+(pr.range===k?'#fff':'var(--ink)')+'">'+l+'</button>').join('')+
-    (pr.range==='custom'?
-      '<input type="date" value="'+pr.customFrom+'" onchange="prFrom(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);background:var(--card)">'+
-      '<span style="color:var(--slate);font-size:13px">to</span>'+
-      '<input type="date" value="'+pr.customTo+'" onchange="prTo(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink);background:var(--card)">':'')+
-    '</div>';
-
-  // Attendance dot calendar
-  const attDots=days.map(d=>{
-    const label=d.date.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-    return '<span title="'+label+(d.present?' · Present':' · Absent')+'" style="display:inline-block;width:10px;height:10px;border-radius:3px;margin:2px;background:'+(d.present?'var(--teal)':'var(--vermilion)')+'"></span>';
-  }).join('');
-
-  // Quiz results table — group by grade|subject from qz.answers keys
-  const subjectRows={};
-  allEntries.forEach(([k,v])=>{
-    // key format: "grade|subject|questionIndex"
-    const parts=k.split('|');
-    if(parts.length<3)return;
-    const subj=parts[1];
-    if(!subjectRows[subj])subjectRows[subj]={correct:0,wrong:0,total:0};
-    subjectRows[subj].total++;
-    if(v===true)subjectRows[subj].correct++;
-    else subjectRows[subj].wrong++;
-  });
-
-  const quizTable=quizDone
-    ? '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px">'+
-      '<thead><tr style="border-bottom:2px solid var(--line)">'+
-      '<th style="text-align:left;padding:8px 0;color:var(--slate);font-weight:600">Subject</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--teal);font-weight:600">Correct</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--vermilion);font-weight:600">Wrong</th>'+
-      '<th style="text-align:center;padding:8px;color:var(--slate);font-weight:600">Total</th>'+
-      '<th style="text-align:right;padding:8px 0;color:var(--ink);font-weight:600">Score</th>'+
-      '</tr></thead><tbody>'+
-      Object.entries(subjectRows).map(([s,r])=>{
-        const pctS=Math.round(r.correct/r.total*100);
-        return '<tr style="border-bottom:1px solid var(--line)">'+
-          '<td style="padding:10px 0;font-weight:500">'+s+'</td>'+
-          '<td style="text-align:center;color:var(--teal);font-weight:600">'+r.correct+'</td>'+
-          '<td style="text-align:center;color:var(--vermilion);font-weight:600">'+r.wrong+'</td>'+
-          '<td style="text-align:center;color:var(--slate)">'+r.total+'</td>'+
-          '<td style="text-align:right"><span style="font-weight:700;color:'+(pctS>=60?'var(--teal)':'var(--vermilion)')+'">'+pctS+'%</span></td></tr>';
-      }).join('')+'</tbody></table>'
-    : '<div style="text-align:center;padding:24px 0;color:var(--slate)">'+
-      '<p style="font-size:14px">No quiz results yet.</p>'+
-      '<button onclick="go(\'quiz\')" style="margin-top:12px;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;background:var(--teal);color:#fff">Take a Quiz</button></div>';
-
-  // Overall quiz summary bar
-  const quizSummary=quizDone?'<div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap">'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--tealSoft);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--teal)">'+totalCorrect+'</div><div style="font-size:11px;color:var(--teal);font-weight:600;text-transform:uppercase">Correct</div></div>'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--redSoft);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--vermilion)">'+totalWrong+'</div><div style="font-size:11px;color:var(--vermilion);font-weight:600;text-transform:uppercase">Wrong</div></div>'+
-    '<div style="flex:1;min-width:80px;text-align:center;background:var(--canvas);border-radius:10px;padding:12px">'+
-      '<div style="font-size:22px;font-weight:700;color:var(--slate)">'+totalAttempted+'</div><div style="font-size:11px;color:var(--slate);font-weight:600;text-transform:uppercase">Attempted</div></div>'+
-    '</div>':'';
-
-  return '<div>'+filterBar+
-    '<div class="grid g3">'+
-      card(eyebrow('Learning hours this week')+
-        '<div style="margin-top:8px;display:flex;align-items:baseline;gap:6px"><span style="font-size:32px;font-weight:800;color:var(--ink)">'+studyHours+'</span><span style="font-size:14px;color:var(--slate)">hrs · '+dailyAvg+' avg/day</span></div>'+
-        '<div class="mt12">'+areaChart(WEEK.map(d=>({...d,v:+(d.v/60).toFixed(1)})))+'</div>')+
-      card(eyebrow('Attendance')+
-        '<div style="display:flex;align-items:center;gap:16px;margin-top:12px">'+
-        ring(pct,80,'present')+
-        '<div><div style="font-size:24px;font-weight:700">'+present+'/'+total+'</div>'+
-        '<div class="small">days attended</div>'+
-        (pct>=90?'<div style="font-size:12px;color:var(--teal);margin-top:4px">● Excellent</div>':
-          pct>=75?'<div style="font-size:12px;color:var(--marigold);margin-top:4px">● Good</div>':
-          '<div style="font-size:12px;color:var(--vermilion);margin-top:4px">● Needs improvement</div>')+
-        '</div></div>'+
-        '<div style="margin-top:14px;line-height:1.8">'+attDots+'</div>'+
-        '<div style="display:flex;gap:16px;margin-top:8px">'+
-        '<span style="font-size:12px;color:var(--slate);display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:var(--teal);display:inline-block"></span>Present</span>'+
-        '<span style="font-size:12px;color:var(--slate);display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:3px;background:var(--vermilion);display:inline-block"></span>Absent</span>'+
-        '</div>')+
-    '</div>'+
-    '<div style="margin-top:20px">'+
-      card(eyebrow('Quiz Results — Test Scores')+quizSummary+quizTable)+
-    '</div>'+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Chapter completion')+'<div class="stack mt16">'+spine()+'</div>')+
-    '</div>'+
-  '</div>';
+/* ── real figures for reports: only what this student has actually done ── */
+function realStats(){
+  const qzA=state.qz?state.qz.answers:{};
+  const entries=Object.entries(qzA);
+  const quizCorrect=entries.filter(([,v])=>v===true).length;
+  const quizTotal=entries.length;
+  const grade=String((state.user&&state.user.grade)||'').replace(/\D/g,'');
+  const subjects=Object.keys(((window.ASSIGNMENTS||{})[grade])||{});
+  const submitted=(state.assign&&state.assign.submitted)||{};
+  const results=(state.assign&&state.assign.result)||{};
+  const done=subjects.filter(s=>submitted[grade+'|'+s]);
+  let got=0,tot=0;
+  done.forEach(s=>{const r=results[grade+'|'+s]; if(r){got+=r.got;tot+=r.tot;}});
+  const email=String((state.user&&state.user.email)||'').toLowerCase();
+  const f=qtLoad().f, days={};
+  Object.keys(f).forEach(k=>{const i=k.indexOf('|'); if(k.slice(0,i)!==email) return;
+    days[k.slice(i+1)]=Object.values(f[k]).reduce((a,b)=>a+b,0);});
+  return {quizCorrect,quizTotal,quizPct:quizTotal?Math.round(quizCorrect/quizTotal*100):0,
+    subjects,done,assignDone:done.length,assignTotal:subjects.length,
+    assignAvg:tot?Math.round(got/tot*100):null,days,grade};
+}
+function progressView(){
+  const R=realStats();
+  const last7=[...Array(7)].map((_,i)=>{const ts=Date.now()-(6-i)*86400000;
+    return {label:new Date(ts).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}),secs:R.days[qtDay(ts)]||0};});
+  const totalSecs=last7.reduce((s,d)=>s+d.secs,0);
+  const rows=last7.map(d=>'<tr><td style="padding:8px 0">'+d.label+'</td><td style="text-align:right;padding:8px 0">'+
+    (d.secs?(Math.round(d.secs/6)/10)+' min':'—')+'</td></tr>').join('');
+  const studyCard=card(eyebrow('Study time, last 7 days')+
+    '<div style="margin-top:8px"><span style="font-size:32px;font-weight:800">'+Math.round(totalSecs/60)+'</span><span style="font-size:14px;color:var(--slate)"> minutes on this device</span></div>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:12px">'+rows+'</table>');
+  const attendCard=card(eyebrow('Attendance')+'<p class="muted mt12">Attendance is not recorded in this app yet. Your school\'s register will appear here when it is connected.</p>');
+  const r0=(state.assign.result)||{};
+  const subRows=R.subjects.map(s=>{const done=R.done.includes(s); const r=r0[R.grade+'|'+s];
+    return '<div class="spine" style="margin-bottom:10px"><div class="lbl">'+s+'</div><div class="bar"><i style="width:'+(done?100:0)+'%"></i></div>'+
+      '<div class="small" style="width:120px;text-align:right">'+(done?(r?r.got+'/'+r.tot:'Submitted'):'Not submitted')+'</div></div>';}).join('')||
+    '<p class="muted">No assignments for your grade yet.</p>';
+  const assignCard=card(eyebrow('Assignments')+'<p class="muted mt4">'+R.assignDone+' of '+R.assignTotal+' submitted'+(R.assignAvg!==null?' · average '+R.assignAvg+'%':'')+'</p><div class="mt16">'+subRows+'</div>');
+  const quizCard=card(eyebrow('Quiz results')+(R.quizTotal
+    ? '<div style="display:flex;gap:16px;margin:12px 0;flex-wrap:wrap">'+
+      '<div style="flex:1;min-width:90px;text-align:center;background:var(--tealSoft);border-radius:10px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--teal)">'+R.quizCorrect+'</div><div style="font-size:11px;color:var(--teal)">CORRECT</div></div>'+
+      '<div style="flex:1;min-width:90px;text-align:center;background:var(--redSoft);border-radius:10px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--vermilion)">'+(R.quizTotal-R.quizCorrect)+'</div><div style="font-size:11px;color:var(--vermilion)">WRONG</div></div>'+
+      '<div style="flex:1;min-width:90px;text-align:center;background:var(--canvas);border-radius:10px;padding:12px"><div style="font-size:22px;font-weight:700">'+R.quizPct+'%</div><div style="font-size:11px;color:var(--slate)">ACCURACY</div></div></div>'
+    : '<div style="text-align:center;padding:24px 0;color:var(--slate)"><p style="font-size:14px">No quiz results yet.</p><button onclick="go(\'quiz\')" style="margin-top:12px;padding:8px 20px;border-radius:20px;font-size:13px;font-weight:600;background:var(--teal);color:#fff">Take a Quiz</button></div>'));
+  return '<div class="grid g2">'+studyCard+attendCard+'</div><div class="mt20">'+assignCard+'</div><div class="mt20">'+quizCard+'</div>';
 }
 
 function awardsView(){
-  const u=state.user||{};
-  const uName=u.name||'You';
-  const uFirst=uName.split(' ')[0];
-  const uGrade=String(u.grade||'').replace(/[^0-9]/g,'')||'?';
-  const uSchool='QE ASSISTANT';
-  // Compute quiz score for points
-  const qzAnswers=state.qz?state.qz.answers:{};
-  const correct=Object.values(qzAnswers).filter(v=>v===true).length;
-  const totalQ=Object.keys(qzAnswers).length;
-  const points=correct*50;
-  // Leaderboard
-  const lboard=[
-    {r:1,n:'Nithya S.',c:uGrade+'-A',p:points+820},
-    {r:2,n:uName,c:uGrade+'-B',p:points,me:true},
-    {r:3,n:'Karthik V.',c:uGrade+'-B',p:Math.max(0,points-165)},
-    {r:4,n:'Divya M.',c:uGrade+'-C',p:Math.max(0,points-445)},
-    {r:5,n:'Imran S.',c:uGrade+'-A',p:Math.max(0,points-580)},
-  ];
-  const board=lboard.map(l=>'<div class="row" style="padding:12px '+(l.me?'10px':'0')+';'+(l.me?'background:var(--tealSoft);border-radius:10px;':'')+'">'+
-    '<span class="display" style="width:24px;font-size:18px;font-weight:800;color:'+(l.r<=3?'var(--marigold)':'var(--mute)')+'">'+l.r+'</span>'+
-    '<div style="flex:1"><div style="font-size:14px;font-weight:500">'+l.n+(l.me?' <span style="color:var(--teal)">· you</span>':'')+'</div>'+
-    '<div class="small">Class '+l.c+'</div></div><span class="mono" style="font-size:14px">'+l.p.toLocaleString('en-IN')+'</span></div>').join('');
-  const ptLabel=points>0?points.toLocaleString('en-IN')+' points · rank 2 in Grade '+uGrade:'Start quizzes to earn points';
-
-  // ── Certificate definitions: auto-selected from rank/assignments/quizzes/labs/attendance ──
-  const today=new Date();
-  const dateStr=today.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
-  const quizPct=totalQ>0?Math.round(correct/totalQ*100):0;
-  const assignScore=82; // placeholder from assignment data
-  const attendPct=94;   // placeholder from attendance data
-  const labsCompleted=6; // Lab Explorer badge: 6 experiments
-  const CERTS=[
-    {id:'rank',   label:'Academic Rank Certificate',    icon:'trophy',  color:'#B45309', bg:'#FDF1D9',
-     earned:points>=100, earnedNote:'Rank 2 · Grade '+uGrade,
-     detail:'Class rank based on cumulative quiz and assignment scores'},
-    {id:'assign', label:'Assignment Excellence',        icon:'clip',    color:'#0E7C6B', bg:'#E2F0EC',
-     earned:assignScore>=75, earnedNote:assignScore+'% average score',
-     detail:'Based on scores across all submitted assignments'},
-    {id:'quiz',   label:'Quiz Achiever Certificate',   icon:'star',    color:'#7C3AED', bg:'#EDE9FE',
-     earned:quizPct>=60||correct>=4, earnedNote:correct+' correct · '+quizPct+'% accuracy',
-     detail:'Awarded for quiz performance and consistency'},
-    {id:'lab',    label:'Lab Explorer Certificate',    icon:'flask',   color:'#0369A1', bg:'#E0F2FE',
-     earned:labsCompleted>=1, earnedNote:labsCompleted+' lab experiment'+(labsCompleted!==1?'s':'')+' completed',
-     detail:'Virtual lab experiments across Physics, Chemistry & Biology'},
-    {id:'attend', label:'Attendance Excellence',       icon:'cal',     color:'#15803D', bg:'#DCFCE7',
-     earned:attendPct>=90, earnedNote:attendPct+'% attendance this term',
-     detail:'Awarded for maintaining 90%+ attendance'},
-  ];
-  const earnedCount=CERTS.filter(c=>c.earned).length;
-  const dlBtn='<button onclick="downloadAllCerts()" style="background:var(--teal);color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;justify-content:center">'+
-    I.down(18)+' Download All Certificates ('+earnedCount+') — Single PDF</button>';
-
-  return card('<div class="between" style="flex-wrap:wrap"><div>'+eyebrow('Recognition')+
-      '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">'+ptLabel+'</h3>'+
-      '<p class="muted mt4">'+uFirst+', complete more quizzes to climb the leaderboard!</p></div>'+
-      '</div>','p24 rise')+
-    '<div class="grid g2 mt20">'+
-      card(eyebrow('Grade '+uGrade+' leaderboard')+'<div class="divide mt12">'+board+'</div>')+
-      card(eyebrow('Download certificates')+'<p class="muted mt4" style="margin-bottom:16px">Certificates auto-generated from your rank, assignments, quizzes, lab experiments and attendance.</p>'+dlBtn)+
-    '</div>';
+  const R=realStats();
+  const points=R.quizCorrect*50;
+  const uFirst=String((state.user&&state.user.name)||'You').split(' ')[0];
+  const earned=[];
+  if(R.quizCorrect>=4) earned.push('Quiz Achiever: '+R.quizCorrect+' correct answers');
+  if(R.assignAvg!==null&&R.assignAvg>=75) earned.push('Assignment Excellence: '+R.assignAvg+'% average');
+  const list=earned.length?earned.map(e=>'<div class="note mt12">'+e+'</div>').join(''):
+    '<p class="muted mt12">Certificates appear here once you earn them from real quiz and assignment results.</p>';
+  const dl=earned.length?'<button onclick="downloadAllCerts()" style="background:var(--teal);color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:14px;font-weight:600;cursor:pointer;width:100%;margin-top:16px">Download certificates ('+earned.length+')</button>':'';
+  return card('<div>'+eyebrow('Recognition')+
+      '<h3 class="display" style="font-size:24px;font-weight:800;margin-top:4px">'+points.toLocaleString('en-IN')+' points</h3>'+
+      '<p class="muted mt4">'+uFirst+', points come from correct quiz answers (50 each).</p></div>','p24 rise')+
+    '<div class="grid g2 mt20">'+card(eyebrow('Your certificates')+list+dl)+
+    card(eyebrow('Leaderboard')+'<p class="muted mt12">The leaderboard will show when your school connects its class list.</p>')+'</div>';
 }
 
 // ── All-in-one PDF Certificate Generator ──
@@ -5306,25 +5187,25 @@ function downloadAllCerts(){
   const correct=Object.values(qzAnswers).filter(v=>v===true).length;
   const totalQ=Object.keys(qzAnswers).length;
   const quizPct=totalQ>0?Math.round(correct/totalQ*100):0;
-  const assignScore=82, attendPct=94, labsCompleted=6, points=correct*50;
+  const RS=realStats(); const assignScore=RS.assignAvg||0, attendPct=0, labsCompleted=0, points=correct*50;
   const ALL_CERTS=[
-    {id:'rank',  earned:points>=100, accent:'#B45309',
+    {id:'rank',  earned:false, accent:'#B45309',
      title:'Academic Rank Certificate',
      line1:'is ranked 2nd in Grade '+uGrade,
      line2:'based on cumulative quiz and assignment performance'},
-    {id:'assign',earned:assignScore>=75, accent:'#0E7C6B',
+    {id:'assign',earned:RS.assignAvg!==null&&assignScore>=75, accent:'#0E7C6B',
      title:'Assignment Excellence',
      line1:'has demonstrated excellence in assignments',
-     line2:'with an average score of 82% across all submissions'},
+     line2:'with an average score of '+assignScore+'% across all submitted assignments'},
     {id:'quiz',  earned:quizPct>=60||correct>=4, accent:'#7C3AED',
      title:'Quiz Achiever Certificate',
      line1:'has achieved outstanding quiz performance',
      line2:correct+' correct answers · '+quizPct+'% accuracy'},
-    {id:'lab',   earned:labsCompleted>=1, accent:'#0369A1',
+    {id:'lab',   earned:false, accent:'#0369A1',
      title:'Lab Explorer Certificate',
      line1:'has successfully completed '+labsCompleted+' virtual lab experiments',
      line2:'across Physics, Chemistry, and Biology'},
-    {id:'attend',earned:attendPct>=90, accent:'#15803D',
+    {id:'attend',earned:false, accent:'#15803D',
      title:'Attendance Excellence',
      line1:'has maintained '+attendPct+'% attendance this term',
      line2:'demonstrating exceptional commitment to learning'},
@@ -5906,7 +5787,7 @@ function authScreen(){
           '<div class="auth-field"><label>Grade</label><select id="f_grade" required><option value="">Select grade</option>'+
             ['1','2','3','4','5','6','7','8','9','10','11','12'].map(g=>'<option value="Grade '+g+'">Grade '+g+'</option>').join('')+
           '</select></div>'+
-          '<div class="auth-field"><label>Age</label><input id="f_age" type="number" placeholder="e.g. 14" min="5" max="25" required/></div>'+
+          '<div class="auth-field"><label>Country</label><input id="f_country" type="text" list="qeCountries" placeholder="Type or pick your country" maxlength="80" required autocomplete="country-name"/><datalist id="qeCountries"><option value=\'Egypt\'><option value=\'Ghana\'><option value=\'Nigeria\'><option value=\'Rwanda\'><option value=\'South Africa\'><option value=\'Bangladesh\'><option value=\'India\'><option value=\'Jordan\'><option value=\'Kazakhstan\'><option value=\'Nepal\'><option value=\'Saudi Arabia\'><option value=\'Sri Lanka\'><option value=\'Turkey\'><option value=\'Australia\'><option value=\'Indonesia\'><option value=\'Japan\'><option value=\'New Zealand\'><option value=\'Philippines\'><option value=\'Singapore\'><option value=\'Vietnam\'><option value=\'Austria\'><option value=\'Belarus\'><option value=\'Cyprus\'><option value=\'Czechia\'><option value=\'Estonia\'><option value=\'Finland\'><option value=\'France\'><option value=\'Iceland\'><option value=\'Ireland\'><option value=\'Luxembourg\'><option value=\'Netherlands\'><option value=\'Norway\'><option value=\'Poland\'><option value=\'Portugal\'><option value=\'Slovakia\'><option value=\'Slovenia\'><option value=\'Spain\'><option value=\'Sweden\'><option value=\'Switzerland\'><option value=\'Brazil\'><option value=\'Mexico\'></datalist></div>'+
         '</div>':'')+
         (!isSign?'<div class="auth-field"><label>School or admission code (optional)</label><input id="f_code" type="text" placeholder="e.g. QE-A7K2 or your school code" maxlength="20"/></div>':'')+
         '<button type="submit" class="auth-btn">'+(s.loading?'<span class="auth-spinner"></span> Please wait…':(isSign?'Sign In →':'Create Account →'))+'</button>'+
@@ -5936,7 +5817,7 @@ function render(){
       '<div class="whoami">'+
         '<div class="auth-avatar">'+u.name.charAt(0).toUpperCase()+'</div>'+
         '<div class="n">'+u.name+'</div>'+
-        '<div class="m">'+u.grade+' · Age '+u.age+'</div>'+
+        '<div class="m">'+u.grade+' · '+esc(u.country||'')+'</div>'+
         '<div class="m" style="margin-top:2px;font-size:10px;word-break:break-all">'+u.email+'</div>'+
         '<button onclick="doSignOut()" style="margin-top:10px;color:#9FB3BD;font-size:11px;font-family:var(--mono);letter-spacing:.05em;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;width:100%;text-align:center">Sign out</button>'+
       '</div></aside>'+
@@ -6119,7 +6000,7 @@ function schoolDashHTML(me){
   var sc=me.school;
   var rows=me.students.length
     ? me.students.map(function(x){
-        return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.grade||'-')+'</td><td>'+esc(x.age==null?'-':x.age)+'</td><td>'+esc(qpDate(x.createdAt))+'</td></tr>';
+        return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.grade||'-')+'</td><td>'+esc(x.country||'-')+'</td><td>'+esc(qpDate(x.createdAt))+'</td></tr>';
       }).join('')
     : '<tr><td colspan="5">Nothing to show yet. 🌱</td></tr>';
   return '<div class="qp-head"><div><h1>🏫 '+esc(sc.name)+'</h1><p>Students join with your school code: <span class="qp-code">'+esc(sc.code)+'</span></p></div>'+
@@ -6142,7 +6023,7 @@ function schoolDashHTML(me){
         : '<tr><td colspan="3">No one has used your school code yet. 🌱</td></tr>')+
     '</tbody></table></div>'+
     '<h2 class="qp-h2">Our students ⭐</h2>'+
-    '<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Age</th><th>Joined</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    '<div class="qp-table-wrap"><table class="qp-table"><thead><tr><th>Name</th><th>Email</th><th>Grade</th><th>Country</th><th>Joined</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 async function doAdmit(e){
@@ -6190,7 +6071,7 @@ async function loadAdmissionList(){
 function startStudentSession(token, s){
   localStorage.setItem('qe_token', token);
   localStorage.setItem('qe_role', 'student');
-  var userData = {name:s.name, email:s.email, grade:s.grade, age:s.age};
+  var userData = {name:s.name, email:s.email, grade:s.grade, country:s.country};
   localStorage.setItem('qe_user', JSON.stringify(userData));
   state.user = userData;
   qeLog('signin', userData);
@@ -6220,13 +6101,13 @@ async function doSignUp(e){
   var email = document.getElementById('f_email').value.trim().toLowerCase();
   var password = document.getElementById('f_pass').value;
   var grade = document.getElementById('f_grade').value;
-  var age = document.getElementById('f_age').value;
+  var country = (document.getElementById('f_country').value||'').trim();
   var code = (document.getElementById('f_code') || {value:''}).value.trim();
   if(password.length < 6){ state.auth.error = 'Password must be at least 6 characters.'; render(); return; }
   state.auth.error = ''; state.auth.loading = true; render();
   try{
     await portalApi('/api/register', {method:'POST', body:{
-      name:name, email:email, password:password, grade:grade, age:age, schoolCode:code
+      name:name, email:email, password:password, grade:grade, country:country, schoolCode:code
     }});
     var j = await portalApi('/api/login', {method:'POST', body:{email:email, password:password}});
     startStudentSession(j.token, j.student);
@@ -6279,20 +6160,8 @@ function qtBeat(){
   if(now-qt.lastSync>60000)qtSync();
 }
 function qtEnd(){const u=qtUser();if(qt.cur&&u){const d=qtLoad(),s=d.s.find(x=>x.id===qt.cur.id);if(s){s.out=Date.now();qtStore(d);}qtSync();}qt.cur=null;}
-function qtSync(){
-  qt.lastSync=Date.now();
-  try{
-    if(!qt.cur||!state.user)return;
-    const d=qtLoad(),day=qtDay(Date.now()),s=d.s.find(x=>x.id===qt.cur.id)||qt.cur;
-    const data={email:qt.cur.u,name:state.user.name||'',grade:state.user.grade||'',age:state.user.age||'',session:{id:s.id,in:s.in,out:s.out},date:day,focus:d.f[qt.cur.u+'|'+day]||{}};
-    /* school server on the local network */
-    if(/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))
-      fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(data)}).catch(function(){});
-    /* Google Sheet for the weekly email report (set in report-config.js) */
-    if(window.QE_REPORT_URL&&/^https:\/\/script\.google\.com\//.test(window.QE_REPORT_URL))
-      fetch(window.QE_REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:true,body:JSON.stringify(Object.assign({key:window.QE_REPORT_KEY||''},data))}).catch(function(){});
-  }catch(e){}
-}
+/* Study time stays in this browser only; nothing is sent out. */
+function qtSync(){ qt.lastSync=Date.now(); }
 setInterval(qtBeat,QT_TICK*1000);
 setTimeout(qtBeat,400);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')qtSync();else qtBeat();});

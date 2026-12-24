@@ -4938,19 +4938,45 @@ function asCheck(q,val){
   if(q.type==='True/False'){const m=a.match(/^(true|false)/i);return m?(val===m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()):null;}
   return null;
 }
-function asSubmit(){
+async function asSubmit(){
   const a=state.assign,k=asKey(),qs=((window.ASSIGNMENTS||{})[a.grade]||{})[a.subject].questions||[];
   const ans=(a.answers&&a.answers[k])||{};
   const blank=qs.filter((q,i)=>!String(ans[i]||'').trim()).length;
   if(blank&&!confirm(blank+' question'+(blank>1?'s are':' is')+' not answered. Submit anyway?')) return;
   let got=0,tot=0;
   qs.forEach((q,i)=>{const r=asCheck(q,ans[i]);if(r!==null){tot+=q.marks||1;if(r)got+=q.marks||1;}});
+  try{
+    const r=await fetch(API_BASE+'/api/assignments/submit',{method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('qe_token')},
+      body:JSON.stringify({grade:a.grade,subject:a.subject,answers:ans,got:got,total:tot})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.ok===false) throw new Error(j.error||'Could not save your assignment.');
+  }catch(err){ alert(err.message); return; }
   a.result=a.result||{};a.result[k]={got,tot};
   a.submitted[k]=true;render();window.scrollTo(0,0);
+}
+/* load this student's saved submissions from the server (once per page load) */
+async function loadAssignments(){
+  const a=state.assign;
+  if(a.loaded||!localStorage.getItem('qe_token')) return;
+  try{
+    const r=await fetch(API_BASE+'/api/assignments',{headers:{Authorization:'Bearer '+localStorage.getItem('qe_token')}});
+    const j=await r.json();
+    if(!r.ok||j.ok===false) return;
+    a.loaded=true;
+    a.answers=a.answers||{}; a.result=a.result||{}; a.submitted=a.submitted||{};
+    j.submissions.forEach(s=>{
+      const k=s.grade+'|'+s.subject;
+      a.submitted[k]=true; a.answers[k]=s.answers||{};
+      a.result[k]={got:s.got,tot:s.total};
+    });
+    render();
+  }catch(e){}
 }
 
 function assessView(){
   const t=T();
+  loadAssignments();
   const gradeStr = (state.user&&state.user.grade)||'Grade 8';
   const gradeNum = String(parseInt(gradeStr.replace(/\D/g,''))||8);
   const as = state.assign;
@@ -4967,7 +4993,7 @@ function assessView(){
       const key = as.grade+'|'+s;
       const done = (as.submitted||{})[key];
       const due = asDueDate(i);
-      const overdue = !done && now > due;
+      const overdue = false;
       let badge, icon;
       if(done){
         badge='<span style="color:var(--teal);font-size:13px;display:flex;align-items:center;gap:4px">'+
@@ -4976,7 +5002,7 @@ function assessView(){
         badge='<span style="color:var(--vermilion);font-size:13px;display:flex;align-items:center;gap:4px">'+
           '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="var(--vermilion)" stroke-width="1.5"/><path d="M8 5v4M8 11v.5" stroke="var(--vermilion)" stroke-width="1.5" stroke-linecap="round"/></svg>Overdue</span>';
       } else {
-        badge='<span style="color:var(--slate);font-size:13px">Due '+asDueFmt(due)+'</span>';
+        badge='<span style="color:var(--slate);font-size:13px">Not submitted yet</span>';
       }
       return '<div onclick="asSub(\''+s.replace(/'/g,"\\'")+'\','+i+')" style="display:flex;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;gap:12px">'+
         '<div style="flex:1;min-width:0">'+
@@ -4987,7 +5013,7 @@ function assessView(){
     }).join('');
 
     const total=subjects.length, done=subjects.filter((_,i)=>(as.submitted||{})[as.grade+'|'+subjects[i]]).length;
-    const overdue=subjects.filter((_,i)=>!as.submitted?.[as.grade+'|'+subjects[i]] && now>asDueDate(i)).length;
+    const overdue=subjects.filter((_,i)=>false).length;
 
     return card(
       eyebrow('Assignment — Grade '+as.grade)+
@@ -5013,7 +5039,7 @@ function assessView(){
   const done = (as.submitted||{})[key];
   const subIdx = subjects.indexOf(as.subject);
   const due = asDueDate(subIdx);
-  const overdue = !done && now > due;
+  const overdue = false;
 
   const qHTML = qs.map((q,i)=>{
     const typeColor={'MCQ':'var(--teal)','Fill in the blank':'var(--marigold)','True/False':'var(--vermilion)',
@@ -5038,7 +5064,7 @@ function assessView(){
     ? '<span style="font-size:13px;color:var(--teal)">✓ Submitted</span>'
     : overdue
       ? '<span style="font-size:13px;color:var(--vermilion)">⚠ Overdue · was due '+asDueFmt(due)+'</span>'
-      : '<span style="font-size:13px;color:var(--slate)">Due '+asDueFmt(due)+'</span>';
+      : '<span style="font-size:13px;color:var(--slate)">Not submitted yet</span>';
 
   return '<div>'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">'+

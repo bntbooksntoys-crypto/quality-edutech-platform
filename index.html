@@ -6442,7 +6442,7 @@ function authScreen(){
           '<div class="auth-field"><label for="f_grade">Grade</label><select id="f_grade" required style="height:58px;font-size:16px"><option value="">Select grade</option>'+grades+'</select></div>'+
           '<div class="auth-field"><label for="f_country">Country</label><input id="f_country" type="text" list="qeCountries" placeholder="Type or pick your country" maxlength="80" required autocomplete="country-name"/>'+'<datalist id="qeCountries"><option value=\'Egypt\'><option value=\'Ghana\'><option value=\'Nigeria\'><option value=\'Rwanda\'><option value=\'South Africa\'><option value=\'Bangladesh\'><option value=\'India\'><option value=\'Jordan\'><option value=\'Kazakhstan\'><option value=\'Nepal\'><option value=\'Saudi Arabia\'><option value=\'Sri Lanka\'><option value=\'Turkey\'><option value=\'Australia\'><option value=\'Indonesia\'><option value=\'Japan\'><option value=\'New Zealand\'><option value=\'Philippines\'><option value=\'Singapore\'><option value=\'Vietnam\'><option value=\'Austria\'><option value=\'Belarus\'><option value=\'Cyprus\'><option value=\'Czechia\'><option value=\'Estonia\'><option value=\'Finland\'><option value=\'France\'><option value=\'Iceland\'><option value=\'Ireland\'><option value=\'Luxembourg\'><option value=\'Netherlands\'><option value=\'Norway\'><option value=\'Poland\'><option value=\'Portugal\'><option value=\'Slovakia\'><option value=\'Slovenia\'><option value=\'Spain\'><option value=\'Sweden\'><option value=\'Switzerland\'><option value=\'Brazil\'><option value=\'Mexico\'><option value=\'Pakistan\'><option value=\'Bahrain\'><option value=\'Ecuador\'><option value=\'Nicaragua\'><option value=\'Vanuatu\'><option value=\'Greece\'><option value=\'United Kingdom\'><option value=\'Romania\'><option value=\'Bhutan\'></datalist>'+'</div>'+
         '</div>'+
-        portalField('f_code','School or admission code (optional)','text','e.g. QE-A7K2 or your school code')
+        portalField('f_code','School or admission code (optional)','text','e.g. QE-A7K2 or your school code',null,true)
         : '')+
       portalSubmit(s.loading, isSign?'Sign in →':'Create account →')+
     '</form>'+
@@ -6534,8 +6534,8 @@ function portalShell(title,sub,body,wide){
     '<h2 class="auth-title">'+title+'</h2><p class="auth-sub">'+sub+'</p>'+body+
     '</div></div>';
 }
-function portalField(id,label,type,ph,pattern){
-  return '<div class="auth-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+ph+'" required'+(pattern?' pattern="'+pattern+'"':'')+'/></div>';
+function portalField(id,label,type,ph,pattern,optional){
+  return '<div class="auth-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+ph+'"'+(optional?'':' required')+(pattern?' pattern="'+pattern+'"':'')+'/></div>';
 }
 function portalSubmit(loading,text){
   return '<button type="submit" class="auth-btn"'+(loading?' disabled':'')+'>'+(loading?'<span class="auth-spinner"></span> Please wait…':text)+'</button>';
